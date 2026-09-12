@@ -1,0 +1,8 @@
+# pnpm 10+ requires each dependency with a postinstall script to be listed
+# here explicitly. The stub shipped with the placeholder text still in it,
+# so every `pnpm install` aborted with ERR_PNPM_IGNORED_BUILDS and no build
+# could run. All three are the toolchain's own native binaries.
+allowBuilds:
+  esbuild: true    # Astro/Vite bundler native binary
+  sharp: true      # image pipeline
+  workerd: true    # wrangler's local Workers runtime

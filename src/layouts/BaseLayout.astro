@@ -70,5 +70,21 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).href;
     <slot />
     <Footer client:visible />
     <ScrollToTop client:load />
+
+    <!--
+      Voice assistant — a floating "Talk to the yard" launcher. The visitor
+      speaks, the assistant answers about blends, compost and delivery, takes
+      their details, and files a message the yard reads.
+
+      Source: /home/mikes/daley-organics-voice (Worker `daley-organics-voice`).
+      The widget mounts into its own shadow root, so nothing here can style it
+      and it cannot style anything here. It requests the microphone as this
+      origin — no iframe — and the Worker only answers the origins in its
+      ALLOWED_ORIGINS list, which is this domain and its www form.
+
+      `defer` so it never blocks first paint; if it fails to load the page is
+      unchanged.
+    -->
+    <script src="https://daley-organics-voice.ceo-a53.workers.dev/embed.js" defer is:inline></script>
   </body>
 </html>
