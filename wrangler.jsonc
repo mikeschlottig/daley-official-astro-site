@@ -4,6 +4,10 @@
   "name": "daley-organics",
   "account_id": "a5335954d3ced04c5f63a35b0454c266",
   "compatibility_date": "2026-11-13",
+  "routes": [
+    { "pattern": "daleyorganics.com", "custom_domain": true },
+    { "pattern": "www.daleyorganics.com", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
