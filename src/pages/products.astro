@@ -1,7 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import ProductsSchema from '../components/schema/ProductsSchema.astro';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+
+const productArtOverride: Record<string, string> = {
+  'daleys-mix': 'art-worm-castings.webp',
+  'premium-soil-mix': 'soil-mix.jpg',
+  'merlin-blend': 'banner-merlin-blend.webp',
+  'merlin-blend-cof': 'banner-merlin-power-blend.webp',
+  'merlin-power-blend': 'banner-merlin-power-blend.webp',
+  'grow-blend': 'art-grow-blend.webp',
+  'bloom-blend': 'art-bloom-blend.webp',
+  'organic-compost': 'art-organic-compost.webp',
+  'natural-soil-amendments': 'art-glacial-rock-dust.webp',
+  'professional-potting-mix': 'art-perlite.webp',
+};
+
+function getProductMedia(slug: string, fallbackImg: string) {
+  const key = productArtOverride[slug] ?? fallbackImg;
+  const meta = siteImages[key] ?? siteImages[fallbackImg] ?? siteImages['soil-mix.jpg'];
+  const alt = siteImageAlts[key] ?? siteImageAlts[fallbackImg] ?? `Daley Organics ${slug.replace(/-/g, ' ')}`;
+  return { meta, alt };
+}
+
+const cofBanner = siteImages['banner-cof-logo.webp'];
+const cofBannerAlt = siteImageAlts['banner-cof-logo.webp'];
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
@@ -15,11 +40,11 @@ const landscaping    = allProducts.filter(p => p.data.category === 'landscaping'
 const fertilizers    = allProducts.filter(p => p.data.category === 'fertilizer');
 const merlinBlends   = landscaping.filter(p => ['Merlin Blend', 'Merlin Blend with COF'].includes(p.data.name)).sort((a, b) => a.data.order - b.data.order);
 
-const pageTitle       = "Organic Soil Products | Daley Organics – Grants Pass, Oregon";
-const pageDescription = "Professional-grade organic soil mixes and fertilizer blends from Daley Organics in Grants Pass. Bulk pickup only. Call (541) 441-0510.";
+const pageTitle       = "Organic Soil Products | Daley Organics";
+const pageDescription = "Professional-grade organic soil mixes, compost, and 25-ingredient complete fertilizers made in Grants Pass, OR. Call (541) 441-0510 for pickup or delivery.";
 
 // Ingredient article link map — only ingredients with matching blog posts
-const ingredientBlogMap = {
+const ingredientBlogMap: Record<string, string> = {
   'Mycorrhiza': '/blog/mycorrhizal-network',
   'Kelp Meal': '/blog/kelp-meal-ocean-nutrition',
   'Bat Guano': '/blog/bat-guano-cave-fertilizer',
@@ -49,7 +74,7 @@ const ingredientBlogMap = {
 };
 
 // Product-to-key-ingredients mapping for article links on product cards
-const productIngredientLinks = {
+const productIngredientLinks: Record<string, string[]> = {
   "Daley's Mix": ['Worm Castings', 'Kelp Meal', 'Bat Guano', 'Mycorrhiza', 'Glacial Rock Dust', 'Humic Acids', 'Blood Meal'],
   'Premium Soil Mix': ['Worm Castings', 'Kelp Meal', 'Bat Guano', 'Mycorrhiza', 'Glacial Rock Dust'],
   'Daley Organics Grow Blend': ['Worm Castings', 'Kelp Meal', 'Bat Guano', 'Blood Meal', 'Feather Meal', 'Fish Bone Meal', 'Bone Meal'],
@@ -61,6 +86,8 @@ const productIngredientLinks = {
   title={pageTitle}
   description={pageDescription}
   keywords="Daley's Mix Grants Pass, organic soil Rogue Valley, bulk fertilizer Oregon, worm castings Southern Oregon, organic soil mix pickup Grants Pass, Grow Blend 5-4-2, landscaping soil Grants Pass OR"
+  ogImage="/og/products.jpg"
+  ogImageAlt="Daley Organics organic soil blends, Merlin Blend, and 25-ingredient fertilizers in Grants Pass, Oregon"
   canonical={canonical}
 >
   <ProductsSchema slot="head" />
@@ -184,11 +211,14 @@ const productIngredientLinks = {
 
               <div class={i % 2 === 1 ? 'order-2 lg:order-1' : ''}>
                 <div class="relative rounded-lg overflow-hidden">
-                  <img
-                    src={`/images/${product.data.image}`}
-                    alt={product.data.name}
+                  <Image
+                    src={getProductMedia(product.id, product.data.image).meta}
+                    alt={getProductMedia(product.id, product.data.image).alt}
+                    width={720}
+                    height={540}
                     class="w-full aspect-[4/3] object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
                   <div class="absolute inset-0 ring-1 ring-white/10 rounded-lg"></div>
                   {product.data.badge && (
@@ -341,11 +371,14 @@ const productIngredientLinks = {
           {merlinBlends.map((product) => (
             <div>
               <div class="relative rounded-lg overflow-hidden">
-                <img
-                  src={`/images/${product.data.image}`}
-                  alt={product.data.name}
+                <Image
+                  src={getProductMedia(product.id, product.data.image).meta}
+                  alt={getProductMedia(product.id, product.data.image).alt}
+                  width={720}
+                  height={540}
                   class="w-full aspect-[4/3] object-cover"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div class="absolute inset-0 ring-1 ring-white/10 rounded-lg"></div>
                 {product.data.badge && (
@@ -397,7 +430,7 @@ const productIngredientLinks = {
           {amendments.map(product => (
             <div class="bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:border-gold-500/30 transition-all duration-300 group">
               <div class="relative">
-                <img src={`/images/${product.data.image}`} alt={product.data.name} class="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform duration-500" loading="lazy"/>
+                <Image src={getProductMedia(product.id, product.data.image).meta} alt={getProductMedia(product.id, product.data.image).alt} width={540} height={360} class="w-full h-48 object-cover group-hover:scale-[1.02] transition-transform duration-500" loading="lazy" decoding="async" />
                 {product.data.badge && (
                   <span class="absolute top-3 left-3 px-2.5 py-1 bg-gold-500/90 text-[#141414] text-xs font-bold uppercase tracking-wider rounded-full">{product.data.badge}</span>
                 )}
@@ -450,11 +483,15 @@ const productIngredientLinks = {
           </p>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8 fade-up">
+        <div class="max-w-4xl mx-auto mb-10 rounded-xl overflow-hidden border border-white/10">
+          <Image src={cofBanner} alt={cofBannerAlt} width={1200} height={670} loading="lazy" decoding="async" class="w-full h-auto object-cover" />
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
           {fertilizers.map(product => (
             <div class="bg-white/5 border border-white/10 rounded-lg overflow-hidden hover:border-gold-500/30 transition-all duration-300">
               <div class="relative">
-                <img src={`/images/${product.data.image}`} alt={product.data.name} class="w-full h-56 object-cover" loading="lazy"/>
+                <Image src={getProductMedia(product.id, product.data.image).meta} alt={getProductMedia(product.id, product.data.image).alt} width={680} height={420} class="w-full h-56 object-cover" loading="lazy" decoding="async" />
                 <div class="absolute top-4 left-4">
                   <span class="px-3 py-1.5 bg-gold-500 text-[#141414] text-sm font-black rounded-full tracking-wider">
                     NPK {product.data.npk}

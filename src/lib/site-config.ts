@@ -21,7 +21,7 @@ export const siteConfig: SiteConfig = {
   description: "Discover premium organic soil, compost, mulch, and the best fertilizer in Oregon at Daley Organics in Grants Pass. Feed the microbes. Grow Bigger. Grow Better.",
   language: "en",
   keywords: "organic fertilizer, soil mix, worm castings, compost, Grants Pass, Oregon, Rogue Valley, sustainable gardening, organic gardening, bat guano, kelp meal",
-  ogImage: "/images/hero-garden.jpg",
+  ogImage: "/og/home.jpg",
   canonical: "https://daleyorganics.com",
 };
 
@@ -614,7 +614,7 @@ export const directoryLinks: DirectoryLink[] = [
   {
     label: "Google Business Profile",
     shortLabel: "Google",
-    href: "https://www.google.com/search?q=daley+organics+grants+pass+or",
+    href: "https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn",
   },
   {
     label: "Yelp",

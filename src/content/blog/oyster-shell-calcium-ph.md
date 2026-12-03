@@ -1,7 +1,7 @@
 ---
 title: "Oyster Shell: Slow-Release Calcium That Won't Shock Your Soil pH"
 excerpt: "Oyster shell flour delivers calcium carbonate and trace chitin through a gentle multi-year dissolution that raises pH gradually — unlike fast-acting garden lime. Learn why Daley Organics chose oyster shell for pH buffering."
-description: "Oyster shell delivers calcium carbonate and trace chitin through multi-year dissolution, raising pH gradually without shocking soil. The slow-calcium choice in Daley Organics blends."
+description: "Buffer garden soil pH naturally with slow-release crushed oyster shell calcium that prevents blossom end rot and strengthens plant cell walls."
 date: "July 12, 2026"
 category: "Ingredients"
 image: "daleys-bone-meal.png"

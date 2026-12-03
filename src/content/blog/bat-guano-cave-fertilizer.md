@@ -1,5 +1,6 @@
 ---
 title: "Bat Guano: Inside the Caves Where the World's Best Fertilizer Is Made"
+description: "Discover why organic bat guano delivers fast-acting nitrogen and bloom phosphorus while feeding living soil biology in Grants Pass gardens."
 excerpt: "Bat guano delivers concentrated phosphorus and nitrogen from cave ecosystems worldwide. Learn why insectivorous bat guano is the phosphorus powerhouse in Daley Organics fertilizer blends."
 date: "July 12, 2026"
 category: "Ingredients"

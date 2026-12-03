@@ -1,0 +1,27 @@
+---
+---
+
+<button
+  id="scroll-to-top"
+  type="button"
+  aria-label="Back to top"
+  class="hidden fixed bottom-20 lg:bottom-6 right-5 z-30 w-11 h-11 rounded-full bg-gold-500 text-[#0e0e0e] shadow-lg hover:bg-gold-400 transition-all items-center justify-center cursor-pointer"
+>
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  const topBtn = document.getElementById('scroll-to-top');
+  if (topBtn) {
+    const onScroll = () => {
+      const show = window.scrollY > 520;
+      topBtn.classList.toggle('hidden', !show);
+      topBtn.classList.toggle('flex', show);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    onScroll();
+  }
+</script>

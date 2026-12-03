@@ -1,5 +1,6 @@
 ---
 title: "Feather Meal: The 4-Month Slow-Release Nitrogen Nobody Talks About"
+description: "Discover how organic feather meal supplies 4 months of steady, non-burning slow-release nitrogen through living microbial decomposition."
 excerpt: "Feather meal delivers 12-0-0 nitrogen from hydrolyzed poultry keratin with a 120-day sustained release. Learn why this slow-burn nitrogen source is essential in Daley Organics blends."
 date: "July 12, 2026"
 category: "Ingredients"

@@ -1,0 +1,231 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+import ClickToCall from './ClickToCall.astro';
+import { EMAIL_ADDRESS, GOOGLE_MAPS_PLACE_URL, PHONE_DISPLAY, PHONE_E164 } from '../lib/seo';
+
+const yardPhoto = siteImages['daley-yard-photo.webp'];
+const yardAlt = siteImageAlts['daley-yard-photo.webp'];
+
+const projectSizes = [
+  'Small Garden (1–3 yards)',
+  'Medium Garden (4–9 yards)',
+  'Bulk Delivery (10+ yards)',
+  'Small Farm / Vineyard',
+  'Commercial / 2,000 lb Fertilizer Tote',
+];
+---
+
+<section id="contact" class="section-padding bg-[#0e0e0e] border-t border-white/10">
+  <div class="container-custom">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="eyebrow">Visit or Contact Us</span>
+      <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+        Schedule Pickup or Request a <span class="text-gold-400">Bulk Quote</span>
+      </h2>
+      <p class="text-white/70 text-sm sm:text-base">
+        Stop by our Monument Drive yard in Grants Pass (just past North Valley High School toward Merlin) or message us with your yardage and blend needs.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-5 gap-8 items-start">
+      <!-- Left: Yard Photo, Click-to-Call & Location Details -->
+      <div class="lg:col-span-2 space-y-5">
+        <div class="rounded-xl overflow-hidden border border-white/10 bg-[#141414]">
+          <Image
+            src={yardPhoto}
+            alt={yardAlt}
+            width={720}
+            height={405}
+            loading="lazy"
+            decoding="async"
+            class="w-full aspect-[16/9] object-cover"
+          />
+          <div class="p-5 space-y-3 text-sm">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Soil Yard Address</p>
+              <p class="text-white font-medium mt-0.5">8470 Monument Dr, Grants Pass, OR 97526</p>
+              <p class="text-white/60 text-xs">1 mile past North Valley High School</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/10">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Hours</p>
+                <p class="text-white/85 text-xs mt-0.5">Mon–Sat: 9am–5pm</p>
+                <p class="text-white/50 text-xs">Off-season by call</p>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">Email</p>
+                <a href={`mailto:${EMAIL_ADDRESS}`} class="text-white/85 hover:text-gold-400 text-xs mt-0.5 block break-all">
+                  {EMAIL_ADDRESS}
+                </a>
+              </div>
+            </div>
+            <a
+              href={GOOGLE_MAPS_PLACE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 w-full btn-dark !py-2.5 text-xs"
+            >
+              Open in Google Maps &amp; Get Directions →
+            </a>
+          </div>
+        </div>
+
+        <ClickToCall variant="card" />
+      </div>
+
+      <!-- Right: Accessible Progressive Contact Form -->
+      <div class="lg:col-span-3 bg-white/[0.03] border border-white/10 rounded-xl p-6 sm:p-8">
+        <form
+          id="daley-contact-form"
+          class="space-y-5"
+          data-email={EMAIL_ADDRESS}
+          novalidate
+        >
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-white/85 mb-1.5">
+                Your Name <span class="text-gold-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Jane Grower"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
+              />
+            </div>
+            <div>
+              <label for="contact-phone" class="block text-sm font-medium text-white/85 mb-1.5">
+                Phone Number <span class="text-gold-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                required
+                autocomplete="tel"
+                placeholder="(541) 555-0199"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
+              />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-white/85 mb-1.5">
+                Email Address
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
+              />
+            </div>
+            <div>
+              <label for="contact-size" class="block text-sm font-medium text-white/85 mb-1.5">
+                Order Size / Project Type
+              </label>
+              <select
+                id="contact-size"
+                name="projectSize"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white text-sm focus:border-gold-500"
+              >
+                {projectSizes.map((opt) => (
+                  <option value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-message" class="block text-sm font-medium text-white/85 mb-1.5">
+              Blends, Yardage &amp; Delivery Location <span class="text-gold-400" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Example: 10 yards of Merlin Blend + COF delivered to Murphy, or pickup for 2 yards of Daley's Mix..."
+              class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
+            ></textarea>
+          </div>
+
+          <div id="contact-form-status" class="hidden rounded-md p-3.5 text-sm" role="status" aria-live="polite"></div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <p class="text-xs text-white/50">
+              Need an immediate load today? Call <a href={`tel:${PHONE_E164}`} class="text-gold-400 hover:underline">{PHONE_DISPLAY}</a>.
+            </p>
+            <button type="submit" id="contact-submit-btn" class="btn-primary px-7 py-3 text-sm shrink-0">
+              Send Inquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('daley-contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-form-status');
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+
+  function showStatus(kind: 'ok' | 'err', msg: string) {
+    if (!statusEl) return;
+    statusEl.classList.remove('hidden', 'bg-emerald-950/70', 'border-emerald-500/40', 'text-emerald-200', 'bg-red-950/70', 'border-red-500/40', 'text-red-200');
+    statusEl.classList.add('border');
+    if (kind === 'ok') {
+      statusEl.classList.add('bg-emerald-950/70', 'border-emerald-500/40', 'text-emerald-200');
+    } else {
+      statusEl.classList.add('bg-red-950/70', 'border-red-500/40', 'text-red-200');
+    }
+    statusEl.textContent = msg;
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      showStatus('err', 'Please fill in your name, phone number, and project details.');
+      return;
+    }
+
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const projectSize = String(data.get('projectSize') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const toEmail = form.dataset.email || 'macmonk@live.com';
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Preparing Inquiry...';
+    }
+
+    // Open pre-filled email inquiry directly while giving instant confirmation + phone option
+    const subject = encodeURIComponent(`Daley Organics Inquiry — ${projectSize} (${name})`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'N/A'}\nProject Size: ${projectSize}\n\nDetails:\n${message}`,
+    );
+
+    showStatus(
+      'ok',
+      `Thanks, ${name}! Opening your email draft to ${toEmail} — or call (541) 441-0510 right now for fastest yard scheduling.`,
+    );
+    window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Inquiry';
+    }
+  });
+</script>

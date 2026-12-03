@@ -1,5 +1,6 @@
 ---
 title: "Fish Meal: Fast-Acting Ocean Nitrogen for Early-Season Growth"
+description: "Feed early-season vegetative growth with organic fish meal packed with marine nitrogen, amino acids, and beneficial soil microbiology."
 excerpt: "Fish meal delivers 10% nitrogen in a rapidly available form that jumpstarts microbial activity and early-season plant growth. Learn why Daley Organics uses fish meal alongside slower nitrogen sources."
 date: "July 12, 2026"
 category: "Ingredients"

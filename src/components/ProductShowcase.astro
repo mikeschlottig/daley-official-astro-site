@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+
+const flagshipBlends = [
+  {
+    name: "Daley's Mix",
+    badge: 'Best Seller',
+    subtitle: 'Elite Professional Growing Media',
+    imageKey: 'art-worm-castings.webp',
+    description:
+      'Coco, peat, perlite, pumice, and bio fiber supercharged with 21 organic amendments, 20 lbs complete fertilizer, and 10 extra lbs of 8-3-1 bat guano per yard.',
+    meta: 'Raised beds · Containers · Ready to plant',
+    href: '/products#cat-a',
+  },
+  {
+    name: 'Merlin Blend + COF',
+    badge: 'Best Value',
+    subtitle: 'High-Volume Landscape & Garden Soil',
+    imageKey: 'banner-merlin-blend.webp',
+    description:
+      'Organic compost, aged bark dust, bio fiber, pumice, and screened topsoil—available plain or loaded with 10 lbs of Complete Organic Fertilizer per yard.',
+    meta: 'Bulk beds · Landscaping · Flatbed delivery',
+    href: '/products#cat-c',
+  },
+  {
+    name: 'Grow 5-4-2 & Bloom 2-7-7',
+    badge: '25 Ingredients',
+    subtitle: 'Complete Organic Fertilizers',
+    imageKey: 'art-grow-blend.webp',
+    description:
+      '3× the ingredient diversity of big-box organic blends—combining kelp, crab, fish bone, alfalfa, humic acids, glacial rock dust, and mycorrhiza.',
+    meta: 'Bags & 2,000 lb totes · Feeds soil microbes',
+    href: '/products#fertilizers',
+  },
+];
+---
+
+<section id="products" class="section-padding bg-[#141414] border-b border-white/10">
+  <div class="container-custom">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="max-w-2xl">
+        <span class="eyebrow">Signature Blends</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-3">
+          Engineered for <span class="text-gold-400">Living Soil</span>
+        </h2>
+        <p class="text-white/70 text-sm sm:text-base leading-relaxed">
+          Formulated specifically for Southern Oregon’s clay-heavy ground and long sun-drenched growing season—every blend builds microbial density that improves year after year.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href="/products" class="btn-primary text-xs sm:text-sm">Full Product Catalog</a>
+        <a href="/ingredients" class="btn-dark text-xs sm:text-sm">26-Ingredient Library</a>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {flagshipBlends.map((item) => {
+        const img = siteImages[item.imageKey];
+        const alt = siteImageAlts[item.imageKey];
+        return (
+          <a
+            href={item.href}
+            class="cv-card group flex flex-col bg-white/[0.03] border border-white/10 hover:border-gold-500/45 rounded-xl overflow-hidden transition-colors"
+          >
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#0e0e0e]">
+              <Image
+                src={img}
+                alt={alt}
+                width={640}
+                height={400}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-3 left-3 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#0e0e0e]/85 text-gold-400 border border-gold-500/35">
+                {item.badge}
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <p class="text-xs uppercase tracking-wider text-gold-400/90 mb-1">{item.subtitle}</p>
+              <h3 class="font-serif text-2xl font-bold text-white group-hover:text-gold-300 transition-colors mb-2">
+                {item.name}
+              </h3>
+              <p class="text-sm text-white/70 leading-relaxed mb-4 flex-1">{item.description}</p>
+              <p class="text-xs text-white/50 pt-3 border-t border-white/10 flex items-center justify-between">
+                <span>{item.meta}</span>
+                <span class="text-gold-400 font-semibold group-hover:translate-x-0.5 transition-transform">View →</span>
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+    <!-- Compact Banner Strip: Complete Organic Fertilizer & Bulk Delivery -->
+    <div class="mt-8 grid md:grid-cols-2 gap-4">
+      <a
+        href="/delivery"
+        class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/40 transition-colors group"
+      >
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Flatbed &amp; Dump Truck Delivery</p>
+          <p class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors">
+            Bulk Delivery Across Josephine County
+          </p>
+          <p class="text-xs text-white/60 mt-1">Grants Pass · Merlin · Murphy · Williams · Rogue River</p>
+        </div>
+        <span class="text-gold-400 font-semibold text-sm shrink-0">Delivery Info →</span>
+      </a>
+      <a
+        href="/faq"
+        class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/40 transition-colors group"
+      >
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Yard Pickup &amp; Ordering</p>
+          <p class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors">
+            Bulk Pickup, Pricing &amp; Application FAQ
+          </p>
+          <p class="text-xs text-white/60 mt-1">Hours, minimums, custom mixes, and bed top-dressing rates</p>
+        </div>
+        <span class="text-gold-400 font-semibold text-sm shrink-0">Read FAQ →</span>
+      </a>
+    </div>
+  </div>
+</section>

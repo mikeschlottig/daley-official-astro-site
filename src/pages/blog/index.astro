@@ -2,221 +2,211 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { siteImages } from '../../lib/blog-images';
+import { resolveBlogImage } from '../../lib/blog-images';
+import {
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../../lib/seo';
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonicalUrl = `${SITE_ORIGIN}/blog`;
 
 const allPosts = (await getCollection('blog')).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
 
-const featuredPost = allPosts.find(p => p.data.featured) ?? allPosts[0];
-const otherPosts = allPosts.filter(p => p.id !== featuredPost.id);
+const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const otherPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+const featuredImg = featuredPost ? resolveBlogImage(featuredPost.id, featuredPost.data.image) : null;
 
-// Category colors
 const categoryColors: Record<string, string> = {
-  'Education': 'text-blue-400 bg-blue-400/10 border-blue-400/20',
-  'Ingredients': 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-  'Research': 'text-purple-400 bg-purple-400/10 border-purple-400/20',
-  'Soil Science': 'text-amber-400 bg-amber-400/10 border-amber-400/20',
-  'Growing Tips': 'text-green-400 bg-green-400/10 border-green-400/20',
+  Education: 'text-blue-300 bg-blue-500/15 border-blue-400/30',
+  Ingredients: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30',
+  Research: 'text-purple-300 bg-purple-500/15 border-purple-400/30',
+  'Soil Science': 'text-amber-300 bg-amber-500/15 border-amber-400/30',
+  'Growing Tips': 'text-green-300 bg-green-500/15 border-green-400/30',
 };
-const categoryClass = (cat: string) => categoryColors[cat] ?? 'text-gold-400 bg-gold-400/10 border-gold-400/20';
+const categoryClass = (cat: string) =>
+  categoryColors[cat] ?? 'text-gold-300 bg-gold-500/15 border-gold-400/30';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: 'Growing Guides & Soil Science Blog | Daley Organics',
+      description:
+        '27 practical growing guides and organic soil amendment deep-dives from Daley Organics in Grants Pass, Oregon — covering mycorrhiza, worm castings, kelp, and calcium.',
+      imageUrl: `${SITE_ORIGIN}/og/blog.jpg`,
+      type: 'CollectionPage',
+    }),
+    {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#posts`,
+      name: 'Daley Organics Growing Guides & Soil Science Articles',
+      numberOfItems: allPosts.length,
+      itemListElement: allPosts.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: post.data.title,
+        url: `${SITE_ORIGIN}/blog/${post.id}`,
+      })),
+    },
+    buildBreadcrumbNode(canonicalUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+    ]),
+  ],
+};
 ---
 
 <BaseLayout
   title="Growing Guides & Soil Science Blog | Daley Organics"
-  description="Practical growing guides, soil science deep-dives, and organic gardening tips from Daley Organics in Grants Pass, Oregon. Learn about mycorrhiza and more."
-  keywords="organic gardening blog, soil science articles, worm castings guide, kelp meal benefits, mycorrhiza soil, organic fertilizer tips, Grants Pass Oregon gardening"
-  canonical={canonical}
+  description="27 practical growing guides and organic soil amendment deep-dives from Daley Organics in Grants Pass, Oregon — covering mycorrhiza, worm castings, kelp, and calcium."
+  keywords="organic gardening blog, soil science articles, worm castings guide, kelp meal benefits, mycorrhiza soil, organic fertilizer tips, Grants Pass Oregon"
+  ogImage="/og/blog.jpg"
+  ogImageAlt="Daley Organics Growing Guides and Soil Science Blog — 27 organic gardening articles"
+  canonical={canonicalUrl}
 >
-  <!-- Hero -->
-  <section class="relative pt-32 pb-16 bg-gradient-to-b from-black via-stone-950 to-stone-950 overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(168,109,50,0.07),transparent_60%)]"></div>
-    <div class="relative max-w-6xl mx-auto px-6">
-      <div class="mb-12">
-        <p class="eyebrow">Growing Knowledge</p>
-        <h1 class="text-4xl md:text-5xl font-serif font-bold text-white mb-4">
-          The Daley Organics <span class="text-gold-400">Blog</span>
-        </h1>
-        <p class="text-stone-400 text-lg max-w-2xl">
-          Soil science made practical. From ingredient deep-dives to seasonal growing guides — everything we know about building living soil in the Rogue Valley.
-        </p>
-      </div>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-      <!-- Featured Post -->
-      {featuredPost && (
-        <a href={`/blog/${featuredPost.id}`} class="group block mb-16">
-          <div class="grid md:grid-cols-2 gap-0 bg-stone-900/60 border border-stone-800 rounded-2xl overflow-hidden hover:border-stone-700 transition-colors">
-            <div class="relative aspect-[4/3] md:aspect-auto overflow-hidden">
-              {siteImages[featuredPost.data.image] ? (
+  <main class="pt-[72px] bg-[#141414] min-h-screen">
+    <!-- Hero + Featured Guide -->
+    <section class="bg-[#0e0e0e] border-b border-white/10 py-14 md:py-16">
+      <div class="container-custom">
+        <nav aria-label="Breadcrumb" class="text-xs text-white/55 mb-5 flex items-center gap-2">
+          <a href="/" class="hover:text-gold-400">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gold-400">Blog &amp; Growing Guides</span>
+        </nav>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Growing Knowledge</p>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-3">
+              The Daley Organics <span class="text-gold-400">Blog</span>
+            </h1>
+            <p class="text-white/70 text-base leading-relaxed">
+              Soil science made practical—27 amendment deep-dives and seasonal guides built for Southern Oregon growers.
+            </p>
+          </div>
+          <a href="/research" class="btn-dark text-xs sm:text-sm shrink-0">
+            Read 14-Chapter Whitepaper →
+          </a>
+        </div>
+
+        {featuredPost && featuredImg && (
+          <a href={`/blog/${featuredPost.id}`} class="group block">
+            <div class="grid md:grid-cols-2 bg-white/[0.03] border border-white/10 hover:border-gold-500/45 rounded-2xl overflow-hidden transition-colors">
+              <div class="relative aspect-[16/10] md:aspect-auto overflow-hidden bg-[#141414]">
                 <Image
-                  src={siteImages[featuredPost.data.image]}
-                  alt={featuredPost.data.title}
+                  src={featuredImg.meta}
+                  alt={featuredImg.alt}
                   width={800}
-                  height={600}
+                  height={533}
                   loading="eager"
                   fetchpriority="high"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-              ) : (
-                <img src={`/images/${featuredPost.data.image}`} alt={featuredPost.data.title} loading="eager" fetchpriority="high" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              )}
-              <div class="absolute inset-0 bg-gradient-to-r from-transparent to-stone-900/30 md:bg-gradient-to-l"></div>
-              <div class="absolute top-5 left-5">
-                <span class={`text-xs font-bold border rounded-full px-3 py-1 ${categoryClass(featuredPost.data.category)}`}>
+                <span class={`absolute top-4 left-4 text-xs font-bold border rounded-full px-3 py-1 ${categoryClass(featuredPost.data.category)}`}>
                   {featuredPost.data.category}
                 </span>
               </div>
-              {featuredPost.data.featured && (
-                <div class="absolute top-5 right-5">
-                  <span class="text-xs font-bold text-gold-400 bg-gold-400/15 border border-gold-400/30 rounded-full px-3 py-1">
-                    Featured
-                  </span>
-                </div>
-              )}
-            </div>
-            <div class="p-8 md:p-10 flex flex-col justify-center">
-              <div class="flex items-center gap-3 text-stone-500 text-sm mb-4">
-                <span>{featuredPost.data.date}</span>
-                {featuredPost.data.readingTime && (
-                  <>
-                    <span>·</span>
-                    <span>{featuredPost.data.readingTime}</span>
-                  </>
-                )}
-              </div>
-              <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mb-4 group-hover:text-gold-300 transition-colors leading-snug">
-                {featuredPost.data.title}
-              </h2>
-              <p class="text-stone-400 leading-relaxed mb-6">{featuredPost.data.excerpt}</p>
-              {featuredPost.data.tldr && (
-                <div class="mb-6 space-y-1.5">
-                  {featuredPost.data.tldr.slice(0, 2).map((point: string) => (
-                    <div class="flex items-start gap-2 text-sm text-stone-300">
-                      <svg class="w-4 h-4 text-gold-500 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-                      </svg>
-                      {point}
-                    </div>
-                  ))}
-                </div>
-              )}
-              <span class="inline-flex items-center gap-2 text-gold-400 font-semibold text-sm group-hover:gap-3 transition-all">
-                Read Article
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-        </a>
-      )}
-    </div>
-  </section>
-
-  <!-- All Posts Grid -->
-  <section class="bg-stone-950 py-16">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
-        <div>
-          <p class="eyebrow">All Articles</p>
-          <h2 class="text-2xl font-serif font-bold text-white">{otherPosts.length + 1} Posts & Counting</h2>
-        </div>
-        <p class="text-stone-500 text-sm">20+ more articles coming soon</p>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        {otherPosts.map((post) => (
-          <a href={`/blog/${post.id}`} class="group bg-stone-900/50 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-colors block">
-            <div class="relative aspect-[3/2] overflow-hidden">
-              {siteImages[post.data.image] ? (
-                <Image
-                  src={siteImages[post.data.image]}
-                  alt={post.data.title}
-                  loading="lazy"
-                  width={600}
-                  height={400}
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              ) : (
-                <img src={`/images/${post.data.image}`} alt={post.data.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              )}
-              <div class="absolute top-4 left-4">
-                <span class={`text-xs font-bold border rounded-full px-2.5 py-0.5 ${categoryClass(post.data.category)}`}>
-                  {post.data.category}
+              <div class="p-7 md:p-9 flex flex-col justify-center">
+                <p class="text-xs text-white/55 mb-2">
+                  Featured · {featuredPost.data.date}
+                  {featuredPost.data.readingTime ? ` · ${featuredPost.data.readingTime}` : ''}
+                </p>
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-white group-hover:text-gold-300 transition-colors mb-3">
+                  {featuredPost.data.title}
+                </h2>
+                <p class="text-sm text-white/75 leading-relaxed mb-5">
+                  {featuredPost.data.description ?? featuredPost.data.excerpt}
+                </p>
+                <span class="text-sm font-semibold text-gold-400 inline-flex items-center gap-1.5">
+                  Read Featured Guide →
                 </span>
               </div>
             </div>
-            <div class="p-6">
-              <div class="flex items-center gap-2 text-stone-500 text-xs mb-3">
-                <span>{post.data.date}</span>
-                {post.data.readingTime && (
-                  <>
-                    <span>·</span>
-                    <span>{post.data.readingTime}</span>
-                  </>
-                )}
-              </div>
-              <h3 class="font-serif text-lg font-bold text-white mb-2 group-hover:text-gold-300 transition-colors leading-snug">
-                {post.data.title}
-              </h3>
-              <p class="text-stone-400 text-sm leading-relaxed line-clamp-3 mb-4">
-                {post.data.excerpt}
-              </p>
-              {post.data.tags && (
-                <div class="flex flex-wrap gap-1.5">
-                  {post.data.tags.slice(0, 3).map((tag: string) => (
-                    <span class="text-xs text-stone-500 bg-stone-800 border border-stone-700 rounded px-2 py-0.5">{tag}</span>
-                  ))}
-                </div>
-              )}
-            </div>
           </a>
-        ))}
+        )}
       </div>
+    </section>
 
-      <!-- Research Report CTA -->
-      <div class="bg-gradient-to-r from-stone-900 to-amber-950/30 border border-amber-900/30 rounded-2xl p-8 md:p-10">
-        <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
-          <div class="flex-1">
-            <p class="eyebrow">Deep Research</p>
-            <h3 class="text-2xl font-serif font-bold text-white mb-2">Soil Science & the Organic Paradigm</h3>
-            <p class="text-stone-400 text-sm leading-relaxed max-w-xl">
-              A 15-section peer-reviewed research report covering CEC, calcium science, mycorrhizal networks, synthetic vs. organic systems, and the future of soil ecology. Includes 27 original blueprint diagrams.
-            </p>
-            <div class="flex flex-wrap gap-2 mt-4">
-              {['Soil Chemistry', 'Mycorrhizal Biology', 'Calcium Science', 'Nutritional Density', 'Regenerative Ag'].map(tag => (
-                <span class="text-xs text-amber-400/70 bg-amber-400/10 border border-amber-400/20 rounded-full px-2.5 py-1">{tag}</span>
-              ))}
-            </div>
+    <!-- All Articles Grid -->
+    <section class="py-14">
+      <div class="container-custom">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="eyebrow">All Field Guides</p>
+            <h2 class="font-serif text-3xl font-bold text-white">{allPosts.length} Organic Soil &amp; Amendment Articles</h2>
           </div>
-          <div class="flex-shrink-0">
-            <a href="/research" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-black font-bold px-6 py-3 rounded-xl transition-colors text-sm">
-              Read the Report
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-              </svg>
-            </a>
+          <a href="/ingredients" class="text-xs font-semibold text-gold-400 hover:underline">
+            Jump to 26-Ingredient Reference →
+          </a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+          {otherPosts.map((post) => {
+            const img = resolveBlogImage(post.id, post.data.image);
+            return (
+              <a
+                href={`/blog/${post.id}`}
+                class="cv-card group flex flex-col bg-white/[0.03] border border-white/10 hover:border-gold-500/45 rounded-xl overflow-hidden transition-colors"
+              >
+                <div class="relative aspect-[3/2] overflow-hidden bg-[#0e0e0e]">
+                  <Image
+                    src={img.meta}
+                    alt={img.alt}
+                    width={540}
+                    height={360}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <span class={`absolute top-3 left-3 text-[11px] font-bold border rounded-full px-2.5 py-0.5 ${categoryClass(post.data.category)}`}>
+                    {post.data.category}
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col flex-1">
+                  <p class="text-xs text-white/50 mb-2">
+                    {post.data.date}
+                    {post.data.readingTime ? ` · ${post.data.readingTime}` : ''}
+                  </p>
+                  <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors leading-snug mb-2">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-xs text-white/70 leading-relaxed line-clamp-3 mb-4 flex-1">
+                    {post.data.description ?? post.data.excerpt}
+                  </p>
+                  <span class="text-xs font-semibold text-gold-400">Read Guide →</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+
+        <!-- Research Report Callout -->
+        <div class="rounded-2xl bg-gradient-to-r from-[#0e0e0e] to-gold-900/25 border border-gold-500/30 p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="eyebrow">Paginated 14-Chapter Whitepaper</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              Soil Science &amp; The Organic Paradigm
+            </h2>
+            <p class="text-sm text-white/75">
+              Go deeper into CEC electrochemistry, calcium signaling, mycorrhizal networks, and 60+ peer-reviewed citations—now structured into 14 fast, chapter-by-chapter pages.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="/research/living-soil" class="btn-primary text-sm">Start Chapter 01 →</a>
+            <a href="/research" class="btn-dark text-sm">All 14 Chapters</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Back to products -->
-  <section class="bg-black py-12 border-t border-stone-900">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div>
-        <p class="text-white font-semibold">Ready to put this knowledge to work?</p>
-        <p class="text-stone-400 text-sm">Browse our soil mixes and fertilizer blends — built on everything we know about living soil.</p>
-      </div>
-      <a href="/products" class="flex-shrink-0 inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors border border-stone-700 text-sm">
-        View Products
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
-      </a>
-    </div>
-  </section>
+    </section>
+  </main>
 </BaseLayout>

@@ -1,9 +1,20 @@
 {
-  // Daley Organics — static Astro site on Cloudflare Workers (assets-only)
+  // Daley Organics — Pure Astro v7.4+ static site on Cloudflare Workers Static Assets
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daley-organics",
-  "compatibility_date": "2025-01-01",
+  "account_id": "a5335954d3ced04c5f63a35b0454c266",
+  "compatibility_date": "2026-11-13",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
   }
 }

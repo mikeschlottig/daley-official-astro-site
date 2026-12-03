@@ -1,5 +1,6 @@
 ---
 title: "Perlite: How Volcanic Glass Gives Your Roots Room to Breathe"
+description: "See how expanded volcanic glass perlite improves container drainage, prevents root rot, and maintains oxygen flow in raised garden beds."
 excerpt: "Perlite is expanded volcanic glass that creates permanent drainage channels and air pockets in organic soil. Learn how superheating obsidian at 1,600°F produces this essential amendment."
 date: "July 12, 2026"
 category: "Ingredients"

@@ -1,5 +1,6 @@
 ---
 title: "Fish Bone Meal: The Slow-Release Phosphorus Engine for Root Development"
+description: "Learn how marine fish bone meal provides slow-release organic phosphorus and calcium for deep roots, heavy blooms, and stronger fruit set."
 excerpt: "Fish bone meal delivers slow-release phosphorus and calcium from Pacific fishery byproducts. Learn how enzymatic processing creates the sustained P₂O₅ availability that roots depend on."
 date: "July 12, 2026"
 category: "Ingredients"

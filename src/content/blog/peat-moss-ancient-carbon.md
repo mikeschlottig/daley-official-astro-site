@@ -1,5 +1,6 @@
 ---
 title: "Peat Moss: 10,000 Years of Carbon Storage in Your Garden Bed"
+description: "Understand how sphagnum peat moss builds moisture retention, aeration, and stable organic carbon structure inside professional soil mixes."
 excerpt: "Sphagnum peat moss delivers acidic pH buffering and exceptional water retention to organic soil. Learn how millennia of bog formation creates this essential soil amendment."
 date: "July 12, 2026"
 category: "Ingredients"

@@ -1,5 +1,6 @@
 ---
 title: "Alfalfa Meal: The Growth Hormone Your Soil Microbes Are Craving"
+description: "Learn how organic alfalfa meal and natural triacontanol stimulate soil microbes, accelerate root growth, and boost yields in Southern Oregon gardens."
 excerpt: "Alfalfa meal delivers triacontanol — a natural plant growth stimulant — alongside moderate nitrogen and exceptional microbial food value. Learn why this legume byproduct supercharges soil biology."
 date: "July 12, 2026"
 category: "Ingredients"

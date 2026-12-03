@@ -1,59 +1,130 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
-import bannerImage from '../assets/images/banner-image.png';
-import { Preloader } from '../components/Preloader';
-import { Hero } from '../components/Hero';
-import { ProductShowcase } from '../components/ProductShowcase';
-import { GardenCarousel } from '../components/GardenCarousel';
-import { OurStory } from '../components/OurStory';
+import Hero from '../components/Hero.astro';
+import ProductShowcase from '../components/ProductShowcase.astro';
 import News from '../components/News.astro';
 import GoogleReviews from '../components/GoogleReviews.astro';
-import { ContactForm } from '../components/ContactForm';
-import { siteConfig } from '../lib/site-config';
+import ContactForm from '../components/ContactForm.astro';
 import HomepageSchema from '../components/schema/HomepageSchema.astro';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+import { researchChapters } from '../data/research-chapters';
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const brandBanner = siteImages['banner-daley-organics.webp'];
+const brandBannerAlt = siteImageAlts['banner-daley-organics.webp'];
+const cofBanner = siteImages['banner-cof-logo.webp'];
+const cofBannerAlt = siteImageAlts['banner-cof-logo.webp'];
+
+const featuredChapters = [
+  researchChapters[0],  // Living Soil
+  researchChapters[1],  // Electrochemistry / CEC
+  researchChapters[5],  // Centrality of Calcium
+  researchChapters[10], // Mycorrhizal Paradigm
+];
 ---
 
 <BaseLayout
-  title={siteConfig.title}
-  description={siteConfig.description}
-  keywords={siteConfig.keywords}
-  ogImage={siteConfig.ogImage}
-  canonical={canonical}
+  title="Daley Organics — Organic Soil & Fertilizer | Grants Pass"
+  description="Premium organic soil mixes, compost, and 25-ingredient complete fertilizers from Daley Organics in Grants Pass, Oregon. Call (541) 441-0510 for pickup or delivery."
+  keywords="organic soil mix Grants Pass Oregon, bulk organic fertilizer Rogue Valley, Daleys Mix, Merlin Blend, organic compost Southern Oregon, worm castings, bat guano, kelp meal, mycorrhiza"
+  ogImage="/og/home.jpg"
+  ogImageAlt="Daley Organics living organic soil mixes and complete fertilizers in Grants Pass, Oregon"
+  canonical="https://daleyorganics.com"
 >
   <HomepageSchema slot="head" />
-  <!-- Preloader: locks scroll, fires preloader:complete event when done -->
-  <Preloader client:load />
 
-  <div class="min-h-screen bg-[#141414]">
-    <main>
-      <!-- Hero: waits for preloader:complete event to start animations -->
-      <Hero client:load />
+  <main>
+    <!-- 1. Immediate LCP Hero -->
+    <Hero />
 
-      <!-- Banner image: between hero and product showcase -->
-      <div class="w-full">
-        <Image src={bannerImage} alt="Daley Organics" width={1920} height={600} loading="lazy" class="w-full object-cover" />
+    <!-- 2. Brand Visual Banner -->
+    <section aria-label="Daley Organics Brand Showcase" class="bg-[#0e0e0e] border-y border-white/10">
+      <div class="container-custom py-6">
+        <div class="rounded-xl overflow-hidden border border-white/10">
+          <Image
+            src={brandBanner}
+            alt={brandBannerAlt}
+            width={1440}
+            height={600}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto object-cover"
+          />
+        </div>
       </div>
+    </section>
 
-      <!-- Interactive product showcase with tab switching -->
-      <ProductShowcase client:visible />
+    <!-- 3. Signature Soil & Fertilizer Blends -->
+    <ProductShowcase />
 
-      <!-- Auto-advancing garden photo carousel -->
-      <GardenCarousel client:visible />
+    <!-- 4. Paginated Research Whitepaper Bridge -->
+    <section id="research-spotlight" class="section-padding bg-[#0e0e0e] border-b border-white/10">
+      <div class="container-custom">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <span class="eyebrow">14-Chapter Whitepaper · 60+ Citations</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+              Soil Science &amp; <span class="text-gold-400">The Organic Paradigm</span>
+            </h2>
+            <p class="text-white/70 text-sm sm:text-base leading-relaxed mb-6">
+              Why we formulate around living microbiology instead of synthetic NPK salts. Read our peer-reviewed, chapter-by-chapter whitepaper with 27 visual soil blueprints.
+            </p>
+            <div class="rounded-xl overflow-hidden border border-white/10 mb-6">
+              <Image
+                src={cofBanner}
+                alt={cofBannerAlt}
+                width={800}
+                height={446}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="/research/living-soil" class="btn-primary text-xs sm:text-sm">
+                Start Chapter 1 →
+              </a>
+              <a href="/research" class="btn-dark text-xs sm:text-sm">
+                All 14 Chapters
+              </a>
+            </div>
+          </div>
 
-      <!-- Our Story with tab content switching -->
-      <OurStory client:visible />
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            {featuredChapters.map((ch) => (
+              <a
+                href={`/research/${ch.slug}`}
+                class="group p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/45 transition-colors flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="font-mono text-gold-400 font-semibold">
+                      Chapter {String(ch.index).padStart(2, '0')}
+                    </span>
+                    <span class="text-white/45">{ch.part}</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors mb-2">
+                    {ch.title}
+                  </h3>
+                  <p class="text-xs text-white/65 leading-relaxed line-clamp-3">{ch.tldr}</p>
+                </div>
+                <span class="text-xs font-semibold text-gold-400 mt-4 inline-flex items-center gap-1">
+                  Read Chapter →
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- Blog + Testimonials: static Astro — zero JS shipped for this section -->
-      <News />
+    <!-- 5. Top 4 Curated Growing Guides (links to all 27 on /blog) -->
+    <News />
 
-      <!-- Google Reviews: real reviews from Google Maps -->
-      <GoogleReviews />
+    <!-- 6. Verified Google Social Proof -->
+    <GoogleReviews />
 
-      <!-- Contact form with submission state -->
-      <ContactForm client:visible />
-    </main>
-  </div>
+    <!-- 7. Visit Yard, Click-to-Call & Contact Form -->
+    <ContactForm />
+  </main>
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 title: "Greensand: 70 Million Years of Ocean Minerals in Your Garden"
+description: "Discover how 70-million-year-old ocean-bed greensand conditions heavy Oregon clay soil while supplying slow-release potassium and iron."
 excerpt: "Greensand is a Cretaceous-era marine sediment delivering slow-release potassium, iron, and 30+ trace minerals. Learn how this 70-million-year-old glauconite deposit conditions soil structure."
 date: "July 12, 2026"
 category: "Ingredients"

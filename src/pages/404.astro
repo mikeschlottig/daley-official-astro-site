@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClickToCall from '../components/ClickToCall.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Daley Organics"
+  description="The page you requested could not be found. Browse Daley Organics soil blends, ingredients, soil science research, or call our Grants Pass yard."
+  ogImage="/og/home.jpg"
+  noindex={true}
+>
+  <main class="pt-[72px] min-h-[70vh] flex items-center bg-[#141414]">
+    <div class="container-custom py-20 max-w-2xl text-center">
+      <p class="eyebrow">404 — Not Found</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">
+        That Page Isn’t in the Soil Bed
+      </h1>
+      <p class="text-white/70 mb-8">
+        Use the links below to find our organic soil blends, 26-ingredient library, paginated research report, or call our Grants Pass yard directly.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 mb-8">
+        <a href="/" class="btn-primary text-sm">Return Home</a>
+        <a href="/products" class="btn-dark text-sm">Soil Blends</a>
+        <a href="/research" class="btn-dark text-sm">Research Report</a>
+        <a href="/blog" class="btn-dark text-sm">Growing Guides</a>
+      </div>
+      <div class="max-w-lg mx-auto text-left">
+        <ClickToCall variant="card" />
+      </div>
+    </div>
+  </main>
+</BaseLayout>

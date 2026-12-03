@@ -1,29 +1,43 @@
 ---
 import '../styles/global.css';
-import { Navigation } from '../components/Navigation';
-import { Footer } from '../components/Footer';
-import { ScrollToTop } from '../components/ScrollToTop';
+import { Font } from 'astro:assets';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import ClickToCall from '../components/ClickToCall.astro';
+import ScrollToTop from '../components/ScrollToTop.astro';
+import { absoluteUrl, clampDescription, clampTitle } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   keywords?: string;
   ogImage?: string;
-  ogType?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
   canonical?: string;
+  prevUrl?: string;
+  nextUrl?: string;
+  noindex?: boolean;
 }
 
 const {
-  title = "Daley Organics - Premium Organic Soil Solutions | Grants Pass, Oregon",
-  description = "Premium organic soil, compost, mulch, and fertilizer blends from Daley Organics in Grants Pass, Oregon. Feed the microbes. Grow Bigger. Grow Better.",
-  keywords = "organic soil mix Grants Pass Oregon, bulk organic fertilizer Rogue Valley, Daley's Mix premium growing media, organic compost Southern Oregon, worm castings, bat guano, kelp meal, mycorrhiza, glacial rock dust, organic gardening Grants Pass, soil amendments Oregon, bulk soil pickup Grants Pass",
-  ogImage = "/images/hero-garden.jpg",
-  ogType = "website",
-  canonical = "",
+  title = 'Daley Organics — Living Organic Soil | Grants Pass, OR',
+  description = 'Premium organic soil mixes, compost, and 25-ingredient complete fertilizers from Daley Organics in Grants Pass, Oregon. Call (541) 441-0510 for bulk pickup.',
+  keywords = 'organic soil mix Grants Pass Oregon, bulk organic fertilizer Rogue Valley, Daleys Mix growing media, organic compost Southern Oregon, worm castings, bat guano, kelp meal, mycorrhiza, soil amendments Oregon',
+  ogImage = '/og/home.jpg',
+  ogImageAlt = 'Daley Organics — Premium organic soil mixes and complete fertilizers in Grants Pass, Oregon',
+  ogType = 'website',
+  canonical = '',
+  prevUrl,
+  nextUrl,
+  noindex = false,
 } = Astro.props;
 
-// Compute canonical from current page path if not explicitly provided
-const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).href;
+const safeTitle = clampTitle(title);
+const safeDescription = clampDescription(description);
+const normalizedPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const canonicalUrl = canonical || absoluteUrl(normalizedPath);
+const ogImageAbs = absoluteUrl(ogImage);
 ---
 
 <!DOCTYPE html>
@@ -32,58 +46,72 @@ const canonicalUrl = canonical || new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO -->
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <link rel="canonical" href={canonicalUrl} />
+    <!-- Astro 7 Local-Bundled Webfonts (zero external runtime font stall) -->
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-sans" preload />
 
-    <!-- Open Graph (Facebook / Instagram link previews) -->
+    <!-- Primary SEO -->
+    <title>{safeTitle}</title>
+    <meta name="description" content={safeDescription} />
+    <meta name="keywords" content={keywords} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    {prevUrl && <link rel="prev" href={absoluteUrl(prevUrl)} />}
+    {nextUrl && <link rel="next" href={absoluteUrl(nextUrl)} />}
+
+    <!-- Open Graph (Rich Link Previews) -->
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={`https://daleyorganics.com${ogImage}`} />
+    <meta property="og:title" content={safeTitle} />
+    <meta property="og:description" content={safeDescription} />
+    <meta property="og:image" content={ogImageAbs} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Daley Organics" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`https://daleyorganics.com${ogImage}`} />
+    <meta name="twitter:title" content={safeTitle} />
+    <meta name="twitter:description" content={safeDescription} />
+    <meta name="twitter:image" content={ogImageAbs} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
-    <!-- Geo tags for local SEO -->
+    <!-- Local Geo Signals -->
     <meta name="geo.region" content="US-OR" />
     <meta name="geo.placename" content="Grants Pass, Oregon" />
     <meta name="geo.position" content="42.5432168;-123.3884123" />
     <meta name="ICBM" content="42.5432168, -123.3884123" />
 
-    <!-- Favicons -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Complete Brand Favicon Suite -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#141414" />
 
-    <!-- Page-specific schema injected via head slot -->
+    <!-- Single Linked JSON-LD @graph per page -->
     <slot name="head" />
   </head>
-  <body>
-    <Navigation client:load />
-    <slot />
-    <Footer client:visible />
-    <ScrollToTop client:load />
+  <body class="bg-[#141414] text-white antialiased pb-16 lg:pb-0">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <Navigation currentPath={normalizedPath} />
+
+    <div id="main-content" tabindex="-1">
+      <slot />
+    </div>
+
+    <Footer />
+    <ClickToCall variant="mobile-bar" />
+    <ScrollToTop />
 
     <!--
-      Voice assistant — a floating "Talk to the yard" launcher. The visitor
-      speaks, the assistant answers about blends, compost and delivery, takes
-      their details, and files a message the yard reads.
-
-      Source: /home/mikes/daley-organics-voice (Worker `daley-organics-voice`).
-      The widget mounts into its own shadow root, so nothing here can style it
-      and it cannot style anything here. It requests the microphone as this
-      origin — no iframe — and the Worker only answers the origins in its
-      ALLOWED_ORIGINS list, which is this domain and its www form.
-
-      `defer` so it never blocks first paint; if it fails to load the page is
-      unchanged.
+      Voice assistant ("Talk to the yard") — Worker `daley-organics-voice`.
+      Mounts into an isolated shadow root with `defer` so it never blocks paint.
     -->
     <script src="https://daley-organics-voice.ceo-a53.workers.dev/embed.js" defer is:inline></script>
   </body>

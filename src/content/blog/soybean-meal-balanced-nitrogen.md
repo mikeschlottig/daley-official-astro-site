@@ -1,5 +1,6 @@
 ---
 title: "Soybean Meal: The Balanced Nitrogen Source That Feeds Microbes First"
+description: "Feed soil microbes with plant-based organic soybean meal providing steady slow-release nitrogen and amino acids for lush garden growth."
 excerpt: "Soybean meal delivers 7-1-2 NPK through gentle microbial decomposition over 60-90 days. Learn why this protein-rich legume byproduct is the steady nitrogen backbone in Daley Organics blends."
 date: "July 12, 2026"
 category: "Ingredients"

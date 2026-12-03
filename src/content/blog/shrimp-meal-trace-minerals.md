@@ -1,5 +1,6 @@
 ---
 title: "Shrimp Meal: Micronutrient-Dense Shell Waste That Supercharges Soil Biology"
+description: "Unlock natural chitin pest defense, calcium, and marine trace minerals with organic shrimp meal in Rogue Valley vegetable and flower beds."
 excerpt: "Shrimp meal delivers chitin, astaxanthin, and concentrated trace minerals from Pacific shrimp processing. Learn why Daley Organics uses three crustacean sources for layered biological defense."
 date: "July 12, 2026"
 category: "Ingredients"

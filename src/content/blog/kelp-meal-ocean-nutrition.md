@@ -1,5 +1,6 @@
 ---
 title: "The Power of Kelp: Ocean Nutrition for Your Garden"
+description: "Boost crop resilience and BRIX with cold-water organic kelp meal packed with 60+ marine trace minerals and natural growth hormones."
 excerpt: "Discover how kelp meal provides over 70 micronutrients and natural growth hormones for healthier plants."
 date: "April 21, 2026"
 category: "Ingredients"

@@ -1,7 +1,27 @@
 ---
-// HomepageSchema.astro — LandscapingSupplies + WebSite @graph
-// Source: daley-organics-schema-v2.json → "homepage"
-import schemaData from '../../data/daley-organics-schema-v2.json';
-const schema = schemaData.homepage;
+import {
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../../lib/seo';
+
+const canonicalUrl = SITE_ORIGIN;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: 'Daley Organics — Organic Soil & Fertilizer | Grants Pass',
+      description:
+        'Premium organic soil mixes, compost, and 25-ingredient complete fertilizers from Daley Organics in Grants Pass, Oregon. Call (541) 441-0510 for pickup or delivery.',
+      imageUrl: `${SITE_ORIGIN}/og/home.jpg`,
+    }),
+    buildBreadcrumbNode(canonicalUrl, [{ name: 'Home', path: '/' }]),
+  ],
+};
 ---
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

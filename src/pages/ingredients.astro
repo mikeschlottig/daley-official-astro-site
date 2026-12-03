@@ -1,15 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { siteConfig } from '../lib/site-config';
 import IngredientsSchema from '../components/schema/IngredientsSchema.astro';
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
-const pageTitle = "Organic Soil Ingredients — What's Inside Daley Organics Mixes";
-const pageDescription = "Explore every ingredient in Daley Organics soil mixes and fertilizer blends. From worm castings to mycorrhiza, learn how each amendment feeds your soil biology.";
+const pageTitle = "26 Organic Soil Ingredients | Daley Organics";
+const pageDescription = "Explore all 26 organic amendments in Daley Organics soil mixes and fertilizers — from worm castings and kelp meal to mycorrhiza and glacial rock dust.";
 
 // Map ingredient slugs to their blog post slugs (for visible "Read more" links)
-const ingredientBlogSlugs = {
+const ingredientBlogSlugs: Record<string, string> = {
   'coco-fiber': 'coco-coir-sustainable-alternative',
   'peat-moss': 'peat-moss-ancient-carbon',
   'perlite': 'perlite-volcanic-glass-drainage',
@@ -288,6 +287,8 @@ const totalIngredients = baseMedia.length + fertilizerBlend.length;
   title={pageTitle}
   description={pageDescription}
   keywords="organic soil ingredients, worm castings benefits, mycorrhiza soil, kelp meal fertilizer, bat guano organic, humic acids soil, greensand garden, organic soil amendments Grants Pass Oregon"
+  ogImage="/og/ingredients.jpg"
+  ogImageAlt="26 organic soil amendments and complete fertilizer ingredients used by Daley Organics"
   canonical={canonical}
 >
   <IngredientsSchema slot="head" />
@@ -340,6 +341,7 @@ const totalIngredients = baseMedia.length + fertilizerBlend.length;
         <a href="#base-media" class="text-stone-300 hover:text-gold-400 transition-colors border border-stone-700 hover:border-gold-500/40 rounded-lg px-3 py-1.5">Base Media</a>
         <a href="#fertilizer-blend" class="text-stone-300 hover:text-gold-400 transition-colors border border-stone-700 hover:border-gold-500/40 rounded-lg px-3 py-1.5">Fertilizer Blend</a>
         <a href="#found-in" class="text-stone-300 hover:text-gold-400 transition-colors border border-stone-700 hover:border-gold-500/40 rounded-lg px-3 py-1.5">Found In Chart</a>
+        <a href="/research" class="text-stone-300 hover:text-gold-400 transition-colors border border-stone-700 hover:border-gold-500/40 rounded-lg px-3 py-1.5">Soil Science Whitepaper</a>
         <a href="/products" class="text-gold-400 hover:text-gold-300 transition-colors font-semibold">→ View Products</a>
       </div>
     </div>

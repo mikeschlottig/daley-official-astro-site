@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import blueprintDims from '../../data/blueprint-dimensions.json';
+import {
+  RESEARCH_REPORT_META,
+  researchChapters,
+  type ResearchChapter,
+} from '../../data/research-chapters';
+import {
+  ORGANIZATION_ID,
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return researchChapters.map((chapter, idx) => ({
+    params: { slug: chapter.slug },
+    props: {
+      chapter,
+      prevChapter: idx > 0 ? researchChapters[idx - 1] : null,
+      nextChapter: idx < researchChapters.length - 1 ? researchChapters[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  chapter: ResearchChapter;
+  prevChapter: ResearchChapter | null;
+  nextChapter: ResearchChapter | null;
+}
+
+const { chapter, prevChapter, nextChapter } = Astro.props;
+const canonicalUrl = `${SITE_ORIGIN}/research/${chapter.slug}`;
+const ogImagePath = `/og/research-${chapter.slug}.jpg`;
+const dimMap = blueprintDims as Record<string, { width: number; height: number }>;
+
+const kindLabel: Record<string, string> = {
+  product: 'Product',
+  ingredient: 'Ingredient',
+  blog: 'Growing Guide',
+};
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: chapter.seoTitle,
+      description: chapter.metaDescription,
+      imageUrl: `${SITE_ORIGIN}${ogImagePath}`,
+    }),
+    {
+      '@type': 'ScholarlyArticle',
+      '@id': `${canonicalUrl}#article`,
+      headline: `Chapter ${chapter.index}: ${chapter.title}`,
+      description: chapter.metaDescription,
+      image: `${SITE_ORIGIN}${ogImagePath}`,
+      articleSection: chapter.part,
+      position: chapter.index,
+      author: { '@type': 'Person', name: RESEARCH_REPORT_META.author },
+      publisher: { '@id': ORGANIZATION_ID },
+      datePublished: RESEARCH_REPORT_META.datePublished,
+      dateModified: RESEARCH_REPORT_META.dateModified,
+      isPartOf: {
+        '@type': 'ScholarlyArticle',
+        '@id': `${SITE_ORIGIN}/research#article`,
+        name: RESEARCH_REPORT_META.title,
+        url: `${SITE_ORIGIN}/research`,
+      },
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.tldr-block', 'article h2'],
+      },
+    },
+    buildBreadcrumbNode(canonicalUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Research Report', path: '/research' },
+      { name: `Ch. ${chapter.index}: ${chapter.title}`, path: `/research/${chapter.slug}` },
+    ]),
+  ],
+};
+---
+
+<BaseLayout
+  title={chapter.seoTitle}
+  description={chapter.metaDescription}
+  keywords={`${chapter.title}, ${chapter.part}, organic soil science, living soil, Daley Organics Grants Pass`}
+  ogImage={ogImagePath}
+  ogImageAlt={`Chapter ${chapter.index}: ${chapter.title} — Daley Organics Soil Science Research`}
+  ogType="article"
+  canonical={canonicalUrl}
+  prevUrl={prevChapter ? `/research/${prevChapter.slug}` : '/research'}
+  nextUrl={nextChapter ? `/research/${nextChapter.slug}` : undefined}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <main class="pt-[72px] bg-[#141414] min-h-screen">
+    <!-- Chapter Sub-Bar -->
+    <div class="bg-[#0e0e0e] border-b border-white/10">
+      <div class="container-custom max-w-4xl py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-white/60">
+          <a href="/" class="hover:text-gold-400">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/research" class="hover:text-gold-400">Research Report</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gold-400 font-semibold">Chapter {String(chapter.index).padStart(2, '0')} of {researchChapters.length}</span>
+        </nav>
+        <div class="flex items-center gap-3 text-white/55">
+          <span>{chapter.part}</span>
+          <span aria-hidden="true">·</span>
+          <span>{chapter.readingTime}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chapter Article -->
+    <article class="container-custom max-w-4xl py-12 md:py-16">
+      <header class="mb-8">
+        <span class="eyebrow">
+          Chapter {String(chapter.index).padStart(2, '0')} of {researchChapters.length} · {chapter.part}
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight mb-5">
+          {chapter.title}
+        </h1>
+
+        <!-- TL;DR Executive Summary -->
+        <div class="tldr-block rounded-xl bg-gold-900/25 border border-gold-500/35 p-5">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-2">Key Takeaway (TL;DR)</p>
+          <p class="text-sm sm:text-base text-white/85 leading-relaxed">{chapter.tldr}</p>
+        </div>
+      </header>
+
+      <!-- Structured Chapter Content -->
+      <div class="space-y-5 text-white/80 text-base leading-relaxed">
+        {chapter.content.map((block) => {
+          if ('h2' in block) {
+            return (
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white pt-5 pb-2 border-b border-white/10">
+                {block.h2}
+              </h2>
+            );
+          }
+          if ('h3' in block) {
+            return <h3 class="font-serif text-xl font-bold text-gold-300 pt-3">{block.h3}</h3>;
+          }
+          if ('p' in block) {
+            return <p>{block.p}</p>;
+          }
+          if ('quote' in block) {
+            return (
+              <blockquote class="border-l-2 border-gold-500 pl-5 py-2 bg-white/[0.03] rounded-r-lg italic text-white/85 text-sm sm:text-base my-6">
+                {block.quote}
+              </blockquote>
+            );
+          }
+          if ('bullets' in block) {
+            return (
+              <ul class="space-y-2.5 my-4">
+                {block.bullets.map((b) => (
+                  <li class="flex items-start gap-3 text-sm sm:text-base">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2.5 shrink-0" aria-hidden="true"></span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            );
+          }
+          if ('table' in block) {
+            return (
+              <div class="overflow-x-auto rounded-xl border border-white/15 my-6">
+                {block.table.title && (
+                  <div class="bg-[#0e0e0e] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-gold-400 border-b border-white/10">
+                    {block.table.title}
+                  </div>
+                )}
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-white/[0.04]">
+                    <tr>
+                      {block.table.headers.map((h) => (
+                        <th class="px-4 py-3 text-xs font-semibold text-white/85">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.table.rows.map((row, ri) => (
+                      <tr class={`border-t border-white/10 ${ri % 2 === 0 ? 'bg-white/[0.015]' : ''}`}>
+                        {row.map((cell) => (
+                          <td class="px-4 py-3 text-xs sm:text-sm text-white/75">{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          }
+          return null;
+        })}
+      </div>
+
+      <!-- Optimized WebP Blueprints -->
+      {chapter.blueprints.length > 0 && (
+        <section class="mt-10 pt-8 border-t border-white/10" aria-label="Chapter visual blueprints">
+          <h2 class="font-serif text-2xl font-bold text-white mb-5">Soil Science Blueprints</h2>
+          <div class={`grid gap-5 ${chapter.blueprints.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2'}`}>
+            {chapter.blueprints.map((bp) => {
+              const d = dimMap[bp.file] ?? { width: 1200, height: 675 };
+              return (
+                <figure class="rounded-xl overflow-hidden border border-white/15 bg-[#0e0e0e]">
+                  <img
+                    src={`/blueprints-webp/${bp.file}`}
+                    alt={bp.alt}
+                    width={d.width}
+                    height={d.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full h-auto block"
+                  />
+                  <figcaption class="px-4 py-2.5 text-xs text-white/65 text-center border-t border-white/10">
+                    {bp.caption}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <!-- Deep Contextual Internal Links: Apply This Science -->
+      <aside class="mt-10 p-6 rounded-xl bg-white/[0.03] border border-gold-500/30">
+        <p class="eyebrow">Apply This Science in Your Garden</p>
+        <h2 class="font-serif text-2xl font-bold text-white mb-4">Related Blends, Ingredients &amp; Guides</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {chapter.relatedLinks.map((link) => (
+            <a
+              href={link.href}
+              class="flex items-center justify-between gap-3 p-3.5 rounded-lg bg-[#141414] border border-white/10 hover:border-gold-500/45 transition-colors group"
+            >
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400 block">
+                  {kindLabel[link.kind] ?? 'Guide'}
+                </span>
+                <span class="text-sm text-white group-hover:text-gold-300 font-medium">{link.label}</span>
+              </div>
+              <span class="text-gold-400 text-sm shrink-0">→</span>
+            </a>
+          ))}
+        </div>
+      </aside>
+
+      <!-- Paginated Prev / Next Navigation -->
+      <nav aria-label="Chapter pagination" class="mt-12 pt-8 border-t border-white/10 grid sm:grid-cols-2 gap-4">
+        {prevChapter ? (
+          <a
+            href={`/research/${prevChapter.slug}`}
+            class="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/45 transition-colors"
+          >
+            <span class="text-xs uppercase tracking-wider text-white/50 block mb-1">
+              ← Previous · Chapter {String(prevChapter.index).padStart(2, '0')}
+            </span>
+            <span class="font-serif text-xl font-bold text-white">{prevChapter.title}</span>
+          </a>
+        ) : (
+          <a
+            href="/research"
+            class="p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/45 transition-colors"
+          >
+            <span class="text-xs uppercase tracking-wider text-white/50 block mb-1">← Overview</span>
+            <span class="font-serif text-xl font-bold text-white">Research Report Table of Contents</span>
+          </a>
+        )}
+
+        {nextChapter ? (
+          <a
+            href={`/research/${nextChapter.slug}`}
+            class="p-5 rounded-xl bg-gold-500/10 border border-gold-500/35 hover:border-gold-400 transition-colors sm:text-right"
+          >
+            <span class="text-xs uppercase tracking-wider text-gold-400 block mb-1">
+              Next · Chapter {String(nextChapter.index).padStart(2, '0')} →
+            </span>
+            <span class="font-serif text-xl font-bold text-white">{nextChapter.title}</span>
+          </a>
+        ) : (
+          <a
+            href="/products"
+            class="p-5 rounded-xl bg-gold-500/10 border border-gold-500/35 hover:border-gold-400 transition-colors sm:text-right"
+          >
+            <span class="text-xs uppercase tracking-wider text-gold-400 block mb-1">
+              End of Whitepaper →
+            </span>
+            <span class="font-serif text-xl font-bold text-white">Explore Daley Organics Soil Blends</span>
+          </a>
+        )}
+      </nav>
+
+      <!-- Compact Chapter Pill Bar -->
+      <nav aria-label="Jump to research chapter" class="mt-8 pt-6 border-t border-white/10">
+        <p class="text-xs uppercase tracking-wider text-white/50 mb-3">All 14 Chapters</p>
+        <div class="flex flex-wrap gap-2">
+          {researchChapters.map((c) => {
+            const current = c.slug === chapter.slug;
+            return (
+              <a
+                href={`/research/${c.slug}`}
+                aria-current={current ? 'page' : undefined}
+                title={`Chapter ${c.index}: ${c.title}`}
+                class={`px-3 py-1.5 rounded text-xs font-mono transition-colors border ${
+                  current
+                    ? 'bg-gold-500 text-[#0e0e0e] border-gold-500 font-bold'
+                    : 'bg-white/[0.03] text-white/70 border-white/10 hover:border-gold-500/45 hover:text-white'
+                }`}
+              >
+                {String(c.index).padStart(2, '0')}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 title: "Gypsum's Great Transformation: From Egyptian Pyramids to Perfect Soil Structure"
+description: "Break up compacted Rogue Valley clay soil without shifting pH using organic agricultural gypsum rich in soluble calcium and sulfur."
 excerpt: "The mineral that built the pyramids also builds perfect soil structure. Gypsum's unique ability to break up clay without changing pH makes it the most underrated amendment in organic gardening."
 date: "April 27, 2026"
 category: "Soil Science"

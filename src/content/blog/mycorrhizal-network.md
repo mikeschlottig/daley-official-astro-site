@@ -1,5 +1,6 @@
 ---
 title: "The Mycorrhizae Mafia: The Underground Network That Controls Your Garden"
+description: "Explore how beneficial mycorrhizal fungi expand plant root reach 60-100x, unlock soil phosphorus, and boost drought tolerance organically."
 excerpt: "Mycorrhizal fungi have been running a 400-million-year partnership with plants — trading phosphorus and water for sugar. Learn why most gardeners accidentally destroy it and how to rebuild it."
 date: "April 29, 2026"
 category: "Soil Science"

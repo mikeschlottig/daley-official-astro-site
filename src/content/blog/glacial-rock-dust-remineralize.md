@@ -1,5 +1,6 @@
 ---
 title: "Remineralize Your Soil with Glacial Rock Dust"
+description: "Remineralize depleted garden beds with glacial rock dust supplying broad-spectrum trace minerals for higher BRIX and pest-resistant crops."
 excerpt: "How adding trace minerals can revitalize tired soil and boost plant immunity."
 date: "April 25, 2026"
 category: "Ingredients"

@@ -1,5 +1,6 @@
 ---
 title: "Pumice: The Porous Volcanic Rock That Never Compacts"
+description: "Why porous Oregon volcanic pumice never floats or compacts, delivering permanent root-zone aeration and trace minerals to living soil."
 excerpt: "Pumice is a lightweight volcanic rock with permanent pore structure and measurable CEC. Learn why Daley Organics uses both pumice and perlite for superior root zone performance."
 date: "July 12, 2026"
 category: "Ingredients"

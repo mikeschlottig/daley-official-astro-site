@@ -1,42 +1,35 @@
-# Daley Organics — llms.txt
-# Overview for AI language models and crawlers
+# Daley Organics
 
-## About
-Daley Organics is a premium organic soil and fertilizer company based in Grants Pass, Oregon (Rogue Valley). Founded by Cameron Daley, the company is committed to sustainable agriculture and soil health.
+> Premium living organic soil mixes, multi-ingredient compost, and 25-ingredient complete organic fertilizers crafted in Grants Pass, Oregon since 2014.
 
-## Products
-- **Daley's Mix** — Elite professional blend. 21 organic amendments + complete fertilizer. $140/yd³.
-- **Premium Soil Mix** — Foundation blend. 20 amendments + complete fertilizer. $130/yd³.
-- **Merlin Blend** — High-volume landscape and garden mix. $55/yd³.
-- **Grow Blend (5-4-2)** — Organic vegetative growth fertilizer.
-- **Bloom Blend (2-7-7)** — High-phosphorus organic flowering fertilizer.
-- **Premium Organic Compost** — 100% organic compost for soil rehabilitation.
+- **Location:** 8470 Monument Dr, Grants Pass, OR 97526 (Southern Oregon / Rogue Valley)
+- **Phone:** (541) 441-0510 (`+15414410510`)
+- **Hours:** Mon–Sat, 9:00 AM – 5:00 PM (seasonal; off-season by call)
+- **Google Maps:** https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn
 
-## Ordering
-- Bulk pickup only from 8470 Monument Dr, Grants Pass, OR 97526.
-- Delivery available for bulk orders (10 yard minimum) with special arrangements.
-- Open 9am–5pm Mon–Sat (Spring/Summer). Call for off-season scheduling.
-- Phone: (541) 441-0510
+## Core Pages
 
-## Key Pages
-- Homepage: https://daleyorganics.com/
-- Products: https://daleyorganics.com/products
-- Blog / Soil Science Articles: https://daleyorganics.com/blog
-- Research Whitepaper: https://daleyorganics.com/research
-- Ingredient Library (26 amendments): https://daleyorganics.com/ingredients
-- FAQ: https://daleyorganics.com/faq
-- Privacy Policy: https://daleyorganics.com/privacy
-- Terms of Service: https://daleyorganics.com/terms
+- [Home](https://daleyorganics.com): Overview of living organic soil blends, yard pickup, and bulk delivery.
+- [Organic Soil Products](https://daleyorganics.com/products): Daley's Mix, Premium Soil Mix, Merlin Blend + COF, Grow Blend 5-4-2, Bloom Blend 2-7-7, and Organic Compost.
+- [26-Ingredient Library](https://daleyorganics.com/ingredients): Complete breakdown of every base medium, biological inoculant, mineral, and slow-release amendment.
+- [Bulk Soil Delivery](https://daleyorganics.com/delivery): Flatbed & dump truck delivery across Josephine County ([Murphy](https://daleyorganics.com/delivery/murphy), [Williams](https://daleyorganics.com/delivery/williams), Grants Pass, Merlin, Rogue River).
+- [Frequently Asked Questions](https://daleyorganics.com/faq): Minimum orders, pickup scheduling, organic certification, and application rates.
+- [Growing Guides Blog](https://daleyorganics.com/blog): 27 deep-dive field guides on individual organic soil amendments and living soil science.
 
-## Service Area
-Grants Pass, Oregon and surrounding Rogue Valley (within ~50 miles).
+## Paginated Research Whitepaper: Soil Science & The Organic Paradigm
 
-## Certifications
-Certified organic products.
-
-## Contact
-- Address: 8470 Monument Dr, Grants Pass, OR 97526
-- Phone: (541) 441-0510
-- Email: macmonk@live.com
-- Facebook: https://www.facebook.com/people/Daley-Organics/100035320282815/
-- Instagram: https://www.instagram.com/dirtydaley/
+- [Research Whitepaper Overview](https://daleyorganics.com/research): 14 chapters, 60+ peer-reviewed references, 27 blueprints.
+- [Ch. 01 — The Living Soil Matrix](https://daleyorganics.com/research/living-soil)
+- [Ch. 02 — Electrochemistry of Soil (CEC)](https://daleyorganics.com/research/electrochemistry)
+- [Ch. 03 — Fallacy of Synthetic Over-Reliance](https://daleyorganics.com/research/synthetic-fallacy)
+- [Ch. 04 — Regenerative & Organic Counter-Approach](https://daleyorganics.com/research/regenerative)
+- [Ch. 05 — Nutritional Density & Human Health](https://daleyorganics.com/research/nutritional-density)
+- [Ch. 06 — Centrality of Calcium](https://daleyorganics.com/research/calcium-centrality)
+- [Ch. 07 — Calcium as Second Messenger](https://daleyorganics.com/research/calcium-signaling)
+- [Ch. 08 — The Ca:Mg Ratio Debate](https://daleyorganics.com/research/ca-mg-ratio)
+- [Ch. 09 — Nutritional Bioavailability](https://daleyorganics.com/research/bioavailability)
+- [Ch. 10 — Plant Immunity & Nutrient Balance](https://daleyorganics.com/research/plant-immunity)
+- [Ch. 11 — The Mycorrhizal Paradigm](https://daleyorganics.com/research/mycorrhiza)
+- [Ch. 12 — CMN Mechanisms & Mother Trees](https://daleyorganics.com/research/common-mycelial-networks)
+- [Ch. 13 — Future of Soil Ecology](https://daleyorganics.com/research/future-soil-ecology)
+- [Ch. 14 — Conclusion & Key Findings](https://daleyorganics.com/research/conclusion)

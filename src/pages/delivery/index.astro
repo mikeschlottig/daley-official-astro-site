@@ -6,9 +6,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <BaseLayout
-  title="Bulk Soil and Mulch Delivery | Daley Organics – Josephine County"
-  description="Schedule delivery of premium organic soil, compost, mulch, and fertilizer across Grants Pass, Merlin, Murphy, Williams, and Rogue River. Call (541) 441-0510."
+  title="Bulk Soil & Mulch Delivery | Daley Organics"
+  description="Schedule flatbed and dump truck delivery of premium organic soil, compost, mulch, and fertilizer across Grants Pass, Merlin, Murphy, Williams, and Rogue River."
   keywords="bulk soil delivery Josephine County, organic soil delivery Grants Pass, mulch delivery Rogue Valley, compost delivery Southern Oregon, bulk fertilizer delivery"
+  ogImage="/og/delivery.jpg"
+  ogImageAlt="Bulk organic soil, compost, and mulch delivery across Josephine County from Daley Organics"
   canonical={canonical}
 >
   <DeliveryHubSchema slot="head" />

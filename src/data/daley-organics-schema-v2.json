@@ -5,12 +5,11 @@
     "date": "2026-07-05",
     "notes": "Production-ready @graph schemas for all page types. Each key is a page type. Values are the complete JSON-LD object to inject via <script type='application/ld+json' set:html={JSON.stringify(schema)}></script> in the Astro <head> slot. The homepage schema REPLACES the current LocalBusiness block. Blog post schemas use template variables marked with ${...} for Astro frontmatter interpolation."
   },
-
   "homepage": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LandscapingSupplies",
+        "@type": "GardenStore",
         "@id": "https://daleyorganics.com/#organization",
         "name": "Daley Organics",
         "legalName": "Daley Organics LLC",
@@ -26,7 +25,7 @@
           "jobTitle": "Founder",
           "url": "https://daleyorganics.com"
         },
-        "image": "https://daleyorganics.com/images/hero-garden.jpg",
+        "image": "https://daleyorganics.com/og/home.jpg",
         "logo": "https://daleyorganics.com/favicon.svg",
         "priceRange": "$$",
         "address": {
@@ -62,22 +61,22 @@
             "sameAs": "https://en.wikipedia.org/wiki/Josephine_County,_Oregon"
           },
           {
-            "@type": "CensusDesignatedPlace",
+            "@type": "AdministrativeArea",
             "name": "Merlin, Oregon",
             "sameAs": "https://en.wikipedia.org/wiki/Merlin,_Oregon"
           },
           {
-            "@type": "CensusDesignatedPlace",
+            "@type": "AdministrativeArea",
             "name": "Murphy, Oregon",
             "sameAs": "https://en.wikipedia.org/wiki/Murphy,_Oregon"
           },
           {
-            "@type": "CensusDesignatedPlace",
+            "@type": "AdministrativeArea",
             "name": "Williams, Oregon",
             "sameAs": "https://en.wikipedia.org/wiki/Williams,_Oregon"
           },
           {
-            "@type": "CensusDesignatedPlace",
+            "@type": "AdministrativeArea",
             "name": "Wilderville, Oregon",
             "sameAs": "https://en.wikipedia.org/wiki/Wilderville,_Oregon"
           },
@@ -99,7 +98,14 @@
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
             "opens": "09:00",
             "closes": "17:00"
           }
@@ -107,7 +113,7 @@
         "sameAs": [
           "https://www.facebook.com/people/Daley-Organics/100035320282815/",
           "https://www.instagram.com/dirtydaley/",
-          "https://www.google.com/search?q=daley+organics+grants+pass+or",
+          "https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn",
           "https://www.yelp.com/biz/daley-organics-grants-pass",
           "https://www.bbb.org/us/or/grants-pass/profile/soil/daley-organics-llc-1296-1000172000",
           "https://www.yellowpages.com/grants-pass-or/mip/daley-organics-575888243",
@@ -166,6 +172,14 @@
               }
             }
           ]
+        },
+        "hasMap": "https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.6",
+          "reviewCount": "10",
+          "bestRating": "5",
+          "worstRating": "1"
         }
       },
       {
@@ -179,7 +193,6 @@
       }
     ]
   },
-
   "products_page": {
     "@context": "https://schema.org",
     "@graph": [
@@ -385,7 +398,6 @@
       }
     ]
   },
-
   "blog_post_template": {
     "_usage_notes": "Replace all ${...} placeholders with Astro frontmatter variables. The FAQPage mainEntity array should be populated per-post. This template REPLACES both the current LocalBusiness block AND the current Article block on blog posts.",
     "schema": {
@@ -428,7 +440,11 @@
           },
           "speakable": {
             "@type": "SpeakableSpecification",
-            "cssSelector": [".speakable-intro", ".tldr-block", ".faq-answer"]
+            "cssSelector": [
+              ".speakable-intro",
+              ".tldr-block",
+              ".faq-answer"
+            ]
           },
           "about": {
             "@type": "Thing",
@@ -501,7 +517,6 @@
       ]
     }
   },
-
   "delivery_hub_page": {
     "@context": "https://schema.org",
     "@graph": [
@@ -550,7 +565,6 @@
       }
     ]
   },
-
   "delivery_murphy_page": {
     "@context": "https://schema.org",
     "@graph": [
@@ -561,7 +575,7 @@
         "name": "Bulk Soil & Mulch Delivery in Murphy, OR | Daley Organics",
         "description": "Premium organic planting soils, multi-ingredient compost, and bulk landscape mulch delivered directly to farms, vineyards, and residences in Murphy, Oregon. Call (541) 441-0510.",
         "about": {
-          "@type": "CensusDesignatedPlace",
+          "@type": "AdministrativeArea",
           "name": "Murphy, Oregon",
           "sameAs": "https://en.wikipedia.org/wiki/Murphy,_Oregon"
         },
@@ -595,7 +609,6 @@
       }
     ]
   },
-
   "delivery_williams_page": {
     "@context": "https://schema.org",
     "@graph": [
@@ -606,7 +619,7 @@
         "name": "Organic Soil & Custom Fertilizer Delivery in Williams, OR | Daley Organics",
         "description": "Specialized 25-ingredient complete organic fertilizer, living topsoil blends, and premium compost delivered in bulk to Williams, Oregon homesteads, farms, and permaculture operations. Call (541) 441-0510.",
         "about": {
-          "@type": "CensusDesignatedPlace",
+          "@type": "AdministrativeArea",
           "name": "Williams, Oregon",
           "sameAs": "https://en.wikipedia.org/wiki/Williams,_Oregon"
         },
@@ -640,7 +653,6 @@
       }
     ]
   },
-
   "ingredients_page": {
     "@context": "https://schema.org",
     "@graph": [
@@ -663,32 +675,162 @@
           "name": "Daley Organics Ingredient Library",
           "numberOfItems": 26,
           "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Coco Fiber", "url": "https://daleyorganics.com/blog/coco-coir-sustainable-alternative"},
-            {"@type": "ListItem", "position": 2, "name": "Peat Moss", "url": "https://daleyorganics.com/blog/peat-moss-ancient-carbon"},
-            {"@type": "ListItem", "position": 3, "name": "Perlite", "url": "https://daleyorganics.com/blog/perlite-volcanic-glass-drainage"},
-            {"@type": "ListItem", "position": 4, "name": "Pumice", "url": "https://daleyorganics.com/blog/pumice-porous-rock-soil"},
-            {"@type": "ListItem", "position": 5, "name": "Premium Compost", "url": "https://daleyorganics.com/blog/composting-science-soil-biology"},
-            {"@type": "ListItem", "position": 6, "name": "Worm Castings", "url": "https://daleyorganics.com/blog/worm-castings-black-gold"},
-            {"@type": "ListItem", "position": 7, "name": "Sea Bird Guano", "url": "https://daleyorganics.com/blog/the-guano-wars"},
-            {"@type": "ListItem", "position": 8, "name": "Bat Guano", "url": "https://daleyorganics.com/blog/bat-guano-cave-fertilizer"},
-            {"@type": "ListItem", "position": 9, "name": "Kelp Meal", "url": "https://daleyorganics.com/blog/kelp-meal-ocean-nutrition"},
-            {"@type": "ListItem", "position": 10, "name": "Fish Bone Meal", "url": "https://daleyorganics.com/blog/fish-bone-meal-phosphorus"},
-            {"@type": "ListItem", "position": 11, "name": "Fish Meal", "url": "https://daleyorganics.com/blog/fish-meal-nitrogen-ocean"},
-            {"@type": "ListItem", "position": 12, "name": "Feather Meal", "url": "https://daleyorganics.com/blog/feather-meal-slow-nitrogen"},
-            {"@type": "ListItem", "position": 13, "name": "Greensand", "url": "https://daleyorganics.com/blog/greensand-ancient-seabed"},
-            {"@type": "ListItem", "position": 14, "name": "Alfalfa Meal", "url": "https://daleyorganics.com/blog/alfalfa-meal-triacontanol"},
-            {"@type": "ListItem", "position": 15, "name": "Soybean Meal", "url": "https://daleyorganics.com/blog/soybean-meal-balanced-nitrogen"},
-            {"@type": "ListItem", "position": 16, "name": "Blood Meal", "url": "https://daleyorganics.com/blog/blood-meal-blood-money"},
-            {"@type": "ListItem", "position": 17, "name": "Bone Meal", "url": "https://daleyorganics.com/blog/bone-meal-the-bone-business"},
-            {"@type": "ListItem", "position": 18, "name": "Oyster Shell", "url": "https://daleyorganics.com/blog/oyster-shell-calcium-ph"},
-            {"@type": "ListItem", "position": 19, "name": "Crab Meal", "url": "https://daleyorganics.com/blog/crab-meal-chitin-pest-defense"},
-            {"@type": "ListItem", "position": 20, "name": "Shrimp Meal", "url": "https://daleyorganics.com/blog/shrimp-meal-trace-minerals"},
-            {"@type": "ListItem", "position": 21, "name": "K-Mag (Langbeinite)", "url": "https://daleyorganics.com/blog/k-mag-langbeinite-triple-mineral"},
-            {"@type": "ListItem", "position": 22, "name": "Gypsum", "url": "https://daleyorganics.com/blog/gypsums-great-transformation"},
-            {"@type": "ListItem", "position": 23, "name": "Dolomite Lime", "url": "https://daleyorganics.com/blog/dolomite-lime-calcium-magnesium"},
-            {"@type": "ListItem", "position": 24, "name": "Humic Acids", "url": "https://daleyorganics.com/blog/humic-acids-leonardite-soil"},
-            {"@type": "ListItem", "position": 25, "name": "Glacial Rock Dust", "url": "https://daleyorganics.com/blog/glacial-rock-dust-remineralize"},
-            {"@type": "ListItem", "position": 26, "name": "Mycorrhizal Fungi", "url": "https://daleyorganics.com/blog/mycorrhizal-network"}
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Coco Fiber",
+              "url": "https://daleyorganics.com/blog/coco-coir-sustainable-alternative"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Peat Moss",
+              "url": "https://daleyorganics.com/blog/peat-moss-ancient-carbon"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Perlite",
+              "url": "https://daleyorganics.com/blog/perlite-volcanic-glass-drainage"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Pumice",
+              "url": "https://daleyorganics.com/blog/pumice-porous-rock-soil"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "Premium Compost",
+              "url": "https://daleyorganics.com/blog/composting-science-soil-biology"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Worm Castings",
+              "url": "https://daleyorganics.com/blog/worm-castings-black-gold"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Sea Bird Guano",
+              "url": "https://daleyorganics.com/blog/the-guano-wars"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Bat Guano",
+              "url": "https://daleyorganics.com/blog/bat-guano-cave-fertilizer"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "Kelp Meal",
+              "url": "https://daleyorganics.com/blog/kelp-meal-ocean-nutrition"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Fish Bone Meal",
+              "url": "https://daleyorganics.com/blog/fish-bone-meal-phosphorus"
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "name": "Fish Meal",
+              "url": "https://daleyorganics.com/blog/fish-meal-nitrogen-ocean"
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "name": "Feather Meal",
+              "url": "https://daleyorganics.com/blog/feather-meal-slow-nitrogen"
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "name": "Greensand",
+              "url": "https://daleyorganics.com/blog/greensand-ancient-seabed"
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "name": "Alfalfa Meal",
+              "url": "https://daleyorganics.com/blog/alfalfa-meal-triacontanol"
+            },
+            {
+              "@type": "ListItem",
+              "position": 15,
+              "name": "Soybean Meal",
+              "url": "https://daleyorganics.com/blog/soybean-meal-balanced-nitrogen"
+            },
+            {
+              "@type": "ListItem",
+              "position": 16,
+              "name": "Blood Meal",
+              "url": "https://daleyorganics.com/blog/blood-meal-blood-money"
+            },
+            {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "Bone Meal",
+              "url": "https://daleyorganics.com/blog/bone-meal-the-bone-business"
+            },
+            {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "Oyster Shell",
+              "url": "https://daleyorganics.com/blog/oyster-shell-calcium-ph"
+            },
+            {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "Crab Meal",
+              "url": "https://daleyorganics.com/blog/crab-meal-chitin-pest-defense"
+            },
+            {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "Shrimp Meal",
+              "url": "https://daleyorganics.com/blog/shrimp-meal-trace-minerals"
+            },
+            {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "K-Mag (Langbeinite)",
+              "url": "https://daleyorganics.com/blog/k-mag-langbeinite-triple-mineral"
+            },
+            {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "Gypsum",
+              "url": "https://daleyorganics.com/blog/gypsums-great-transformation"
+            },
+            {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "Dolomite Lime",
+              "url": "https://daleyorganics.com/blog/dolomite-lime-calcium-magnesium"
+            },
+            {
+              "@type": "ListItem",
+              "position": 24,
+              "name": "Humic Acids",
+              "url": "https://daleyorganics.com/blog/humic-acids-leonardite-soil"
+            },
+            {
+              "@type": "ListItem",
+              "position": 25,
+              "name": "Glacial Rock Dust",
+              "url": "https://daleyorganics.com/blog/glacial-rock-dust-remineralize"
+            },
+            {
+              "@type": "ListItem",
+              "position": 26,
+              "name": "Mycorrhizal Fungi",
+              "url": "https://daleyorganics.com/blog/mycorrhizal-network"
+            }
           ]
         }
       },

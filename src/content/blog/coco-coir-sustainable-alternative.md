@@ -1,5 +1,6 @@
 ---
 title: "Coco Coir: The Sustainable Peat Moss Alternative That Changed Organic Growing"
+description: "Explore why pH-neutral coco coir retains water, prevents compaction, and outperforms conventional peat moss in organic raised beds and containers."
 excerpt: "Coco coir delivers superior water retention and aeration to organic soil mixes. Learn how this coconut husk byproduct became the go-to peat alternative in Daley Organics base media."
 date: "July 12, 2026"
 category: "Ingredients"

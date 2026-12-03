@@ -1,5 +1,6 @@
 ---
 title: "Why Worm Castings Are Called Black Gold"
+description: "Discover why organic worm castings deliver humic acids, living enzymes, and microbial inoculants that supercharge germination and vigor."
 excerpt: "Learn why worm castings are one of the most potent organic fertilizers available to home gardeners."
 date: "April 15, 2026"
 category: "Education"

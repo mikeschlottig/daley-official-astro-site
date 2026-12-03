@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
-import { siteImages } from '../../lib/blog-images';
+import { resolveBlogImage } from '../../lib/blog-images';
 import { estimateWordCount } from '../../lib/utils';
 import BlogPostSchema from '../../components/schema/BlogPostSchema.astro';
 
@@ -51,23 +51,45 @@ const productNames: Record<string, {name: string; url: string}> = {
   'bloom-blend': { name: 'Bloom Blend (2-7-7)', url: '/products#fertilizers' },
 };
 
+// Map blog slugs to the most relevant paginated Research Report chapter
+const researchChapterMap: Record<string, { slug: string; title: string }> = {
+  'mycorrhizal-network': { slug: 'mycorrhiza', title: 'Ch. 11: The Mycorrhizal Paradigm' },
+  'worm-castings-black-gold': { slug: 'living-soil', title: 'Ch. 01: The Living Soil Matrix' },
+  'composting-science-soil-biology': { slug: 'living-soil', title: 'Ch. 01: The Living Soil Matrix' },
+  'humic-acids-leonardite-soil': { slug: 'electrochemistry', title: 'Ch. 02: Electrochemistry of Soil (CEC)' },
+  'greensand-ancient-seabed': { slug: 'electrochemistry', title: 'Ch. 02: Electrochemistry of Soil (CEC)' },
+  'glacial-rock-dust-remineralize': { slug: 'nutritional-density', title: 'Ch. 05: Nutritional Density & Human Health' },
+  'oyster-shell-calcium-ph': { slug: 'calcium-centrality', title: 'Ch. 06: Centrality of Calcium' },
+  'gypsums-great-transformation': { slug: 'calcium-centrality', title: 'Ch. 06: Centrality of Calcium' },
+  'dolomite-lime-calcium-magnesium': { slug: 'ca-mg-ratio', title: 'Ch. 08: The Ca:Mg Ratio Debate' },
+  'bone-meal-the-bone-business': { slug: 'bioavailability', title: 'Ch. 09: Nutritional Bioavailability' },
+  'fish-bone-meal-phosphorus': { slug: 'bioavailability', title: 'Ch. 09: Nutritional Bioavailability' },
+  'crab-meal-chitin-pest-defense': { slug: 'plant-immunity', title: 'Ch. 10: Plant Immunity & Nutrient Balance' },
+  'understanding-npk': { slug: 'synthetic-fallacy', title: 'Ch. 03: Fallacy of Synthetic Over-Reliance' },
+  'kelp-meal-ocean-nutrition': { slug: 'nutritional-density', title: 'Ch. 05: Nutritional Density & Human Health' },
+};
+const matchingResearch = researchChapterMap[post.id] ?? {
+  slug: 'living-soil',
+  title: 'Ch. 01: The Living Soil Matrix',
+};
+
 // Parse date string to ISO 8601 format
-function toISO(dateStr) {
+function toISO(dateStr: string) {
   const d = new Date(dateStr);
   return Number.isNaN(d.getTime()) ? '2025-01-01' : d.toISOString().slice(0, 10);
 }
 
-const heroImage = siteImages[post.data.image];
-const heroSrc = heroImage?.src ?? `/images/${post.data.image}`;
-
-// For og:image, prefer explicit ogImage, else use default hero (always exists in public/images/)
-const ogImagePath = post.data.ogImage ?? '/images/hero-garden.jpg';
+const resolvedHero = resolveBlogImage(post.id, post.data.image);
+const ogImagePath =
+  post.data.ogImage && post.data.ogImage.startsWith('/og/')
+    ? post.data.ogImage
+    : `/og/blog-${post.id}.jpg`;
 
 // Schema props
 const canonicalUrl = `https://daleyorganics.com/blog/${post.id}`;
-const heroImageUrl = `https://daleyorganics.com${post.data.ogImage ?? heroSrc}`;
+const heroImageUrl = `https://daleyorganics.com${ogImagePath}`;
 const datePublished = toISO(post.data.date);
-const dateModified = post.data.dateModified ?? '2026-07-12';
+const dateModified = post.data.dateModified ?? '2026-12-02';
 const wordCount = estimateWordCount(post.body ?? '');
 const keywords = post.data.tags?.join(', ') ?? post.data.category;
 const faqs = post.data.faqs ?? [];
@@ -79,8 +101,9 @@ const serpDescription = post.data.description ?? post.data.excerpt;
   description={serpDescription}
   keywords={post.data.tags?.join(', ') ?? `${post.data.category}, organic gardening, soil science, Grants Pass Oregon`}
   ogImage={ogImagePath}
+  ogImageAlt={resolvedHero.alt}
   ogType="article"
-  canonical={`https://daleyorganics.com/blog/${post.id}`}
+  canonical={canonicalUrl}
 >
   <!-- Article + FAQ + Breadcrumb JSON-LD -->
   <BlogPostSchema
@@ -118,19 +141,15 @@ const serpDescription = post.data.description ?? post.data.excerpt;
 
   <!-- Hero image -->
   <div class="relative pt-[112px] h-[42vh] min-h-[280px] max-h-[420px] overflow-hidden">
-    {heroImage ? (
-      <Image
-        src={heroImage}
-        alt={post.data.title}
-        width={1200}
-        height={500}
-        loading="eager"
-        fetchpriority="high"
-        class="w-full h-full object-cover"
-      />
-    ) : (
-      <img src={heroSrc} alt={post.data.title} loading="eager" fetchpriority="high" class="w-full h-full object-cover" />
-    )}
+    <Image
+      src={resolvedHero.meta}
+      alt={resolvedHero.alt}
+      width={1200}
+      height={500}
+      loading="eager"
+      fetchpriority="high"
+      class="w-full h-full object-cover"
+    />
     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
     <div class="absolute bottom-0 left-0 right-0 p-8">
       <div class="max-w-4xl mx-auto">
@@ -251,41 +270,44 @@ const serpDescription = post.data.description ?? post.data.excerpt;
         </div>
       )}
 
-      <!-- Ingredient Library CTA -->
-      <div class="mt-12 bg-stone-900/60 border border-stone-800 rounded-2xl p-7 flex flex-col md:flex-row items-start md:items-center gap-5">
-        <div class="flex-1">
-          <p class="text-white font-semibold mb-1">Want the full science behind every ingredient?</p>
-          <p class="text-stone-400 text-sm">Our ingredient library covers all 26 amendments with full descriptions and product cross-references.</p>
+      <!-- Ingredient Library & Research Report CTA -->
+      <div class="mt-12 bg-stone-900/60 border border-stone-800 rounded-2xl p-7 grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <p class="eyebrow">Go Deeper</p>
+          <p class="text-white font-semibold mb-1">Explore the Science &amp; Ingredient Library</p>
+          <p class="text-stone-400 text-sm">See all 26 organic amendments or read the peer-reviewed whitepaper chapter covering this topic.</p>
         </div>
-        <a href="/ingredients" class="flex-shrink-0 inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-colors border border-stone-700 text-sm">
-          Ingredient Library
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-          </svg>
-        </a>
+        <div class="flex flex-wrap gap-3 md:justify-end">
+          <a href={`/research/${matchingResearch.slug}`} class="btn-primary !px-4 !py-2.5 text-xs">
+            {matchingResearch.title} →
+          </a>
+          <a href="/ingredients" class="btn-dark !px-4 !py-2.5 text-xs">
+            Ingredient Library
+          </a>
+        </div>
       </div>
 
       <!-- Related articles -->
       {related.length > 0 && (
         <div class="mt-16">
           <p class="eyebrow">Keep Reading</p>
-          <h3 class="text-xl font-serif font-bold text-white mb-6">Related Articles</h3>
+          <h2 class="text-2xl font-serif font-bold text-white mb-6">Related Articles</h2>
           <div class="grid md:grid-cols-3 gap-5">
-            {related.map((p) => (
-              <a href={`/blog/${p.id}`} class="group bg-stone-900/50 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-colors block">
-                <div class="relative aspect-[3/2] overflow-hidden">
-                  {siteImages[p.data.image] ? (
-                    <Image src={siteImages[p.data.image]} alt={p.data.title} loading="lazy" width={400} height={267} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  ) : (
-                    <img src={`/images/${p.data.image}`} alt={p.data.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                  )}
-                </div>
-                <div class="p-4">
-                  <p class="text-stone-500 text-xs mb-2">{p.data.date}</p>
-                  <h4 class="font-serif font-bold text-white text-sm leading-snug group-hover:text-gold-300 transition-colors">{p.data.title}</h4>
-                </div>
-              </a>
-            ))}
+            {related.map((p) => {
+              if (!p) return null;
+              const relImg = resolveBlogImage(p.id, p.data.image);
+              return (
+                <a href={`/blog/${p.id}`} class="group bg-stone-900/50 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-colors block">
+                  <div class="relative aspect-[3/2] overflow-hidden">
+                    <Image src={relImg.meta} alt={relImg.alt} loading="lazy" width={400} height={267} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  </div>
+                  <div class="p-4">
+                    <p class="text-stone-500 text-xs mb-2">{p.data.date}</p>
+                    <h3 class="font-serif font-bold text-white text-base leading-snug group-hover:text-gold-300 transition-colors">{p.data.title}</h3>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       )}

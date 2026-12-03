@@ -1,5 +1,6 @@
 ---
 title: "Understanding N-P-K: The Building Blocks of Fertilizer"
+description: "Understand organic N-P-K ratios, microbial nutrient cycling, and why feeding living soil biology outperforms synthetic salt fertilizers."
 excerpt: "A beginner's guide to nitrogen, phosphorus, and potassium and how they support plant growth."
 date: "April 13, 2026"
 category: "Education"

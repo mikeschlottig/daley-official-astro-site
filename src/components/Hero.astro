@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+import ClickToCall from './ClickToCall.astro';
+import { PHONE_DISPLAY } from '../lib/seo';
+
+const heroPhoto = siteImages['hero-garden.jpg'];
+const heroAlt = siteImageAlts['hero-garden.jpg'];
+---
+
+<section id="hero" class="relative pt-[72px] overflow-hidden bg-[#0e0e0e]">
+  <!-- Immediate LCP Background (zero opacity-0 preloader gate) -->
+  <div class="absolute inset-0">
+    <Image
+      src={heroPhoto}
+      alt={heroAlt}
+      width={1600}
+      height={900}
+      loading="eager"
+      fetchpriority="high"
+      decoding="sync"
+      class="w-full h-full object-cover opacity-45"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0e0e0e]/75 via-[#141414]/60 to-[#141414]"></div>
+  </div>
+
+  <div class="relative z-10 container-custom py-20 md:py-28 lg:py-32">
+    <div class="max-w-3xl">
+      <p class="eyebrow-hero text-xs sm:text-sm mb-4">
+        Feed the Microbes · Feed Your Plants · Grants Pass, Oregon
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.06] mb-6">
+        Living Organic Soil Built for the <span class="text-gold-400">Rogue Valley</span>
+      </h1>
+      <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mb-8">
+        Up to 30 lbs of 25-ingredient complete organic fertilizer per cubic yard. Pick up bulk soil, compost, and amendments at our Monument Drive yard or schedule Josephine County truck delivery.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3.5 mb-12">
+        <a href="/products" class="btn-primary text-sm px-7 py-3.5">
+          Explore Soil &amp; Fertilizers
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+        <ClickToCall variant="button" label={`Call ${PHONE_DISPLAY}`} class="!py-3.5 !px-6" />
+        <a href="/research" class="text-sm font-medium text-gold-300 hover:text-gold-200 underline underline-offset-4 px-2 py-2">
+          Read Soil Science Whitepaper →
+        </a>
+      </div>
+
+      <!-- Compact Verified Proof Strip -->
+      <div class="grid grid-cols-3 gap-4 sm:gap-8 max-w-xl pt-6 border-t border-white/15">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400 tabular-nums">25+</p>
+          <p class="text-xs text-white/65 uppercase tracking-wider mt-0.5">Organic Amendments</p>
+        </div>
+        <div class="border-l border-white/15 pl-4 sm:pl-8">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400 tabular-nums">12+ Yrs</p>
+          <p class="text-xs text-white/65 uppercase tracking-wider mt-0.5">Rogue Valley Crafted</p>
+        </div>
+        <div class="border-l border-white/15 pl-4 sm:pl-8">
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-400 tabular-nums">4.6 ★</p>
+          <p class="text-xs text-white/65 uppercase tracking-wider mt-0.5">Google Rated Yard</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
