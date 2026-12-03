@@ -1,7 +1,27 @@
 ---
-// ProductsSchema.astro — WebPage + ItemList of Product objects
-// Source: daley-organics-schema-v2.json → "products_page"
 import schemaData from '../../data/daley-organics-schema-v2.json';
-const schema = schemaData.products_page;
+import {
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebSiteNode,
+} from '../../lib/seo';
+
+const baseGraph = Array.isArray(schemaData.products_page['@graph'])
+  ? schemaData.products_page['@graph']
+  : [];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    ...baseGraph,
+    buildBreadcrumbNode(`${SITE_ORIGIN}/products`, [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+    ]),
+  ],
+};
 ---
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

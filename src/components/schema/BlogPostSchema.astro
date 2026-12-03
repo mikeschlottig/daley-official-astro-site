@@ -4,6 +4,7 @@ import {
   ORGANIZATION_ID,
   SITE_ORIGIN,
   buildBreadcrumbNode,
+  buildOrganizationNode,
   buildWebPageNode,
   buildWebSiteNode,
 } from '../../lib/seo';
@@ -39,6 +40,7 @@ const {
 } = Astro.props;
 
 const graphNodes: Record<string, unknown>[] = [
+  buildOrganizationNode(),
   buildWebSiteNode(),
   buildWebPageNode({
     canonicalUrl,
@@ -61,17 +63,11 @@ const graphNodes: Record<string, unknown>[] = [
       '@type': 'Person',
       '@id': FOUNDER_ID,
       name: 'Cameron Daley',
-      jobTitle: 'Founder',
+      jobTitle: 'Founder & Soil Formulator',
       worksFor: { '@id': ORGANIZATION_ID },
-      url: SITE_ORIGIN,
+      url: `${SITE_ORIGIN}/about`,
     },
-    publisher: {
-      '@type': 'Organization',
-      '@id': ORGANIZATION_ID,
-      name: 'Daley Organics',
-      url: SITE_ORIGIN,
-      logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/favicon.svg` },
-    },
+    publisher: { '@id': ORGANIZATION_ID },
     mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
     speakable: {
       '@type': 'SpeakableSpecification',
@@ -112,4 +108,4 @@ const schema = {
   '@graph': graphNodes,
 };
 ---
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />

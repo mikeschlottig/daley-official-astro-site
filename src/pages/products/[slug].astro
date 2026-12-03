@@ -204,15 +204,14 @@ const schema = {
           </div>
 
           <div class="lg:col-span-5">
-            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#080808] p-2.5">
               <Image
                 src={heroImg}
                 alt={heroAlt}
                 width={800}
-                height={540}
                 loading="eager"
                 fetchpriority="high"
-                class="w-full h-auto object-cover"
+                class="w-full max-h-[480px] h-auto object-contain mx-auto rounded-lg"
               />
               <span class="absolute top-4 left-4 px-3 py-1 bg-[#0e0e0e]/90 border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider rounded-full">
                 {product.badge}

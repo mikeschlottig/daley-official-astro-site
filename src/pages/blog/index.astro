@@ -107,10 +107,9 @@ const schema = {
                   src={featuredImg.meta}
                   alt={featuredImg.alt}
                   width={720}
-                  height={540}
                   loading="eager"
                   fetchpriority="high"
-                  class="w-full max-h-[340px] object-contain group-hover:scale-[1.02] transition-transform duration-500 rounded-lg"
+                  class="w-full max-h-[340px] h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500 rounded-lg"
                 />
               </div>
               <div class="p-7 md:p-9 flex flex-col justify-center">
@@ -165,7 +164,6 @@ const schema = {
                     src={img.meta}
                     alt={img.alt}
                     width={520}
-                    height={500}
                     loading="lazy"
                     decoding="async"
                     class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"

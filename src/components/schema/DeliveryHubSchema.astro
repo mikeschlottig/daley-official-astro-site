@@ -1,7 +1,14 @@
 ---
-// DeliveryHubSchema.astro — WebPage + Service @graph
-// Source: daley-organics-schema-v2.json → "delivery_hub_page"
 import schemaData from '../../data/daley-organics-schema-v2.json';
-const schema = schemaData.delivery_hub_page;
+import { buildOrganizationNode, buildWebSiteNode } from '../../lib/seo';
+
+const baseGraph = Array.isArray(schemaData.delivery_hub_page['@graph'])
+  ? schemaData.delivery_hub_page['@graph']
+  : [];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [buildOrganizationNode(), buildWebSiteNode(), ...baseGraph],
+};
 ---
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
