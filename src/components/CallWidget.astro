@@ -1,0 +1,28 @@
+---
+// Loads the Daley click-to-call widget (Worker `daley-organics-call` at https://call.daleyorganics.com)
+// for every `[data-call-now]` link across the site. widget.js mounts a floating `#c2c-btn` and binds
+// the in-page Cloudflare Realtime / AI Voice Assistant modal (`#c2c-overlay`) to it. We hide the
+// floating button and trigger it from our integrated site CTAs instead, so the call app needs no
+// changes and never collides with the mobile bar or back-to-top button.
+// Fallback: if widget.js is blocked or still loading, the `<a href="https://call.daleyorganics.com/call">`
+// link opens the hosted call page directly.
+import { CALL_ORIGIN } from '../lib/seo';
+---
+
+<script is:inline src={`${CALL_ORIGIN}/widget.js`} defer></script>
+<script is:inline>
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('[data-call-now]') : null;
+    if (!link) return;
+    const widgetButton = document.getElementById('c2c-btn');
+    if (!widgetButton) return;
+    event.preventDefault();
+    widgetButton.click();
+  });
+</script>
+
+<style is:global>
+  #c2c-widget-root {
+    display: none;
+  }
+</style>

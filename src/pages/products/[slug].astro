@@ -10,9 +10,8 @@ import {
 } from '../../data/product-pages';
 import { siteImages, siteImageAlts } from '../../lib/blog-images';
 import {
+  CALL_URL,
   ORGANIZATION_ID,
-  PHONE_DISPLAY,
-  PHONE_E164,
   SITE_ORIGIN,
   buildBreadcrumbNode,
   buildOrganizationNode,
@@ -190,8 +189,8 @@ const schema = {
             </div>
 
             <div class="flex flex-wrap items-center gap-3.5">
-              <a href={`tel:${PHONE_E164}`} class="btn-primary text-sm">
-                Call {PHONE_DISPLAY} to Order
+              <a href={CALL_URL} data-call-now class="btn-primary text-sm">
+                Talk to the Yard to Order
               </a>
               <a href="/delivery" class="btn-dark text-sm">
                 Bulk Delivery Info
@@ -287,8 +286,8 @@ const schema = {
                     <p class="text-xs text-white/60 pt-4 border-t border-white/10 mb-5">
                       <strong class="text-white/85">Best For:</strong> {v.bestFor}
                     </p>
-                    <a href={`tel:${PHONE_E164}`} class={isPower ? 'btn-primary text-sm w-full' : 'btn-dark text-sm w-full'}>
-                      Order {v.name} — {PHONE_DISPLAY}
+                    <a href={CALL_URL} data-call-now class={isPower ? 'btn-primary text-sm w-full' : 'btn-dark text-sm w-full'}>
+                      Order {v.name} — Talk to Yard
                     </a>
                   </div>
                 </article>

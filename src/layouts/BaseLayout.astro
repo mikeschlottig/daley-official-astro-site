@@ -4,6 +4,8 @@ import { Font } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import ClickToCall from '../components/ClickToCall.astro';
+import CallWidget from '../components/CallWidget.astro';
+import PostHogAnalytics from '../components/PostHogAnalytics.astro';
 import ScrollToTop from '../components/ScrollToTop.astro';
 import { absoluteUrl, clampDescription, clampTitle } from '../lib/seo';
 
@@ -95,6 +97,7 @@ const ogImageAbs = absoluteUrl(ogImage);
 
     <!-- Single Linked JSON-LD @graph per page -->
     <slot name="head" />
+    <PostHogAnalytics />
   </head>
   <body class="bg-[#141414] text-white antialiased pb-16 lg:pb-0">
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -108,11 +111,6 @@ const ogImageAbs = absoluteUrl(ogImage);
     <Footer />
     <ClickToCall variant="mobile-bar" />
     <ScrollToTop />
-
-    <!--
-      Voice assistant ("Talk to the yard") — Worker `daley-organics-voice`.
-      Mounts into an isolated shadow root with `defer` so it never blocks paint.
-    -->
-    <script src="https://daley-organics-voice.ceo-a53.workers.dev/embed.js" defer is:inline></script>
+    <CallWidget />
   </body>
 </html>

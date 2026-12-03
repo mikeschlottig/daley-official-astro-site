@@ -1,24 +1,58 @@
 {
-  // Daley Organics — Pure Astro v7.4+ static site on Cloudflare Workers Static Assets
+  // Daley Organics — Pure Astro v7.4+ static site on Cloudflare Workers Static Assets.
+  // Static assets are served directly from the edge; worker/index.ts runs ONLY for:
+  //   /api/*      contact form & newsletter -> D1 (daley-organics-leads) + Cloudflare Email Sending
+  //   /lv-relay/* first-party cookieless PostHog relay
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "daley-organics",
   "account_id": "a5335954d3ced04c5f63a35b0454c266",
   "compatibility_date": "2026-11-13",
+  "main": "./worker/index.ts",
   "routes": [
     { "pattern": "daleyorganics.com", "custom_domain": true },
     { "pattern": "www.daleyorganics.com", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/lv-relay/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daley-organics-leads",
+      "database_id": "bd7ba31c-a176-4de2-9cde-d72580e83106",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cloudflare Email Service (Email Sending). Locked to the shared LEVERAGEAI notifications sender.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["notifications@leverageai.network"]
+    }
+  ],
+  "vars": {
+    "NOTIFICATION_EMAIL": "macmonk@live.com,ceo@leverageai.network",
+    "FROM_EMAIL": "notifications@leverageai.network",
+    "REPLY_TO_EMAIL": "macmonk@live.com",
+    "ALLOWED_ORIGINS": "https://daleyorganics.com,https://www.daleyorganics.com,https://daley-organics-preview.ceo-a53.workers.dev"
+  },
+  // House rule: logs + traces declared here so a redeploy never turns them off.
   "observability": {
     "enabled": true,
+    "head_sampling_rate": 1,
     "logs": {
-      "enabled": true
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
     },
     "traces": {
-      "enabled": true
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
     }
   }
 }

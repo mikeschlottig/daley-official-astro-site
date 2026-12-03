@@ -42,9 +42,23 @@ for (const file of htmlFiles) {
   astroIslands += islandMatches.length;
   if (islandMatches.length > 0) failures.push(`${rel}: found ${islandMatches.length} <astro-island> tags`);
 
-  // 2. Banned invalid schema types or search URLs
-  for (const banned of ['LandscapingSupplies', 'CensusDesignatedPlace', 'google.com/search?q=daley']) {
+  // 2. Banned invalid schema types, dead voice widget, or direct tel: cell-phone links
+  for (const banned of [
+    'LandscapingSupplies',
+    'CensusDesignatedPlace',
+    'google.com/search?q=daley',
+    'daley-organics-voice.ceo-a53.workers.dev',
+    'href="tel:',
+  ]) {
     if (html.includes(banned)) failures.push(`${rel}: contains banned token "${banned}"`);
+  }
+
+  // 2b. Live Cloudflare Realtime click-to-call widget wired
+  if (!html.includes('https://call.daleyorganics.com/widget.js')) {
+    failures.push(`${rel}: missing https://call.daleyorganics.com/widget.js`);
+  }
+  if (!html.includes('data-call-now')) {
+    failures.push(`${rel}: missing data-call-now click-to-call trigger`);
   }
 
   // 3. Title & description checks on indexable pages
@@ -142,9 +156,15 @@ if (sitemapUrls !== indexableCount) {
   failures.push(`sitemap.xml has ${sitemapUrls} URLs, expected ${indexableCount}`);
 }
 
-// 9. Check _headers exists in dist
-if (!fs.existsSync(path.join(distDir, '_headers'))) {
+// 9. Check _headers exists in dist and allows call.daleyorganics.com camera/mic
+const headersPath = path.join(distDir, '_headers');
+if (!fs.existsSync(headersPath)) {
   failures.push('dist/_headers missing');
+} else {
+  const headersTxt = fs.readFileSync(headersPath, 'utf8');
+  if (!headersTxt.includes('camera=(self "https://call.daleyorganics.com")') || !headersTxt.includes('microphone=(self "https://call.daleyorganics.com")')) {
+    failures.push('dist/_headers: Permissions-Policy must allow camera and microphone for https://call.daleyorganics.com');
+  }
 }
 
 console.log('=== Daley Organics Astro v7.4+ Static Build Audit ===');

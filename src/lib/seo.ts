@@ -23,6 +23,13 @@ export const PHONE_E164 = '+15414410510';
 export const PHONE_DISPLAY = '(541) 441-0510';
 export const EMAIL_ADDRESS = 'macmonk@live.com';
 
+// Cloudflare Realtime Click-to-Call & AI Voice Assistant (Worker `daley-organics-call`)
+export const CALL_ORIGIN = 'https://call.daleyorganics.com';
+export const CALL_URL = `${CALL_ORIGIN}/call`;
+export const CALL_BUTTON_TEXT = 'Talk to the Yard Now';
+export const CALL_NOTE =
+  'Audio or video, right from your browser. If nobody at the yard can pick up, our AI assistant takes your project details and notifies the team.';
+
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
 

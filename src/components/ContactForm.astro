@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { siteImages, siteImageAlts } from '../lib/blog-images';
 import ClickToCall from './ClickToCall.astro';
-import { EMAIL_ADDRESS, GOOGLE_MAPS_PLACE_URL, PHONE_DISPLAY, PHONE_E164 } from '../lib/seo';
+import { CALL_URL, EMAIL_ADDRESS, GOOGLE_MAPS_PLACE_URL } from '../lib/seo';
 
 const yardPhoto = siteImages['daley-yard-photo.webp'];
 const yardAlt = siteImageAlts['daley-yard-photo.webp'];
@@ -24,12 +24,12 @@ const projectSizes = [
         Schedule Pickup or Request a <span class="text-gold-400">Bulk Quote</span>
       </h2>
       <p class="text-white/70 text-sm sm:text-base">
-        Stop by our Monument Drive yard in Grants Pass (just past North Valley High School toward Merlin) or message us with your yardage and blend needs.
+        Stop by our Monument Drive yard in Grants Pass (just past North Valley High School toward Merlin), start a live browser call with the yard, or send your project details below.
       </p>
     </div>
 
     <div class="grid lg:grid-cols-5 gap-8 items-start">
-      <!-- Left: Yard Photo, Click-to-Call & Location Details -->
+      <!-- Left: Yard Photo, Click-to-Call (Cloudflare Realtime + AI Assistant) & Location Details -->
       <div class="lg:col-span-2 space-y-5">
         <div class="rounded-xl overflow-hidden border border-white/10 bg-[#141414]">
           <Image
@@ -74,14 +74,15 @@ const projectSizes = [
         <ClickToCall variant="card" />
       </div>
 
-      <!-- Right: Accessible Progressive Contact Form -->
+      <!-- Right: Direct Cloudflare Worker Contact Form (/api/contact -> D1 daley-organics-leads + Email Sending) -->
       <div class="lg:col-span-3 bg-white/[0.03] border border-white/10 rounded-xl p-6 sm:p-8">
-        <form
-          id="daley-contact-form"
-          class="space-y-5"
-          data-email={EMAIL_ADDRESS}
-          novalidate
-        >
+        <form id="daley-contact-form" class="space-y-5">
+          <!-- Honeypot field (hidden from real visitors) -->
+          <div class="sr-only" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="contact-name" class="block text-sm font-medium text-white/85 mb-1.5">
@@ -92,48 +93,62 @@ const projectSizes = [
                 name="name"
                 type="text"
                 required
+                maxlength="120"
                 autocomplete="name"
                 placeholder="Jane Grower"
                 class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
               />
             </div>
             <div>
-              <label for="contact-phone" class="block text-sm font-medium text-white/85 mb-1.5">
-                Phone Number <span class="text-gold-400" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="contact-phone"
-                name="phone"
-                type="tel"
-                required
-                autocomplete="tel"
-                placeholder="(541) 555-0199"
-                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
-              />
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-5">
-            <div>
               <label for="contact-email" class="block text-sm font-medium text-white/85 mb-1.5">
-                Email Address
+                Email Address <span class="text-gold-400" aria-hidden="true">*</span>
               </label>
               <input
                 id="contact-email"
                 name="email"
                 type="email"
+                required
+                maxlength="254"
                 autocomplete="email"
                 placeholder="you@example.com"
                 class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
               />
             </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label for="contact-phone" class="block text-sm font-medium text-white/85 mb-1.5">
+                Phone Number
+              </label>
+              <input
+                id="contact-phone"
+                name="phone"
+                type="tel"
+                maxlength="40"
+                autocomplete="tel"
+                placeholder="(541) 555-0199"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
+              />
+            </div>
+            <div>
+              <label for="contact-date" class="block text-sm font-medium text-white/85 mb-1.5">
+                Preferred Date
+              </label>
+              <input
+                id="contact-date"
+                name="visitDate"
+                type="date"
+                class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white text-sm focus:border-gold-500"
+              />
+            </div>
             <div>
               <label for="contact-size" class="block text-sm font-medium text-white/85 mb-1.5">
-                Order Size / Project Type
+                Order Size
               </label>
               <select
                 id="contact-size"
-                name="projectSize"
+                name="visitors"
                 class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white text-sm focus:border-gold-500"
               >
                 {projectSizes.map((opt) => (
@@ -152,18 +167,24 @@ const projectSizes = [
               name="message"
               rows="4"
               required
+              maxlength="5000"
               placeholder="Example: 10 yards of Merlin Blend + COF delivered to Murphy, or pickup for 2 yards of Daley's Mix..."
               class="w-full px-4 py-3 bg-[#141414] border border-white/15 rounded-md text-white placeholder-white/40 text-sm focus:border-gold-500"
             ></textarea>
           </div>
 
-          <div id="contact-form-status" class="hidden rounded-md p-3.5 text-sm" role="status" aria-live="polite"></div>
+          <div
+            id="contact-form-status"
+            class="hidden rounded-md p-3.5 text-sm"
+            role="alert"
+            aria-live="polite"
+          ></div>
 
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <p class="text-xs text-white/50">
-              Need an immediate load today? Call <a href={`tel:${PHONE_E164}`} class="text-gold-400 hover:underline">{PHONE_DISPLAY}</a>.
+            <p class="text-xs text-white/55">
+              Need an answer right now? <a href={CALL_URL} data-call-now class="text-gold-400 hover:underline font-medium">Talk to the yard via live call →</a>
             </p>
-            <button type="submit" id="contact-submit-btn" class="btn-primary px-7 py-3 text-sm shrink-0">
+            <button type="submit" id="contact-submit-btn" class="btn-primary px-7 py-3 text-sm shrink-0 cursor-pointer">
               Send Inquiry
             </button>
           </div>
@@ -180,7 +201,15 @@ const projectSizes = [
 
   function showStatus(kind: 'ok' | 'err', msg: string) {
     if (!statusEl) return;
-    statusEl.classList.remove('hidden', 'bg-emerald-950/70', 'border-emerald-500/40', 'text-emerald-200', 'bg-red-950/70', 'border-red-500/40', 'text-red-200');
+    statusEl.classList.remove(
+      'hidden',
+      'bg-emerald-950/70',
+      'border-emerald-500/40',
+      'text-emerald-200',
+      'bg-red-950/70',
+      'border-red-500/40',
+      'text-red-200',
+    );
     statusEl.classList.add('border');
     if (kind === 'ok') {
       statusEl.classList.add('bg-emerald-950/70', 'border-emerald-500/40', 'text-emerald-200');
@@ -194,38 +223,56 @@ const projectSizes = [
     e.preventDefault();
     if (!form.checkValidity()) {
       form.reportValidity();
-      showStatus('err', 'Please fill in your name, phone number, and project details.');
       return;
     }
 
     const data = new FormData(form);
-    const name = String(data.get('name') ?? '').trim();
-    const phone = String(data.get('phone') ?? '').trim();
-    const email = String(data.get('email') ?? '').trim();
-    const projectSize = String(data.get('projectSize') ?? '').trim();
-    const message = String(data.get('message') ?? '').trim();
-    const toEmail = form.dataset.email || 'macmonk@live.com';
+    const payload = {
+      name: String(data.get('name') ?? '').trim(),
+      email: String(data.get('email') ?? '').trim(),
+      phone: String(data.get('phone') ?? '').trim(),
+      visitDate: String(data.get('visitDate') ?? '').trim(),
+      visitors: String(data.get('visitors') ?? '').trim(),
+      message: String(data.get('message') ?? '').trim(),
+      website: String(data.get('website') ?? ''),
+      sourcePage: window.location.pathname,
+    };
 
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Preparing Inquiry...';
+      submitBtn.textContent = 'Sending...';
     }
 
-    // Open pre-filled email inquiry directly while giving instant confirmation + phone option
-    const subject = encodeURIComponent(`Daley Organics Inquiry — ${projectSize} (${name})`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone: ${phone}\nEmail: ${email || 'N/A'}\nProject Size: ${projectSize}\n\nDetails:\n${message}`,
-    );
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
-    showStatus(
-      'ok',
-      `Thanks, ${name}! Opening your email draft to ${toEmail} — or call (541) 441-0510 right now for fastest yard scheduling.`,
-    );
-    window.location.href = `mailto:${toEmail}?subject=${subject}&body=${body}`;
-
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Inquiry';
+      if (response.ok && result.ok) {
+        showStatus(
+          'ok',
+          `Thank you, ${payload.name}! We received your inquiry and sent a confirmation email. Our yard team will follow up promptly.`,
+        );
+        form.reset();
+      } else {
+        showStatus(
+          'err',
+          result.error || "We couldn't send your message right now. Please try our live yard call button.",
+        );
+      }
+    } catch {
+      showStatus(
+        'err',
+        "Network error sending your inquiry. Please try again or use our live yard call button.",
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Inquiry';
+      }
     }
   });
 </script>

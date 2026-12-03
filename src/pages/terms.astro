@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  CALL_URL,
   SITE_ORIGIN,
   buildBreadcrumbNode,
   buildOrganizationNode,
@@ -62,7 +63,7 @@ const schema = {
 
         <section>
           <h2 class="font-serif text-2xl font-bold text-white mb-3">3. Returns &amp; Governing Law</h2>
-          <p>All bulk sales are final once loaded or dumped; please contact us promptly at <a href="tel:+15414410510" class="text-gold-400 hover:underline">(541) 441-0510</a> if an order arrives damaged or incorrect. These Terms are governed by the laws of the State of Oregon.</p>
+          <p>All bulk sales are final once loaded or dumped; please reach out promptly via our <a href={CALL_URL} data-call-now class="text-gold-400 hover:underline">live yard call line</a> or <a href="/#contact" class="text-gold-400 hover:underline">contact form</a> if an order arrives damaged or incorrect. These Terms are governed by the laws of the State of Oregon.</p>
         </section>
       </div>
     </div>
