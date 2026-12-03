@@ -1,0 +1,1094 @@
+{
+  "site": {
+    "name": "Daley Organics",
+    "legalName": "Daley Organics LLC",
+    "url": "https://daleyorganics.com/",
+    "description": "Premium living organic soil mixes, Southern Oregon compost blends, and 25-ingredient complete organic fertilizers crafted in Grants Pass, Oregon since 2014.",
+    "updated": "2026-12-03",
+    "founded": 2014,
+    "founder": "Cameron Daley",
+    "location": {
+      "streetAddress": "8470 Monument Dr",
+      "city": "Grants Pass",
+      "region": "OR",
+      "postalCode": "97526",
+      "country": "US",
+      "areaServed": [
+        "Grants Pass",
+        "Merlin",
+        "Murphy",
+        "Williams",
+        "Wilderville",
+        "Rogue River",
+        "Josephine County"
+      ],
+      "googleMapsUrl": "https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn"
+    },
+    "hours": "Mon-Sat 09:00-17:00 PT (seasonal; off-season by appointment)",
+    "contact": {
+      "liveCallUrl": "https://call.daleyorganics.com/call",
+      "email": "macmonk@live.com",
+      "contactFormEndpoint": "https://daleyorganics.com/api/contact"
+    },
+    "poweredBy": {
+      "name": "LEVERAGE AI LLC",
+      "url": "https://leverageai.network"
+    },
+    "contentSignal": "ai-input=yes, search=yes, ai-train=no",
+    "license": "Public catalog and soil science editorial content by Daley Organics LLC. Cite canonical URLs."
+  },
+  "counts": {
+    "indexablePages": 61,
+    "surfaces": 12,
+    "products": 8,
+    "ingredients": 26,
+    "researchChapters": 14,
+    "articles": 27,
+    "deliveryProviders": 3
+  },
+  "endpoints": {
+    "llmsTxt": "https://daleyorganics.com/llms.txt",
+    "llmsFullTxt": "https://daleyorganics.com/llms-full.txt",
+    "indexJson": "https://daleyorganics.com/index.json",
+    "sitemapXml": "https://daleyorganics.com/sitemap.xml",
+    "robotsTxt": "https://daleyorganics.com/robots.txt"
+  },
+  "surfaces": [
+    {
+      "path": "/",
+      "url": "https://daleyorganics.com/",
+      "title": "Daley Organics Home",
+      "description": "Grants Pass, Oregon organic soil yard, signature living soil blends, verified reviews, and live yard call / quote form."
+    },
+    {
+      "path": "/products",
+      "url": "https://daleyorganics.com/products",
+      "title": "Products Catalog",
+      "description": "Complete lineup of living organic soil mixes, Southern Oregon compost blends, and 25-ingredient complete organic fertilizers."
+    },
+    {
+      "path": "/compost-guide",
+      "url": "https://daleyorganics.com/compost-guide",
+      "title": "Southern Oregon Compost Science Guide",
+      "description": "Peer-reviewed guide covering thermophilic composting biology, 25:1-30:1 C:N green-to-brown ratios, and Rogue Valley clay & heat strategies."
+    },
+    {
+      "path": "/ingredients",
+      "url": "https://daleyorganics.com/ingredients",
+      "title": "26-Ingredient Library",
+      "description": "Detailed reference of all 26 organic base media, biological inoculants, marine inputs, and mineral amendments."
+    },
+    {
+      "path": "/research",
+      "url": "https://daleyorganics.com/research",
+      "title": "Soil Science & The Organic Paradigm (14-Chapter Whitepaper)",
+      "description": "14-chapter technical soil science monograph with 60+ peer-reviewed references and 27 visual blueprints."
+    },
+    {
+      "path": "/blog",
+      "url": "https://daleyorganics.com/blog",
+      "title": "Growing Guides & Soil Science Blog",
+      "description": "27 in-depth organic amendment and Rogue Valley gardening field guides."
+    },
+    {
+      "path": "/delivery",
+      "url": "https://daleyorganics.com/delivery",
+      "title": "Bulk Delivery Policy & Local Haulers",
+      "description": "Independent third-party bulk delivery instructions, strict pre-pickup payment policy, and non-exclusive local hauler directory."
+    },
+    {
+      "path": "/delivery/murphy",
+      "url": "https://daleyorganics.com/delivery/murphy",
+      "title": "Murphy, Oregon Bulk Hauling Info",
+      "description": "Coordinating independent bulk hauling of organic soil and compost to Murphy, Oregon."
+    },
+    {
+      "path": "/delivery/williams",
+      "url": "https://daleyorganics.com/delivery/williams",
+      "title": "Williams, Oregon Bulk Hauling Info",
+      "description": "Coordinating independent bulk hauling of organic soil, compost, and fertilizer totes to Williams, Oregon."
+    },
+    {
+      "path": "/faq",
+      "url": "https://daleyorganics.com/faq",
+      "title": "Frequently Asked Questions",
+      "description": "Direct answers on yard pickup, third-party bulk hauling, payment methods, certified organic inputs, and soil pH."
+    },
+    {
+      "path": "/terms",
+      "url": "https://daleyorganics.com/terms",
+      "title": "Terms of Service",
+      "description": "Official Terms of Service including Third-Party Bulk Delivery Policy, customer responsibilities, and strict payment-before-loading rules."
+    },
+    {
+      "path": "/privacy",
+      "url": "https://daleyorganics.com/privacy",
+      "title": "Privacy Policy",
+      "description": "Privacy practices covering D1 lead storage, live call assistant intake, and cookieless analytics."
+    }
+  ],
+  "products": [
+    {
+      "slug": "daleys-mix",
+      "name": "Daley's Mix",
+      "category": "Elite Professional Growing Media",
+      "price": "$140 / cubic yard ($300 / 2-yd super-sack tote)",
+      "priceNumeric": 140,
+      "fertilizerIncluded": "20 lbs Complete Organic Fertilizer (COF) + 10 extra lbs 8-3-1 Bat Guano per yard",
+      "bestFor": "High-yield raised beds, heavy-feeding vegetables, serious growers, and ready-to-plant containers.",
+      "url": "https://daleyorganics.com/products/daleys-mix",
+      "ogImage": "https://daleyorganics.com/og/product-daleys-mix.jpg"
+    },
+    {
+      "slug": "premium-soil-mix",
+      "name": "Premium Soil Mix",
+      "category": "Foundation Living Organic Soil",
+      "price": "$130 / cubic yard ($280 / 2-yd super-sack tote)",
+      "priceNumeric": 130,
+      "fertilizerIncluded": "20 lbs 25-ingredient Complete Organic Fertilizer (COF) per yard",
+      "bestFor": "Home gardens, raised vegetable beds, fruit trees, and Rogue Valley foundation planting.",
+      "url": "https://daleyorganics.com/products/premium-soil-mix",
+      "ogImage": "https://daleyorganics.com/og/product-premium-soil-mix.jpg"
+    },
+    {
+      "slug": "southern-oregon-compost-merlin-blend",
+      "name": "Southern Oregon Compost — Merlin Blend & Merlin Power Blend (+ COF)",
+      "category": "Compost-Based Bulk Soil Blend",
+      "price": "$55 / yd (Merlin Blend) · $70 / yd (Merlin Power Blend + 10 lbs COF)",
+      "priceNumeric": 55,
+      "variants": [
+        {
+          "name": "Merlin Blend (Standard)",
+          "anchor": "#standard",
+          "url": "https://daleyorganics.com/products/southern-oregon-compost-merlin-blend#standard",
+          "price": "$55 / cubic yard",
+          "priceNumeric": 55,
+          "fertilizerIncluded": "Pure organic compost, aged bark dust, bio fiber, pumice & topsoil (no COF)"
+        },
+        {
+          "name": "Merlin Power Blend (+ COF)",
+          "anchor": "#power",
+          "url": "https://daleyorganics.com/products/southern-oregon-compost-merlin-blend#power",
+          "price": "$70 / cubic yard",
+          "priceNumeric": 70,
+          "fertilizerIncluded": "10 lbs 25-ingredient Complete Organic Fertilizer (COF) mixed per cubic yard"
+        }
+      ],
+      "bestFor": "High-volume raised beds, landscaping, crop fields, lawn prep, and breaking up Southern Oregon clay.",
+      "url": "https://daleyorganics.com/products/southern-oregon-compost-merlin-blend",
+      "ogImage": "https://daleyorganics.com/og/product-southern-oregon-compost-merlin-blend.jpg"
+    },
+    {
+      "slug": "organic-compost",
+      "name": "Pure Organic Compost",
+      "category": "Thermophilic Soil Inoculant",
+      "price": "Yard pricing per cubic yard",
+      "bestFor": "Top-dressing established beds, clay soil rehabilitation, and microbial inoculation.",
+      "url": "https://daleyorganics.com/products/organic-compost",
+      "ogImage": "https://daleyorganics.com/og/product-organic-compost.jpg"
+    },
+    {
+      "slug": "grow-blend",
+      "name": "Grow Blend (5-4-2)",
+      "category": "Complete Organic Vegetative Fertilizer",
+      "npk": "5-4-2",
+      "price": "Bags & 2,000 lb farm totes",
+      "bestFor": "Vegetative growth, leafy crops, transplants, and building living soil biology.",
+      "url": "https://daleyorganics.com/products/grow-blend",
+      "ogImage": "https://daleyorganics.com/og/product-grow-blend.jpg"
+    },
+    {
+      "slug": "bloom-blend",
+      "name": "Daley's Bloom (2-7-7)",
+      "category": "Complete Organic Flowering & Fruiting Fertilizer",
+      "npk": "2-7-7",
+      "price": "Bags & 2,000 lb farm totes",
+      "bestFor": "Heavy flowering, fruit set, root development, and high-BRIX harvests.",
+      "url": "https://daleyorganics.com/products/bloom-blend",
+      "ogImage": "https://daleyorganics.com/og/product-bloom-blend.jpg"
+    },
+    {
+      "slug": "professional-potting-mix",
+      "name": "Professional Potting Mix",
+      "category": "Container & Planter Growing Media",
+      "price": "Yard & bag pricing",
+      "bestFor": "Patio containers, greenhouse pots, and fabric grow bags needing high aeration.",
+      "url": "https://daleyorganics.com/products/professional-potting-mix",
+      "ogImage": "https://daleyorganics.com/og/product-professional-potting-mix.jpg"
+    },
+    {
+      "slug": "natural-soil-amendments",
+      "name": "Natural Soil Amendments",
+      "category": "Single Mineral & Biological Inputs",
+      "price": "Priced per amendment / bulk order",
+      "bestFor": "Targeted clay flocculation, pH buffering, remineralization, and custom soil recipes.",
+      "url": "https://daleyorganics.com/products/natural-soil-amendments",
+      "ogImage": "https://daleyorganics.com/og/product-natural-soil-amendments.jpg"
+    }
+  ],
+  "deliveryPolicy": {
+    "affiliatedWithDrivers": false,
+    "notice": "Daley Organics is not directly affiliated with delivery drivers or trucking companies. We provide a non-exclusive, non-comprehensive list of independent local businesses who provide bulk delivery services.",
+    "paymentRule": "Payment is due BEFORE or at the time of pickup. If payment has not been received, we cannot fill up the delivery vehicle. We accept major credit cards, cash, and CashApp.",
+    "acceptedPayments": [
+      "Major credit cards",
+      "Cash",
+      "CashApp"
+    ],
+    "customerSteps": [
+      "Contact and schedule directly with the truck driver or hauling company, confirming that pickup is scheduled during Daley Organics listed hours of operation (Mon-Sat, 9:00 AM - 5:00 PM; seasonal/off-season by appointment).",
+      "Contact Daley Organics to schedule the pickup and inform Daley Organics of the company doing the pickup, Customer Name, Delivery Address, Product, and Quantity.",
+      "Complete payment BEFORE or at the time of pickup (major credit cards, cash, or CashApp). If payment has not been received, Daley Organics cannot fill up the delivery vehicle."
+    ],
+    "providers": [
+      {
+        "name": "Brent Ridley Construction",
+        "url": "https://brentridleyconstruction.com/rock-soil-hauling/",
+        "phone": "(541) 659-8173",
+        "serviceArea": "Serves Josephine County and nearby areas"
+      },
+      {
+        "name": "Lasater Logistics",
+        "url": "https://lasaterlogistics.com/service-area",
+        "phone": "(541) 941-0365",
+        "location": "Grants Pass, Oregon",
+        "hours": "8:00 AM to 5:00 PM, Monday through Friday",
+        "serviceArea": "Grants Pass & Josephine County"
+      },
+      {
+        "name": "John Cobbs Trucking",
+        "url": "https://johncobbstrucking.com/",
+        "phone": "(541) 226-7859",
+        "hours": "Opens 7:00 AM (confirm current schedule with carrier)",
+        "serviceArea": "Josephine County & Southern Oregon"
+      }
+    ]
+  },
+  "researchChapters": [
+    {
+      "number": 1,
+      "slug": "living-soil",
+      "title": "The Living Soil Matrix",
+      "url": "https://daleyorganics.com/research/living-soil"
+    },
+    {
+      "number": 2,
+      "slug": "electrochemistry",
+      "title": "Electrochemistry of Soil & Cation Exchange Capacity (CEC)",
+      "url": "https://daleyorganics.com/research/electrochemistry"
+    },
+    {
+      "number": 3,
+      "slug": "synthetic-fallacy",
+      "title": "The Fallacy of Synthetic Over-Reliance",
+      "url": "https://daleyorganics.com/research/synthetic-fallacy"
+    },
+    {
+      "number": 4,
+      "slug": "regenerative",
+      "title": "The Regenerative & Organic Counter-Approach",
+      "url": "https://daleyorganics.com/research/regenerative"
+    },
+    {
+      "number": 5,
+      "slug": "nutritional-density",
+      "title": "Nutritional Density & Human Health",
+      "url": "https://daleyorganics.com/research/nutritional-density"
+    },
+    {
+      "number": 6,
+      "slug": "calcium-centrality",
+      "title": "The Centrality of Calcium in Living Soil",
+      "url": "https://daleyorganics.com/research/calcium-centrality"
+    },
+    {
+      "number": 7,
+      "slug": "calcium-signaling",
+      "title": "Calcium as a Plant Second Messenger",
+      "url": "https://daleyorganics.com/research/calcium-signaling"
+    },
+    {
+      "number": 8,
+      "slug": "ca-mg-ratio",
+      "title": "The Ca:Mg Ratio Debate",
+      "url": "https://daleyorganics.com/research/ca-mg-ratio"
+    },
+    {
+      "number": 9,
+      "slug": "bioavailability",
+      "title": "Nutritional Bioavailability of Organic Minerals",
+      "url": "https://daleyorganics.com/research/bioavailability"
+    },
+    {
+      "number": 10,
+      "slug": "plant-immunity",
+      "title": "Plant Immunity & Balanced Soil Nutrition",
+      "url": "https://daleyorganics.com/research/plant-immunity"
+    },
+    {
+      "number": 11,
+      "slug": "mycorrhiza",
+      "title": "The Mycorrhizal Paradigm",
+      "url": "https://daleyorganics.com/research/mycorrhiza"
+    },
+    {
+      "number": 12,
+      "slug": "common-mycelial-networks",
+      "title": "Common Mycelial Networks (CMN) & Mother Trees",
+      "url": "https://daleyorganics.com/research/common-mycelial-networks"
+    },
+    {
+      "number": 13,
+      "slug": "future-soil-ecology",
+      "title": "Future of Soil Ecology & Carbon Sequestration",
+      "url": "https://daleyorganics.com/research/future-soil-ecology"
+    },
+    {
+      "number": 14,
+      "slug": "conclusion",
+      "title": "Conclusion & Key Soil Science Findings",
+      "url": "https://daleyorganics.com/research/conclusion"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "alfalfa-meal-triacontanol",
+      "url": "https://daleyorganics.com/blog/alfalfa-meal-triacontanol",
+      "title": "Alfalfa Meal: The Growth Hormone Your Soil Microbes Are Craving",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Learn how organic alfalfa meal and natural triacontanol stimulate soil microbes, accelerate root growth, and boost yields in Southern Oregon gardens.",
+      "ogImage": "https://daleyorganics.com/og/blog-alfalfa-meal-triacontanol.jpg",
+      "tldr": [
+        "Alfalfa meal delivers triacontanol — a natural growth hormone that increases photosynthetic rates by 20-40% — alongside a 2.5-0.5-2.5 NPK profile and 40-50% carbohydrate content that fuels explosive soil microbial growth",
+        "The combination makes it both a moderate nitrogen source and a biological catalyst that accelerates the decomposition of every other amendment in the blend",
+        "Daley Organics uses alfalfa meal as the 'catalyst' ingredient in all premium fertilizer blends mixed at our Grants Pass soil yard"
+      ],
+      "tags": [
+        "alfalfa meal triacontanol",
+        "alfalfa meal organic fertilizer",
+        "alfalfa meal soil biology",
+        "alfalfa meal compost activator",
+        "alfalfa meal NPK"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend"
+      ]
+    },
+    {
+      "slug": "bat-guano-cave-fertilizer",
+      "url": "https://daleyorganics.com/blog/bat-guano-cave-fertilizer",
+      "title": "Bat Guano: Inside the Caves Where the World's Best Fertilizer Is Made",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "6 min read",
+      "description": "Discover why organic bat guano delivers fast-acting nitrogen and bloom phosphorus while feeding living soil biology in Grants Pass gardens.",
+      "ogImage": "https://daleyorganics.com/og/blog-bat-guano-cave-fertilizer.jpg",
+      "tldr": [
+        "Bat guano is concentrated phosphorus from cave-dwelling bat colonies, typically analyzing at 1-10-0.2 NPK for aged high-phosphorus deposits",
+        "It delivers nutrients in both immediately available and slow-release forms as soil microbes break down the mineralized cave deposits",
+        "Daley Organics pairs bat guano with sea bird guano in all fertilizer blends — bat guano for phosphorus-driven root and flower development, sea bird guano for nitrogen-driven vegetative growth"
+      ],
+      "tags": [
+        "bat guano organic fertilizer",
+        "bat guano phosphorus",
+        "bat guano NPK",
+        "insectivorous bat guano",
+        "cave fertilizer organic"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "blood-meal-blood-money",
+      "url": "https://daleyorganics.com/blog/blood-meal-blood-money",
+      "title": "Blood Money: How Slaughterhouse Waste Became Garden Gold",
+      "date": "April 19, 2026",
+      "category": "Ingredients",
+      "readingTime": "6 min read",
+      "description": "Blood meal (12-0-0) is the fastest-acting organic nitrogen. How Chicago's Union Stock Yards turned slaughterhouse waste into agriculture's emergency nitrogen source.",
+      "ogImage": "https://daleyorganics.com/og/blog-blood-meal-blood-money.jpg",
+      "tldr": [
+        "Blood meal (NPK ~12-0-0) is the fastest-acting organic nitrogen — corrects deficiency in 1-2 months vs. 4+ months for most organics",
+        "Commercialized in Chicago's Union Stock Yards in the 1880s — the 'use everything but the squeal' philosophy turned blood into revenue",
+        "Also contains iron in chelated organic forms, making it useful for correcting iron chlorosis in alkaline soils",
+        "Doubles as a deer and rabbit repellent — the scent of dried blood signals predator activity to prey animals",
+        "Warning: one of the few organics that can burn plants — start conservative, and keep it away from dogs who may dig and eat it"
+      ],
+      "tags": [
+        "blood meal",
+        "nitrogen",
+        "organic fertilizer",
+        "fast-acting",
+        "deer repellent"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "grow-blend"
+      ]
+    },
+    {
+      "slug": "bone-meal-the-bone-business",
+      "url": "https://daleyorganics.com/blog/bone-meal-the-bone-business",
+      "title": "The Bone Business: From Burial Grounds to Growing Grounds",
+      "date": "April 17, 2026",
+      "category": "Ingredients",
+      "readingTime": "6 min read",
+      "description": "Bone meal (3-15-0) is humanity's oldest fertilizer and the gold standard organic phosphorus. 7,000 years of farming were right — the science just caught up.",
+      "ogImage": "https://daleyorganics.com/og/blog-bone-meal-the-bone-business.jpg",
+      "tldr": [
+        "Bone meal (NPK ~3-15-0) is the gold standard organic phosphorus source — 20-24% calcium is a bonus rarely shown on the label",
+        "Humans have been burying bones near crops since 7,000 BCE — the Neolithic era — long before chemistry explained why it worked",
+        "Phosphorus drives root development, flowering, and fruit set — plants with good nitrogen but poor phosphorus make leaves, not tomatoes",
+        "Bone meal's phosphorus is pH-dependent: works well below pH 7.0, locks up in alkaline soils above 7.0",
+        "For alkaline soils, use bat guano or fish bone meal instead — they have finer particle size and better availability at higher pH"
+      ],
+      "tags": [
+        "bone meal",
+        "phosphorus",
+        "calcium",
+        "organic fertilizer",
+        "root development",
+        "fruiting"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "coco-coir-sustainable-alternative",
+      "url": "https://daleyorganics.com/blog/coco-coir-sustainable-alternative",
+      "title": "Coco Coir: The Sustainable Peat Moss Alternative That Changed Organic Growing",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Explore why pH-neutral coco coir retains water, prevents compaction, and outperforms conventional peat moss in organic raised beds and containers.",
+      "ogImage": "https://daleyorganics.com/og/blog-coco-coir-sustainable-alternative.jpg",
+      "tldr": [
+        "Coco coir is a processed coconut husk fiber that holds 10x its weight in water while maintaining 20%+ air porosity — making it one of the most effective organic base media available",
+        "With a near-neutral pH of 5.8-6.8 and a 3-5 year structural lifespan, it outperforms peat moss in longevity and sustainability",
+        "Daley Organics uses triple-washed, pH-buffered coco coir as a foundation ingredient in all three soil blends mixed at our Grants Pass yard"
+      ],
+      "tags": [
+        "coco coir",
+        "coconut coir organic soil",
+        "coco fiber vs peat moss",
+        "coco coir water retention",
+        "organic growing media"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "merlin-blend"
+      ]
+    },
+    {
+      "slug": "composting-science-soil-biology",
+      "url": "https://daleyorganics.com/blog/composting-science-soil-biology",
+      "title": "The Science of Compost: How Decomposition Builds Living Soil",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Thermophilic composting at 131-170°F kills pathogens while building beneficial soil biology. The decomposition science behind Daley Organics premium compost.",
+      "ogImage": "https://daleyorganics.com/og/blog-composting-science-soil-biology.jpg",
+      "tldr": [
+        "Premium organic compost undergoes thermophilic decomposition at 131-170°F, eliminating weed seeds and pathogens while cultivating billions of beneficial microorganisms per gram",
+        "A controlled C:N ratio of 25-30:1 drives complete decomposition through four microbial succession phases over 3-8 months",
+        "Daley Organics uses OMRI-standard premium compost as both a base medium and biological inoculant in all soil blends, and sells it as a standalone product at our Grants Pass soil yard"
+      ],
+      "tags": [
+        "organic compost science",
+        "thermophilic composting",
+        "compost soil biology",
+        "compost carbon nitrogen ratio",
+        "premium organic compost Grants Pass"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "merlin-blend"
+      ]
+    },
+    {
+      "slug": "crab-meal-chitin-pest-defense",
+      "url": "https://daleyorganics.com/blog/crab-meal-chitin-pest-defense",
+      "title": "Crab Meal: The Chitin-Rich Amendment That Triggers Your Soil's Immune System",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Crab meal's 5-10% chitin activates enzymes that suppress nematodes and soil fungi. How Dungeness crab waste becomes biological pest defense in organic soil.",
+      "ogImage": "https://daleyorganics.com/og/blog-crab-meal-chitin-pest-defense.jpg",
+      "tldr": [
+        "Crab meal delivers 5-10% chitin from Dungeness crab shell processing, triggering chitinolytic bacteria to produce enzymes that attack nematode eggs, fungal cell walls, and insect cuticles — biological pest suppression without chemical toxicity",
+        "The 4-3-0 NPK and 12-23% calcium provide meaningful nutrition alongside the defense mechanism",
+        "Daley Organics uses crab meal as part of a three-source chitin complex (with shrimp meal and oyster shell) in all 25-ingredient fertilizer blends"
+      ],
+      "tags": [
+        "crab meal chitin",
+        "crab meal organic fertilizer",
+        "crab meal nematode control",
+        "crab meal chitinase",
+        "Dungeness crab meal soil"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "dolomite-lime-calcium-magnesium",
+      "url": "https://daleyorganics.com/blog/dolomite-lime-calcium-magnesium",
+      "title": "Dolomite Lime: The pH Corrector That Delivers Calcium AND Magnesium",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Dolomite lime is CaMg(CO₃)₂ — calcium and magnesium carbonate that corrects acidic pH over weeks. Optimizes the Ca:Mg ratio crops need.",
+      "ogImage": "https://daleyorganics.com/og/blog-dolomite-lime-calcium-magnesium.jpg",
+      "tldr": [
+        "Dolomite lime is a calcium-magnesium carbonate (CaMg(CO₃)₂) delivering 22% calcium and 12% magnesium while correcting acidic soil pH through carbonate neutralization in 2-6 weeks",
+        "Daley Organics uses dolomite lime to balance the naturally acidic pH of peat moss and coco coir in the base media, targeting a final mix pH of 6.2-6.5 across all premium blends",
+        "It works alongside oyster shell (slow pH correction) and gypsum (calcium without pH change) as one of three calcium delivery mechanisms"
+      ],
+      "tags": [
+        "dolomite lime pH",
+        "dolomite lime calcium magnesium",
+        "dolomite lime organic soil",
+        "dolomite lime vs garden lime",
+        "dolomite lime application rate"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "feather-meal-slow-nitrogen",
+      "url": "https://daleyorganics.com/blog/feather-meal-slow-nitrogen",
+      "title": "Feather Meal: The 4-Month Slow-Release Nitrogen Nobody Talks About",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "6 min read",
+      "description": "Discover how organic feather meal supplies 4 months of steady, non-burning slow-release nitrogen through living microbial decomposition.",
+      "ogImage": "https://daleyorganics.com/og/blog-feather-meal-slow-nitrogen.jpg",
+      "tldr": [
+        "Feather meal delivers 12-15% nitrogen locked inside keratin protein that soil microbes take 90-120 days to fully decompose — creating the longest sustained nitrogen release of any common organic amendment",
+        "Only 20-30% of nitrogen is available in the first month, with 80-90% released by day 120. Daley Organics pairs feather meal with fast-acting blood meal and fish meal to eliminate the mid-season nitrogen gap in all premium soil blends"
+      ],
+      "tags": [
+        "feather meal slow release nitrogen",
+        "feather meal 12-0-0",
+        "feather meal organic fertilizer",
+        "keratin nitrogen organic",
+        "feather meal vs blood meal"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend"
+      ]
+    },
+    {
+      "slug": "fish-bone-meal-phosphorus",
+      "url": "https://daleyorganics.com/blog/fish-bone-meal-phosphorus",
+      "title": "Fish Bone Meal: The Slow-Release Phosphorus Engine for Root Development",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Learn how marine fish bone meal provides slow-release organic phosphorus and calcium for deep roots, heavy blooms, and stronger fruit set.",
+      "ogImage": "https://daleyorganics.com/og/blog-fish-bone-meal-phosphorus.jpg",
+      "tldr": [
+        "Fish bone meal delivers 12-16% phosphorus (P₂O₅) and 18-24% calcium from Pacific fishery byproducts, with a 2-4 month release window that bridges the gap between fast-acting bat guano and slow-acting land-animal bone meal",
+        "Its porous hydroxyapatite structure dissolves as root acids solubilize the mineral surface — a self-regulating delivery mechanism",
+        "Daley Organics uses fish bone meal alongside three other phosphorus sources to create a layered availability curve spanning the full growing season"
+      ],
+      "tags": [
+        "fish bone meal phosphorus",
+        "fish bone meal organic fertilizer",
+        "slow release phosphorus organic",
+        "fish bone meal vs bone meal",
+        "fish bone meal NPK"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "fish-meal-nitrogen-ocean",
+      "url": "https://daleyorganics.com/blog/fish-meal-nitrogen-ocean",
+      "title": "Fish Meal: Fast-Acting Ocean Nitrogen for Early-Season Growth",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Feed early-season vegetative growth with organic fish meal packed with marine nitrogen, amino acids, and beneficial soil microbiology.",
+      "ogImage": "https://daleyorganics.com/og/blog-fish-meal-nitrogen-ocean.jpg",
+      "tldr": [
+        "Fish meal delivers 10% nitrogen as protein-bound amino acids that soil bacteria mineralize within days — releasing 60-80% of available nitrogen in the first 30 days",
+        "\"This \\\"first wave\\\" of nitrogen activates soil biology and jumpstarts early-season growth while slower amendments (feather meal, soybean meal) sustain nutrition over months\"",
+        "Daley Organics uses fish meal in the nitrogen fraction of all premium blends, alongside fish bone meal for phosphorus from the same Pacific fishery processing stream"
+      ],
+      "tags": [
+        "fish meal organic nitrogen",
+        "fish meal fertilizer NPK",
+        "fish meal soil biology",
+        "fast nitrogen organic",
+        "fish meal amino acids"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend"
+      ]
+    },
+    {
+      "slug": "glacial-rock-dust-remineralize",
+      "url": "https://daleyorganics.com/blog/glacial-rock-dust-remineralize",
+      "title": "Remineralize Your Soil with Glacial Rock Dust",
+      "date": "April 25, 2026",
+      "category": "Ingredients",
+      "readingTime": "4 min read",
+      "description": "Remineralize depleted garden beds with glacial rock dust supplying broad-spectrum trace minerals for higher BRIX and pest-resistant crops.",
+      "ogImage": "https://daleyorganics.com/og/blog-glacial-rock-dust-remineralize.jpg",
+      "tldr": [
+        "Modern farming strips dozens of trace minerals that plants evolved to need",
+        "Glacial rock dust slowly releases 60+ minerals as microbes break it down",
+        "Improves flavor, color, and disease resistance — effects take one full season",
+        "Works best when paired with mycorrhizal fungi (included in our blends)",
+        "Used in both Daley's Mix and Premium Soil Mix as a long-game ingredient"
+      ],
+      "tags": [
+        "glacial rock dust",
+        "remineralization",
+        "trace minerals",
+        "soil health"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "greensand-ancient-seabed",
+      "url": "https://daleyorganics.com/blog/greensand-ancient-seabed",
+      "title": "Greensand: 70 Million Years of Ocean Minerals in Your Garden",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Discover how 70-million-year-old ocean-bed greensand conditions heavy Oregon clay soil while supplying slow-release potassium and iron.",
+      "ogImage": "https://daleyorganics.com/og/blog-greensand-ancient-seabed.jpg",
+      "tldr": [
+        "Greensand is a 70-million-year-old Cretaceous marine sediment containing 6-7% potassium, 15-20% iron oxide, and 30+ trace minerals locked in a glauconite crystal structure that releases nutrients over 2-3 growing seasons",
+        "Daley Organics uses greensand as the slowest of three potassium sources in the 25-ingredient fertilizer — alongside fast-acting kelp meal and medium-speed K-Mag — to ensure continuous potassium availability from planting through the second and third growing seasons"
+      ],
+      "tags": [
+        "greensand potassium",
+        "greensand glauconite",
+        "greensand soil amendment",
+        "greensand trace minerals",
+        "greensand organic gardening"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "gypsums-great-transformation",
+      "url": "https://daleyorganics.com/blog/gypsums-great-transformation",
+      "title": "Gypsum's Great Transformation: From Egyptian Pyramids to Perfect Soil Structure",
+      "date": "April 27, 2026",
+      "category": "Soil Science",
+      "readingTime": "6 min read",
+      "description": "Break up compacted Rogue Valley clay soil without shifting pH using organic agricultural gypsum rich in soluble calcium and sulfur.",
+      "ogImage": "https://daleyorganics.com/og/blog-gypsums-great-transformation.jpg",
+      "tldr": [
+        "Gypsum (CaSO₄) provides 23% calcium and 18% sulfur without altering soil pH — unlike agricultural lime",
+        "Its superpower: calcium ions displace sodium between clay particles, causing them to flocculate into aggregates with air and water spaces",
+        "Benjamin Franklin demonstrated gypsum's power in the 1770s by spelling out 'This land has been plastered' in crop growth",
+        "Works best in clay soils compacted by sodium — does NOT fix mechanical compaction from foot traffic or machinery",
+        "Use natural mined gypsum (OMRI-listed) for organic production, not FGD gypsum from coal plant scrubbers"
+      ],
+      "tags": [
+        "gypsum",
+        "clay soil",
+        "calcium",
+        "soil structure",
+        "sulfur"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "humic-acids-leonardite-soil",
+      "url": "https://daleyorganics.com/blog/humic-acids-leonardite-soil",
+      "title": "Humic Acids: How Ancient Plant Decomposition Unlocks Modern Nutrient Uptake",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "6 min read",
+      "description": "Humic acids from leonardite chelate micronutrients, boost CEC 30-50%, and stimulate roots through auxin-like activity. The nutrient multiplier in Daley Organics blends.",
+      "ogImage": "https://daleyorganics.com/og/blog-humic-acids-leonardite-soil.jpg",
+      "tldr": [
+        "Humic acids are 70-million-year-old organic carbon compounds from leonardite shale that chelate micronutrients, increase soil CEC by 30-50%, and stimulate root growth through auxin-like activity",
+        "They function as the nutrient multiplier in Daley Organics' 25-ingredient blend — not delivering significant NPK themselves, but ensuring that the nutrients from the other 24 ingredients reach plant roots in available form by preventing lockout, precipitation, and leaching"
+      ],
+      "tags": [
+        "humic acids leonardite",
+        "humic acids soil health",
+        "humic acids CEC",
+        "humic acids chelation",
+        "humic acids organic fertilizer"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "k-mag-langbeinite-triple-mineral",
+      "url": "https://daleyorganics.com/blog/k-mag-langbeinite-triple-mineral",
+      "title": "K-Mag: The Triple-Mineral Powerhouse — Potassium, Magnesium, and Sulfur in One Rock",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "K-Mag (langbeinite) supplies potassium, magnesium, and sulfur from one chloride-free mineral — the triple-nutrient backbone of every Daley Organics blend.",
+      "ogImage": "https://daleyorganics.com/og/blog-k-mag-langbeinite-triple-mineral.jpg",
+      "tldr": [
+        "K-Mag (langbeinite) is a 250-million-year-old Permian evaporite mineral delivering 22% potassium, 11% magnesium, and 22% sulfur from a single naturally occurring, chloride-free source",
+        "Its sulfate matrix dissolves in 2-6 weeks — filling the gap between fast-acting kelp meal and slow-acting greensand in Daley Organics' three-tier potassium strategy",
+        "Every premium blend mixed at our Grants Pass soil yard includes K-Mag for medium-speed potassium plus the magnesium and sulfur that other potassium sources cannot provide"
+      ],
+      "tags": [
+        "K-Mag langbeinite",
+        "langbeinite potassium magnesium sulfur",
+        "K-Mag organic fertilizer",
+        "chloride free potassium",
+        "langbeinite soil amendment"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "kelp-meal-ocean-nutrition",
+      "url": "https://daleyorganics.com/blog/kelp-meal-ocean-nutrition",
+      "title": "The Power of Kelp: Ocean Nutrition for Your Garden",
+      "date": "April 21, 2026",
+      "category": "Ingredients",
+      "readingTime": "4 min read",
+      "description": "Boost crop resilience and BRIX with cold-water organic kelp meal packed with 60+ marine trace minerals and natural growth hormones.",
+      "ogImage": "https://daleyorganics.com/og/blog-kelp-meal-ocean-nutrition.jpg",
+      "tldr": [
+        "Kelp meal contains 70+ trace minerals unavailable in most synthetic fertilizers",
+        "Natural cytokinins and auxins stimulate root growth and stress resistance",
+        "Feeds soil microbiology as much as it feeds plants",
+        "Works synergistically with mycorrhizal fungi to improve uptake",
+        "Included in both Daley's Mix and Premium Soil Mix fertilizer blends"
+      ],
+      "tags": [
+        "kelp meal",
+        "micronutrients",
+        "growth hormones",
+        "soil biology"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "mycorrhizal-network",
+      "url": "https://daleyorganics.com/blog/mycorrhizal-network",
+      "title": "The Mycorrhizae Mafia: The Underground Network That Controls Your Garden",
+      "date": "April 29, 2026",
+      "category": "Soil Science",
+      "readingTime": "7 min read",
+      "description": "Explore how beneficial mycorrhizal fungi expand plant root reach 60-100x, unlock soil phosphorus, and boost drought tolerance organically.",
+      "ogImage": "https://daleyorganics.com/og/blog-mycorrhizal-network.jpg",
+      "tldr": [
+        "Mycorrhizal fungi partner with 90%+ of plant species, extending root reach up to 700x through hair-thin hyphae",
+        "The fungi trade phosphorus, water, and micronutrients to roots in exchange for up to 20% of the plant's sugar output",
+        "The 'Wood Wide Web' connects multiple plants — allowing carbon, nutrient, and defense signal sharing between neighbors",
+        "Standard gardening practices (tilling, synthetic phosphorus, fungicides) systematically destroy these networks",
+        "Mycorrhizal inoculants applied at transplanting rebuild the partnership — don't apply to Brassicas, beets, or spinach"
+      ],
+      "tags": [
+        "mycorrhizae",
+        "soil biology",
+        "fungal networks",
+        "organic gardening",
+        "root health"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "merlin-blend"
+      ]
+    },
+    {
+      "slug": "oyster-shell-calcium-ph",
+      "url": "https://daleyorganics.com/blog/oyster-shell-calcium-ph",
+      "title": "Oyster Shell: Slow-Release Calcium That Won't Shock Your Soil pH",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Buffer garden soil pH naturally with slow-release crushed oyster shell calcium that prevents blossom end rot and strengthens plant cell walls.",
+      "ogImage": "https://daleyorganics.com/og/blog-oyster-shell-calcium-ph.jpg",
+      "tldr": [
+        "Oyster shell flour delivers 36-38% elemental calcium through a slow dissolution that corrects soil pH over months rather than days — preventing the overshoot risk of faster-acting lime products",
+        "The crystalline calcite structure releases calcium and carbonate ions for 1-3 years from a single application",
+        "Daley Organics uses Pacific Coast oyster shell alongside dolomite lime and gypsum in all fertilizer blends for three-tier calcium delivery with different dissolution rates"
+      ],
+      "tags": [
+        "oyster shell calcium",
+        "oyster shell lime organic",
+        "oyster shell pH buffering",
+        "oyster shell vs garden lime",
+        "oyster shell soil amendment"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "peat-moss-ancient-carbon",
+      "url": "https://daleyorganics.com/blog/peat-moss-ancient-carbon",
+      "title": "Peat Moss: 10,000 Years of Carbon Storage in Your Garden Bed",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Understand how sphagnum peat moss builds moisture retention, aeration, and stable organic carbon structure inside professional soil mixes.",
+      "ogImage": "https://daleyorganics.com/og/blog-peat-moss-ancient-carbon.jpg",
+      "tldr": [
+        "Sphagnum peat moss absorbs 16-26 times its dry weight in water and delivers a cation exchange capacity of 100-200 meq/100g — among the highest of any natural soil component",
+        "Its acidic pH of 3.5-4.5 is balanced by dolomite lime and oyster shell in Daley Organics blends to achieve a final mix pH of 6.0-6.8. Canadian sphagnum peat appears in Daley's Mix and Premium Soil Mix alongside coco coir for a dual-substrate base that combines moisture retention with structural longevity"
+      ],
+      "tags": [
+        "peat moss organic soil",
+        "sphagnum peat moss benefits",
+        "peat moss pH buffering",
+        "peat moss water retention",
+        "organic soil amendment"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "perlite-volcanic-glass-drainage",
+      "url": "https://daleyorganics.com/blog/perlite-volcanic-glass-drainage",
+      "title": "Perlite: How Volcanic Glass Gives Your Roots Room to Breathe",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "See how expanded volcanic glass perlite improves container drainage, prevents root rot, and maintains oxygen flow in raised garden beds.",
+      "ogImage": "https://daleyorganics.com/og/blog-perlite-volcanic-glass-drainage.jpg",
+      "tldr": [
+        "Perlite is volcanic obsidian superheated to 1,600°F until it expands to 13 times its original volume, creating granules that are 93% void space",
+        "It contributes zero nutrients but provides permanent non-compressible drainage channels that deliver oxygen to root zones and prevent waterlogging in heavy organic mixes",
+        "Daley Organics uses horticultural-grade perlite (#3-#4 size) in all three soil blends mixed at our Grants Pass yard, paired with pumice for complementary drainage and structural porosity"
+      ],
+      "tags": [
+        "perlite soil drainage",
+        "perlite aeration",
+        "volcanic perlite organic soil",
+        "perlite vs pumice",
+        "perlite root zone oxygen"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "merlin-blend"
+      ]
+    },
+    {
+      "slug": "pumice-porous-rock-soil",
+      "url": "https://daleyorganics.com/blog/pumice-porous-rock-soil",
+      "title": "Pumice: The Porous Volcanic Rock That Never Compacts",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Why porous Oregon volcanic pumice never floats or compacts, delivering permanent root-zone aeration and trace minerals to living soil.",
+      "ogImage": "https://daleyorganics.com/og/blog-pumice-porous-rock-soil.jpg",
+      "tldr": [
+        "Pumice is a naturally porous volcanic rock with 60-80% void space and a CEC of 15-25 meq/100g — meaning it creates permanent drainage channels while actively holding and exchanging nutrients with plant roots",
+        "Unlike perlite, pumice never floats, never compacts, and never decomposes",
+        "Daley Organics uses horticultural-grade pumice in Daley's Mix and Premium Soil Mix, paired with perlite for complementary root zone performance across the full soil profile"
+      ],
+      "tags": [
+        "pumice soil amendment",
+        "pumice vs perlite",
+        "volcanic pumice organic gardening",
+        "pumice CEC",
+        "pumice drainage"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    },
+    {
+      "slug": "shrimp-meal-trace-minerals",
+      "url": "https://daleyorganics.com/blog/shrimp-meal-trace-minerals",
+      "title": "Shrimp Meal: Micronutrient-Dense Shell Waste That Supercharges Soil Biology",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Unlock natural chitin pest defense, calcium, and marine trace minerals with organic shrimp meal in Rogue Valley vegetable and flower beds.",
+      "ogImage": "https://daleyorganics.com/og/blog-shrimp-meal-trace-minerals.jpg",
+      "tldr": [
+        "Shrimp meal delivers a balanced 6-6-0 NPK alongside 3-5% chitin, astaxanthin antioxidant, and concentrated marine trace minerals (zinc, copper, manganese, iodine, selenium) that fill micronutrient gaps in terrestrial soils",
+        "Daley Organics uses shrimp meal as part of a three-source crustacean complex (crab meal + shrimp meal + oyster shell) that maintains continuous chitinase enzyme activity for biological pest suppression throughout the growing season"
+      ],
+      "tags": [
+        "shrimp meal organic fertilizer",
+        "shrimp meal chitin",
+        "shrimp meal trace minerals",
+        "shrimp meal soil amendment",
+        "shrimp meal astaxanthin"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "soybean-meal-balanced-nitrogen",
+      "url": "https://daleyorganics.com/blog/soybean-meal-balanced-nitrogen",
+      "title": "Soybean Meal: The Balanced Nitrogen Source That Feeds Microbes First",
+      "date": "July 12, 2026",
+      "category": "Ingredients",
+      "readingTime": "5 min read",
+      "description": "Feed soil microbes with plant-based organic soybean meal providing steady slow-release nitrogen and amino acids for lush garden growth.",
+      "ogImage": "https://daleyorganics.com/og/blog-soybean-meal-balanced-nitrogen.jpg",
+      "tldr": [
+        "Soybean meal delivers 7-1-2 NPK through a 60-90 day moderate-speed decomposition curve — faster than feather meal but gentler than blood meal, with virtually zero burn risk",
+        "Its protein-rich structure (44-48% crude protein) feeds soil microbes steadily without the ammonia spikes of more water-soluble nitrogen sources",
+        "Daley Organics uses non-GMO soybean meal in all premium blends to fill the critical mid-season nitrogen window between fast-acting fish meal and slow-acting feather meal"
+      ],
+      "tags": [
+        "soybean meal organic fertilizer",
+        "soybean meal nitrogen",
+        "soybean meal soil amendment",
+        "soybean meal NPK",
+        "soybean meal vs blood meal"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix",
+        "grow-blend"
+      ]
+    },
+    {
+      "slug": "the-guano-wars",
+      "url": "https://daleyorganics.com/blog/the-guano-wars",
+      "title": "The Guano Wars: When Bird Poop Was Worth More Than Gold",
+      "date": "April 23, 2026",
+      "category": "Ingredients",
+      "readingTime": "7 min read",
+      "description": "Peru's guano tripled crop yields and nations fought wars over it. The Guano Islands Act claimed 100+ territories. Why seabird guano remains a top organic fertilizer.",
+      "ogImage": "https://daleyorganics.com/og/blog-the-guano-wars.jpg",
+      "tldr": [
+        "Peru's Chincha Islands held guano deposits 150 feet deep — accumulated over thousands of years by seabird colonies",
+        "Guano tripled crop yields and triggered a global boom; Peru exported 12 million tons between 1840–1880",
+        "The US passed the Guano Islands Act of 1856, authorizing citizens to claim any unclaimed island with guano deposits — resulting in 100+ territorial claims including Midway Atoll",
+        "Chile, Bolivia, and Peru fought the War of the Pacific (1879–1883) partly over guano and nitrate deposits",
+        "Today's sustainably harvested seabird guano provides balanced NPK plus humic acids and beneficial microorganisms"
+      ],
+      "tags": [
+        "guano",
+        "seabird guano",
+        "organic fertilizer",
+        "phosphorus",
+        "nitrogen",
+        "soil history"
+      ],
+      "relatedProducts": [
+        "daleys-mix"
+      ]
+    },
+    {
+      "slug": "understanding-npk",
+      "url": "https://daleyorganics.com/blog/understanding-npk",
+      "title": "Understanding N-P-K: The Building Blocks of Fertilizer",
+      "date": "April 13, 2026",
+      "category": "Education",
+      "readingTime": "5 min read",
+      "description": "Understand organic N-P-K ratios, microbial nutrient cycling, and why feeding living soil biology outperforms synthetic salt fertilizers.",
+      "ogImage": "https://daleyorganics.com/og/blog-understanding-npk.jpg",
+      "tldr": [
+        "N (Nitrogen) drives green leafy growth — blood meal and feather meal are our primary sources",
+        "P (Phosphorus) builds roots and flowers — fish bone meal and bone meal supply this",
+        "K (Potassium) regulates water and stress resistance — kelp meal and greensand provide it",
+        "Daley's Grow Blend is 5-4-2; Bloom Blend is 2-7-7 for flowering and fruiting",
+        "We don't chase numbers — we build blends that feed the biology that feeds your plants"
+      ],
+      "tags": [
+        "NPK",
+        "fertilizer",
+        "nitrogen",
+        "phosphorus",
+        "potassium",
+        "soil science"
+      ],
+      "relatedProducts": [
+        "grow-blend",
+        "bloom-blend"
+      ]
+    },
+    {
+      "slug": "worm-castings-black-gold",
+      "url": "https://daleyorganics.com/blog/worm-castings-black-gold",
+      "title": "Why Worm Castings Are Called Black Gold",
+      "date": "April 15, 2026",
+      "category": "Education",
+      "readingTime": "4 min read",
+      "description": "Discover why organic worm castings deliver humic acids, living enzymes, and microbial inoculants that supercharge germination and vigor.",
+      "ogImage": "https://daleyorganics.com/og/blog-worm-castings-black-gold.jpg",
+      "tldr": [
+        "Worm castings deliver NPK + Ca + S + Mg in immediately plant-available form",
+        "Each casting is coated in beneficial bacteria — a living microbial inoculant",
+        "Humic acids in castings chelate nutrients and dramatically improve uptake",
+        "Cannot over-apply — completely safe for seedlings and established plants",
+        "Found in every yard of Daley's Mix and Premium Soil Mix"
+      ],
+      "tags": [
+        "worm castings",
+        "vermicompost",
+        "soil biology",
+        "organic fertilizer"
+      ],
+      "relatedProducts": [
+        "daleys-mix",
+        "premium-soil-mix"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,28 @@
+# Daley Organics — Grants Pass, Oregon
+# Search and AI agents may read and cite this content for answers.
+# Training use is declined via Content-Signal.
+
 User-agent: *
 Allow: /
+Disallow: /api/
 
-# Sitemaps
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Content-Signal: ai-input=yes, search=yes, ai-train=no
+
 Sitemap: https://daleyorganics.com/sitemap.xml
-
-# AI/LLM overview
-# https://daleyorganics.com/llms.txt

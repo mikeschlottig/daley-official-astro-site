@@ -1,47 +1,91 @@
 # Daley Organics
 
-> Premium living organic soil mixes, multi-ingredient compost, and 25-ingredient complete organic fertilizers crafted in Grants Pass, Oregon since 2014.
+> Living organic soil mixes, Southern Oregon compost blends, and 25-ingredient complete organic fertilizers crafted in Grants Pass, Oregon since 2014.
 
-- **Location:** 8470 Monument Dr, Grants Pass, OR 97526 (Southern Oregon / Rogue Valley)
-- **Phone:** (541) 441-0510 (`+15414410510`)
-- **Hours:** Mon–Sat, 9:00 AM – 5:00 PM (seasonal; off-season by call)
-- **Google Maps:** https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn
+Updated: 2026-12-03. Located at 8470 Monument Dr, Grants Pass, OR 97526. Open Mon–Sat, 9:00 AM – 5:00 PM (seasonal; off-season by appointment).
+Live Yard Call & AI Voice Assistant: https://call.daleyorganics.com/call
+Google Business Profile: https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn
+Powered by LEVERAGE AI LLC: https://leverageai.network
 
-## Dedicated Product Pages (`/products/*`)
+## Core surfaces
+- [Daley Organics Home](https://daleyorganics.com/): Grants Pass, Oregon organic soil yard, signature living soil blends, verified reviews, and live yard call / quote form.
+- [Products Catalog](https://daleyorganics.com/products): Complete lineup of living organic soil mixes, Southern Oregon compost blends, and 25-ingredient complete organic fertilizers.
+- [Southern Oregon Compost Science Guide](https://daleyorganics.com/compost-guide): Peer-reviewed guide covering thermophilic composting biology, 25:1-30:1 C:N green-to-brown ratios, and Rogue Valley clay & heat strategies.
+- [26-Ingredient Library](https://daleyorganics.com/ingredients): Detailed reference of all 26 organic base media, biological inoculants, marine inputs, and mineral amendments.
+- [Soil Science & The Organic Paradigm (14-Chapter Whitepaper)](https://daleyorganics.com/research): 14-chapter technical soil science monograph with 60+ peer-reviewed references and 27 visual blueprints.
+- [Growing Guides & Soil Science Blog](https://daleyorganics.com/blog): 27 in-depth organic amendment and Rogue Valley gardening field guides.
+- [Bulk Delivery Policy & Local Haulers](https://daleyorganics.com/delivery): Independent third-party bulk delivery instructions, strict pre-pickup payment policy, and non-exclusive local hauler directory.
+- [Murphy, Oregon Bulk Hauling Info](https://daleyorganics.com/delivery/murphy): Coordinating independent bulk hauling of organic soil and compost to Murphy, Oregon.
+- [Williams, Oregon Bulk Hauling Info](https://daleyorganics.com/delivery/williams): Coordinating independent bulk hauling of organic soil, compost, and fertilizer totes to Williams, Oregon.
+- [Frequently Asked Questions](https://daleyorganics.com/faq): Direct answers on yard pickup, third-party bulk hauling, payment methods, certified organic inputs, and soil pH.
+- [Terms of Service](https://daleyorganics.com/terms): Official Terms of Service including Third-Party Bulk Delivery Policy, customer responsibilities, and strict payment-before-loading rules.
+- [Privacy Policy](https://daleyorganics.com/privacy): Privacy practices covering D1 lead storage, live call assistant intake, and cookieless analytics.
 
-- [Products Hub](https://daleyorganics.com/products): Full lineup of living organic soils, compost blends, and complete fertilizers.
-- [Daley's Mix ($140/yd)](https://daleyorganics.com/products/daleys-mix): Flagship elite growing media with 21 organic amendments, 20 lbs COF, and 10 lbs extra 8-3-1 bat guano.
-- [Premium Soil Mix ($130/yd)](https://daleyorganics.com/products/premium-soil-mix): Rogue Valley foundation blend with 20 organic amendments and 20 lbs COF.
-- [Southern Oregon Compost — Merlin Blend ($55/yd)](https://daleyorganics.com/products/southern-oregon-compost-merlin-blend): Compost-based bulk garden & landscape soil (compost, aged bark, bio fiber, pumice, topsoil).
-- [Merlin Power Blend + 10 lbs COF ($70/yd)](https://daleyorganics.com/products/southern-oregon-compost-merlin-blend#power): Merlin Blend supercharged with 10 lbs of 25-ingredient Complete Organic Fertilizer per yard.
-- [Pure Organic Compost](https://daleyorganics.com/products/organic-compost): 100% pure thermophilic organic compost for clay soil rehabilitation and bed top-dressing.
-- [Grow Blend 5-4-2](https://daleyorganics.com/products/grow-blend): 25-ingredient complete organic vegetative fertilizer (bags & 2,000 lb totes).
-- [Bloom Blend 2-7-7](https://daleyorganics.com/products/bloom-blend): 25-ingredient high-phosphorus flowering & fruiting organic fertilizer.
-- [Professional Potting Mix](https://daleyorganics.com/products/professional-potting-mix): Container-grade living organic potting soil.
-- [Natural Soil Amendments](https://daleyorganics.com/products/natural-soil-amendments): Gypsum, oyster shell, dolomite lime, glacial rock dust, greensand & humic acids.
+## Products
+- [Daley's Mix](https://daleyorganics.com/products/daleys-mix): $140 / cubic yard ($300 / 2-yd super-sack tote). High-yield raised beds, heavy-feeding vegetables, serious growers, and ready-to-plant containers.
+- [Premium Soil Mix](https://daleyorganics.com/products/premium-soil-mix): $130 / cubic yard ($280 / 2-yd super-sack tote). Home gardens, raised vegetable beds, fruit trees, and Rogue Valley foundation planting.
+- [Southern Oregon Compost — Merlin Blend & Merlin Power Blend (+ COF)](https://daleyorganics.com/products/southern-oregon-compost-merlin-blend): $55 / yd (Merlin Blend) · $70 / yd (Merlin Power Blend + 10 lbs COF). High-volume raised beds, landscaping, crop fields, lawn prep, and breaking up Southern Oregon clay.
+- [Pure Organic Compost](https://daleyorganics.com/products/organic-compost): Yard pricing per cubic yard. Top-dressing established beds, clay soil rehabilitation, and microbial inoculation.
+- [Grow Blend (5-4-2)](https://daleyorganics.com/products/grow-blend): Bags & 2,000 lb farm totes. Vegetative growth, leafy crops, transplants, and building living soil biology.
+- [Daley's Bloom (2-7-7)](https://daleyorganics.com/products/bloom-blend): Bags & 2,000 lb farm totes. Heavy flowering, fruit set, root development, and high-BRIX harvests.
+- [Professional Potting Mix](https://daleyorganics.com/products/professional-potting-mix): Yard & bag pricing. Patio containers, greenhouse pots, and fabric grow bags needing high aeration.
+- [Natural Soil Amendments](https://daleyorganics.com/products/natural-soil-amendments): Priced per amendment / bulk order. Targeted clay flocculation, pH buffering, remineralization, and custom soil recipes.
 
-## Core Guides & Delivery
+## Independent bulk delivery & payment policy
+- Non-affiliation: Daley Organics is not directly affiliated with delivery drivers or trucking companies. We provide a non-exclusive, non-comprehensive list of independent local businesses who provide bulk delivery services.
+- Customer step 1: Contact and schedule directly with the truck driver or hauling company, confirming that pickup is scheduled during Daley Organics listed hours of operation (Mon-Sat, 9:00 AM - 5:00 PM; seasonal/off-season by appointment).
+- Customer step 2: Contact Daley Organics to schedule the pickup and inform Daley Organics of the company doing the pickup, Customer Name, Delivery Address, Product, and Quantity.
+- Payment rule: Payment is due BEFORE or at the time of pickup. If payment has not been received, we cannot fill up the delivery vehicle. We accept major credit cards, cash, and CashApp.
+- Local hauler — [Brent Ridley Construction](https://brentridleyconstruction.com/rock-soil-hauling/): (541) 659-8173 · Serves Josephine County and nearby areas
+- Local hauler — [Lasater Logistics](https://lasaterlogistics.com/service-area): (541) 941-0365 · Grants Pass & Josephine County · 8:00 AM to 5:00 PM, Monday through Friday
+- Local hauler — [John Cobbs Trucking](https://johncobbstrucking.com/): (541) 226-7859 · Josephine County & Southern Oregon · Opens 7:00 AM (confirm current schedule with carrier)
 
-- [Southern Oregon Compost Science Guide](https://daleyorganics.com/compost-guide): Source-cited guide to thermophilic biology, 25:1–30:1 green-to-brown C:N ratios, and Rogue Valley clay & summer moisture management.
-- [26-Ingredient Library](https://daleyorganics.com/ingredients): Complete breakdown of every base medium, biological inoculant, mineral, and slow-release amendment.
-- [Bulk Soil Delivery](https://daleyorganics.com/delivery): Flatbed & dump truck delivery across Josephine County ([Murphy](https://daleyorganics.com/delivery/murphy), [Williams](https://daleyorganics.com/delivery/williams), Grants Pass, Merlin, Rogue River).
-- [Frequently Asked Questions](https://daleyorganics.com/faq): Minimum orders, pickup scheduling, organic certification, and application rates.
-- [Growing Guides Blog](https://daleyorganics.com/blog): 27 deep-dive field guides on individual organic soil amendments and living soil science.
-
-## Paginated Research Whitepaper: Soil Science & The Organic Paradigm
-
-- [Research Whitepaper Overview](https://daleyorganics.com/research): 14 chapters, 60+ peer-reviewed references, 27 blueprints.
+## Soil science research (14 chapters)
 - [Ch. 01 — The Living Soil Matrix](https://daleyorganics.com/research/living-soil)
-- [Ch. 02 — Electrochemistry of Soil (CEC)](https://daleyorganics.com/research/electrochemistry)
-- [Ch. 03 — Fallacy of Synthetic Over-Reliance](https://daleyorganics.com/research/synthetic-fallacy)
-- [Ch. 04 — Regenerative & Organic Counter-Approach](https://daleyorganics.com/research/regenerative)
+- [Ch. 02 — Electrochemistry of Soil & Cation Exchange Capacity (CEC)](https://daleyorganics.com/research/electrochemistry)
+- [Ch. 03 — The Fallacy of Synthetic Over-Reliance](https://daleyorganics.com/research/synthetic-fallacy)
+- [Ch. 04 — The Regenerative & Organic Counter-Approach](https://daleyorganics.com/research/regenerative)
 - [Ch. 05 — Nutritional Density & Human Health](https://daleyorganics.com/research/nutritional-density)
-- [Ch. 06 — Centrality of Calcium](https://daleyorganics.com/research/calcium-centrality)
-- [Ch. 07 — Calcium as Second Messenger](https://daleyorganics.com/research/calcium-signaling)
+- [Ch. 06 — The Centrality of Calcium in Living Soil](https://daleyorganics.com/research/calcium-centrality)
+- [Ch. 07 — Calcium as a Plant Second Messenger](https://daleyorganics.com/research/calcium-signaling)
 - [Ch. 08 — The Ca:Mg Ratio Debate](https://daleyorganics.com/research/ca-mg-ratio)
-- [Ch. 09 — Nutritional Bioavailability](https://daleyorganics.com/research/bioavailability)
-- [Ch. 10 — Plant Immunity & Nutrient Balance](https://daleyorganics.com/research/plant-immunity)
+- [Ch. 09 — Nutritional Bioavailability of Organic Minerals](https://daleyorganics.com/research/bioavailability)
+- [Ch. 10 — Plant Immunity & Balanced Soil Nutrition](https://daleyorganics.com/research/plant-immunity)
 - [Ch. 11 — The Mycorrhizal Paradigm](https://daleyorganics.com/research/mycorrhiza)
-- [Ch. 12 — CMN Mechanisms & Mother Trees](https://daleyorganics.com/research/common-mycelial-networks)
-- [Ch. 13 — Future of Soil Ecology](https://daleyorganics.com/research/future-soil-ecology)
-- [Ch. 14 — Conclusion & Key Findings](https://daleyorganics.com/research/conclusion)
+- [Ch. 12 — Common Mycelial Networks (CMN) & Mother Trees](https://daleyorganics.com/research/common-mycelial-networks)
+- [Ch. 13 — Future of Soil Ecology & Carbon Sequestration](https://daleyorganics.com/research/future-soil-ecology)
+- [Ch. 14 — Conclusion & Key Soil Science Findings](https://daleyorganics.com/research/conclusion)
+
+## Growing guides (27 articles)
+- [Alfalfa Meal: The Growth Hormone Your Soil Microbes Are Craving](https://daleyorganics.com/blog/alfalfa-meal-triacontanol): Learn how organic alfalfa meal and natural triacontanol stimulate soil microbes, accelerate root growth, and boost yields in Southern Oregon gardens.
+- [Bat Guano: Inside the Caves Where the World's Best Fertilizer Is Made](https://daleyorganics.com/blog/bat-guano-cave-fertilizer): Discover why organic bat guano delivers fast-acting nitrogen and bloom phosphorus while feeding living soil biology in Grants Pass gardens.
+- [Blood Money: How Slaughterhouse Waste Became Garden Gold](https://daleyorganics.com/blog/blood-meal-blood-money): Blood meal (12-0-0) is the fastest-acting organic nitrogen. How Chicago's Union Stock Yards turned slaughterhouse waste into agriculture's emergency nitrogen source.
+- [The Bone Business: From Burial Grounds to Growing Grounds](https://daleyorganics.com/blog/bone-meal-the-bone-business): Bone meal (3-15-0) is humanity's oldest fertilizer and the gold standard organic phosphorus. 7,000 years of farming were right — the science just caught up.
+- [Coco Coir: The Sustainable Peat Moss Alternative That Changed Organic Growing](https://daleyorganics.com/blog/coco-coir-sustainable-alternative): Explore why pH-neutral coco coir retains water, prevents compaction, and outperforms conventional peat moss in organic raised beds and containers.
+- [The Science of Compost: How Decomposition Builds Living Soil](https://daleyorganics.com/blog/composting-science-soil-biology): Thermophilic composting at 131-170°F kills pathogens while building beneficial soil biology. The decomposition science behind Daley Organics premium compost.
+- [Crab Meal: The Chitin-Rich Amendment That Triggers Your Soil's Immune System](https://daleyorganics.com/blog/crab-meal-chitin-pest-defense): Crab meal's 5-10% chitin activates enzymes that suppress nematodes and soil fungi. How Dungeness crab waste becomes biological pest defense in organic soil.
+- [Dolomite Lime: The pH Corrector That Delivers Calcium AND Magnesium](https://daleyorganics.com/blog/dolomite-lime-calcium-magnesium): Dolomite lime is CaMg(CO₃)₂ — calcium and magnesium carbonate that corrects acidic pH over weeks. Optimizes the Ca:Mg ratio crops need.
+- [Feather Meal: The 4-Month Slow-Release Nitrogen Nobody Talks About](https://daleyorganics.com/blog/feather-meal-slow-nitrogen): Discover how organic feather meal supplies 4 months of steady, non-burning slow-release nitrogen through living microbial decomposition.
+- [Fish Bone Meal: The Slow-Release Phosphorus Engine for Root Development](https://daleyorganics.com/blog/fish-bone-meal-phosphorus): Learn how marine fish bone meal provides slow-release organic phosphorus and calcium for deep roots, heavy blooms, and stronger fruit set.
+- [Fish Meal: Fast-Acting Ocean Nitrogen for Early-Season Growth](https://daleyorganics.com/blog/fish-meal-nitrogen-ocean): Feed early-season vegetative growth with organic fish meal packed with marine nitrogen, amino acids, and beneficial soil microbiology.
+- [Remineralize Your Soil with Glacial Rock Dust](https://daleyorganics.com/blog/glacial-rock-dust-remineralize): Remineralize depleted garden beds with glacial rock dust supplying broad-spectrum trace minerals for higher BRIX and pest-resistant crops.
+- [Greensand: 70 Million Years of Ocean Minerals in Your Garden](https://daleyorganics.com/blog/greensand-ancient-seabed): Discover how 70-million-year-old ocean-bed greensand conditions heavy Oregon clay soil while supplying slow-release potassium and iron.
+- [Gypsum's Great Transformation: From Egyptian Pyramids to Perfect Soil Structure](https://daleyorganics.com/blog/gypsums-great-transformation): Break up compacted Rogue Valley clay soil without shifting pH using organic agricultural gypsum rich in soluble calcium and sulfur.
+- [Humic Acids: How Ancient Plant Decomposition Unlocks Modern Nutrient Uptake](https://daleyorganics.com/blog/humic-acids-leonardite-soil): Humic acids from leonardite chelate micronutrients, boost CEC 30-50%, and stimulate roots through auxin-like activity. The nutrient multiplier in Daley Organics blends.
+- [K-Mag: The Triple-Mineral Powerhouse — Potassium, Magnesium, and Sulfur in One Rock](https://daleyorganics.com/blog/k-mag-langbeinite-triple-mineral): K-Mag (langbeinite) supplies potassium, magnesium, and sulfur from one chloride-free mineral — the triple-nutrient backbone of every Daley Organics blend.
+- [The Power of Kelp: Ocean Nutrition for Your Garden](https://daleyorganics.com/blog/kelp-meal-ocean-nutrition): Boost crop resilience and BRIX with cold-water organic kelp meal packed with 60+ marine trace minerals and natural growth hormones.
+- [The Mycorrhizae Mafia: The Underground Network That Controls Your Garden](https://daleyorganics.com/blog/mycorrhizal-network): Explore how beneficial mycorrhizal fungi expand plant root reach 60-100x, unlock soil phosphorus, and boost drought tolerance organically.
+- [Oyster Shell: Slow-Release Calcium That Won't Shock Your Soil pH](https://daleyorganics.com/blog/oyster-shell-calcium-ph): Buffer garden soil pH naturally with slow-release crushed oyster shell calcium that prevents blossom end rot and strengthens plant cell walls.
+- [Peat Moss: 10,000 Years of Carbon Storage in Your Garden Bed](https://daleyorganics.com/blog/peat-moss-ancient-carbon): Understand how sphagnum peat moss builds moisture retention, aeration, and stable organic carbon structure inside professional soil mixes.
+- [Perlite: How Volcanic Glass Gives Your Roots Room to Breathe](https://daleyorganics.com/blog/perlite-volcanic-glass-drainage): See how expanded volcanic glass perlite improves container drainage, prevents root rot, and maintains oxygen flow in raised garden beds.
+- [Pumice: The Porous Volcanic Rock That Never Compacts](https://daleyorganics.com/blog/pumice-porous-rock-soil): Why porous Oregon volcanic pumice never floats or compacts, delivering permanent root-zone aeration and trace minerals to living soil.
+- [Shrimp Meal: Micronutrient-Dense Shell Waste That Supercharges Soil Biology](https://daleyorganics.com/blog/shrimp-meal-trace-minerals): Unlock natural chitin pest defense, calcium, and marine trace minerals with organic shrimp meal in Rogue Valley vegetable and flower beds.
+- [Soybean Meal: The Balanced Nitrogen Source That Feeds Microbes First](https://daleyorganics.com/blog/soybean-meal-balanced-nitrogen): Feed soil microbes with plant-based organic soybean meal providing steady slow-release nitrogen and amino acids for lush garden growth.
+- [The Guano Wars: When Bird Poop Was Worth More Than Gold](https://daleyorganics.com/blog/the-guano-wars): Peru's guano tripled crop yields and nations fought wars over it. The Guano Islands Act claimed 100+ territories. Why seabird guano remains a top organic fertilizer.
+- [Understanding N-P-K: The Building Blocks of Fertilizer](https://daleyorganics.com/blog/understanding-npk): Understand organic N-P-K ratios, microbial nutrient cycling, and why feeding living soil biology outperforms synthetic salt fertilizers.
+- [Why Worm Castings Are Called Black Gold](https://daleyorganics.com/blog/worm-castings-black-gold): Discover why organic worm castings deliver humic acids, living enzymes, and microbial inoculants that supercharge germination and vigor.
+
+## Machine-readable endpoints
+- [Complete text corpus (llms-full.txt)](https://daleyorganics.com/llms-full.txt): Full product catalog, delivery policy, research chapters, and complete text of all 27 growing guides.
+- [Structured JSON index (index.json)](https://daleyorganics.com/index.json): Machine-readable JSON dataset of all surfaces, products, local bulk haulers, research chapters, and blog guides.
+- [XML Sitemap](https://daleyorganics.com/sitemap.xml): Canonical list of all 61 indexable pages.

@@ -169,6 +169,24 @@ if (!fs.existsSync(headersPath)) {
   }
 }
 
+// 10. Check LLM / AI agent discovery files & restored Daley logo favicons
+for (const reqFile of ['llms.txt', 'llms-full.txt', 'index.json', 'robots.txt', 'favicon.ico', 'favicon-48x48.png', 'apple-touch-icon.png', 'icon-512.png']) {
+  if (!fs.existsSync(path.join(distDir, reqFile))) {
+    failures.push(`dist/${reqFile} missing`);
+  }
+}
+if (fs.existsSync(path.join(distDir, 'favicon.svg'))) {
+  failures.push('dist/favicon.svg should not exist (restored Daley Organics Premium Potting Soil PNG/ICO logo)');
+}
+try {
+  const idx = JSON.parse(fs.readFileSync(path.join(distDir, 'index.json'), 'utf8'));
+  if (!idx.site?.contentSignal || !Array.isArray(idx.articles) || idx.articles.length < 27) {
+    failures.push('dist/index.json missing site.contentSignal or 27 articles');
+  }
+} catch (err) {
+  failures.push(`dist/index.json invalid JSON: ${err.message}`);
+}
+
 console.log('=== Daley Organics Astro v7.4+ Static Build Audit ===');
 console.log(`HTML pages built     : ${htmlFiles.length} (${indexableCount} indexable + 404)`);
 console.log(`Sitemap URLs         : ${sitemapUrls}`);

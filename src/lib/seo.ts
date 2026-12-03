@@ -109,7 +109,7 @@ export function buildOrganizationNode() {
     image: `${SITE_ORIGIN}/og/home.jpg`,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_ORIGIN}/favicon.svg`,
+      url: `${SITE_ORIGIN}/icon-512.png`,
     },
     hasMap: GOOGLE_MAPS_PLACE_URL,
     priceRange: '$$',

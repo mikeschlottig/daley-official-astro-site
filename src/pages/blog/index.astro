@@ -102,25 +102,27 @@ const schema = {
         {featuredPost && featuredImg && (
           <a href={`/blog/${featuredPost.id}`} class="group block">
             <div class="grid md:grid-cols-2 bg-white/[0.03] border border-white/10 hover:border-gold-500/45 rounded-2xl overflow-hidden transition-colors">
-              <div class="relative aspect-[16/10] md:aspect-auto overflow-hidden bg-[#141414]">
+              <div class="bg-[#080808] p-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10 overflow-hidden">
                 <Image
                   src={featuredImg.meta}
                   alt={featuredImg.alt}
-                  width={800}
-                  height={533}
+                  width={720}
+                  height={540}
                   loading="eager"
                   fetchpriority="high"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  class="w-full max-h-[340px] object-contain group-hover:scale-[1.02] transition-transform duration-500 rounded-lg"
                 />
-                <span class={`absolute top-4 left-4 text-xs font-bold border rounded-full px-3 py-1 ${categoryClass(featuredPost.data.category)}`}>
-                  {featuredPost.data.category}
-                </span>
               </div>
               <div class="p-7 md:p-9 flex flex-col justify-center">
-                <p class="text-xs text-white/55 mb-2">
-                  Featured · {featuredPost.data.date}
-                  {featuredPost.data.readingTime ? ` · ${featuredPost.data.readingTime}` : ''}
-                </p>
+                <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                  <span class={`text-[11px] font-bold border rounded-full px-2.5 py-0.5 ${categoryClass(featuredPost.data.category)}`}>
+                    {featuredPost.data.category}
+                  </span>
+                  <p class="text-xs text-white/55">
+                    Featured · {featuredPost.data.date}
+                    {featuredPost.data.readingTime ? ` · ${featuredPost.data.readingTime}` : ''}
+                  </p>
+                </div>
                 <h2 class="font-serif text-2xl md:text-3xl font-bold text-white group-hover:text-gold-300 transition-colors mb-3">
                   {featuredPost.data.title}
                 </h2>
@@ -158,25 +160,27 @@ const schema = {
                 href={`/blog/${post.id}`}
                 class="cv-card group flex flex-col bg-white/[0.03] border border-white/10 hover:border-gold-500/45 rounded-xl overflow-hidden transition-colors"
               >
-                <div class="relative aspect-[3/2] overflow-hidden bg-[#0e0e0e]">
+                <div class="aspect-[4/3] bg-[#080808] p-2.5 flex items-center justify-center overflow-hidden border-b border-white/5">
                   <Image
                     src={img.meta}
                     alt={img.alt}
-                    width={540}
-                    height={360}
+                    width={520}
+                    height={500}
                     loading="lazy"
                     decoding="async"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <span class={`absolute top-3 left-3 text-[11px] font-bold border rounded-full px-2.5 py-0.5 ${categoryClass(post.data.category)}`}>
-                    {post.data.category}
-                  </span>
                 </div>
                 <div class="p-5 flex flex-col flex-1">
-                  <p class="text-xs text-white/50 mb-2">
-                    {post.data.date}
-                    {post.data.readingTime ? ` · ${post.data.readingTime}` : ''}
-                  </p>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <span class={`text-[11px] font-bold border rounded-full px-2.5 py-0.5 ${categoryClass(post.data.category)}`}>
+                      {post.data.category}
+                    </span>
+                    <p class="text-xs text-white/50">
+                      {post.data.date}
+                      {post.data.readingTime ? ` · ${post.data.readingTime}` : ''}
+                    </p>
+                  </div>
                   <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors leading-snug mb-2">
                     {post.data.title}
                   </h3>

@@ -14,6 +14,7 @@ import artBatGuanoBloom from '../assets/images/art-bat-guano-bloom.webp';
 import artBloodMeal from '../assets/images/art-blood-meal.webp';
 import artBloomBlend from '../assets/images/art-bloom-blend.webp';
 import artBoneMeal from '../assets/images/art-bone-meal.webp';
+import artCocoCoir from '../assets/images/art-coco-coir.webp';
 import artCrabMeal from '../assets/images/art-crab-meal.webp';
 import artDolomiteLime from '../assets/images/art-dolomite-lime.webp';
 import artFeatherMeal from '../assets/images/art-feather-meal.webp';
@@ -69,6 +70,7 @@ export const siteImages: Record<string, ImageMetadata> = {
   'art-blood-meal.webp': artBloodMeal,
   'art-bloom-blend.webp': artBloomBlend,
   'art-bone-meal.webp': artBoneMeal,
+  'art-coco-coir.webp': artCocoCoir,
   'art-crab-meal.webp': artCrabMeal,
   'art-dolomite-lime.webp': artDolomiteLime,
   'art-feather-meal.webp': artFeatherMeal,
@@ -138,6 +140,8 @@ export const siteImageAlts: Record<string, string> = {
     'Daley Organics Bloom Blend 2-7-7 complete organic fertilizer artwork for abundant flowering and fruiting',
   'art-bone-meal.webp':
     'Organic bone meal slow-release phosphorus and calcium amendment for deep root development',
+  'art-coco-coir.webp':
+    'Daley Organics Coco Coir coconut fiber artwork showcasing high-compression organic coir bricks for soil water retention and root aeration',
   'art-crab-meal.webp':
     'Organic crab meal soil amendment rich in chitin and calcium for natural pest defense and microbial vigor',
   'art-dolomite-lime.webp':
@@ -210,7 +214,7 @@ export const blogSlugImageMap: Record<string, string> = {
   'bat-guano-cave-fertilizer': 'art-bat-guano.webp',
   'blood-meal-blood-money': 'art-blood-meal.webp',
   'bone-meal-the-bone-business': 'art-bone-meal.webp',
-  'coco-coir-sustainable-alternative': 'soil-mix.jpg',
+  'coco-coir-sustainable-alternative': 'art-coco-coir.webp',
   'composting-science-soil-biology': 'art-organic-compost.webp',
   'crab-meal-chitin-pest-defense': 'art-crab-meal.webp',
   'dolomite-lime-calcium-magnesium': 'art-dolomite-lime.webp',

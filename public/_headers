@@ -7,17 +7,45 @@
 /og/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/favicon.svg
+/favicon.ico
   Cache-Control: public, max-age=604800
 
-/favicon.ico
+/favicon-16x16.png
+  Cache-Control: public, max-age=604800
+
+/favicon-32x32.png
+  Cache-Control: public, max-age=604800
+
+/favicon-48x48.png
   Cache-Control: public, max-age=604800
 
 /apple-touch-icon.png
   Cache-Control: public, max-age=604800
+
+/icon-192.png
+  Cache-Control: public, max-age=604800
+
+/icon-512.png
+  Cache-Control: public, max-age=604800
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Content-Signal: ai-input=yes, search=yes, ai-train=no
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Content-Signal: ai-input=yes, search=yes, ai-train=no
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/index.json
+  Content-Type: application/json; charset=utf-8
+  Content-Signal: ai-input=yes, search=yes, ai-train=no
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(self "https://call.daleyorganics.com"), microphone=(self "https://call.daleyorganics.com"), geolocation=()
+  Content-Signal: ai-input=yes, search=yes, ai-train=no

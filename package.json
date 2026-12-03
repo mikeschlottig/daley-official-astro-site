@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "assets:optimize": "node scripts/optimize-assets.mjs",
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/generate-llm-corpus.mjs",
+    "llm:generate": "node scripts/generate-llm-corpus.mjs",
     "build": "astro build",
     "check": "astro check && tsc --noEmit",
     "sitemap": "node scripts/generate-sitemap.mjs",

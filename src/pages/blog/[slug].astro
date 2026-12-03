@@ -141,29 +141,37 @@ const serpDescription = post.data.description ?? post.data.excerpt;
     </div>
   </div>
 
-  <!-- Hero image -->
-  <div class="relative pt-[112px] h-[42vh] min-h-[280px] max-h-[420px] overflow-hidden">
-    <Image
-      src={resolvedHero.meta}
-      alt={resolvedHero.alt}
-      width={1200}
-      height={500}
-      loading="eager"
-      fetchpriority="high"
-      class="w-full h-full object-cover"
-    />
-    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
-    <div class="absolute bottom-0 left-0 right-0 p-8">
-      <div class="max-w-4xl mx-auto">
-        <span class={`text-xs font-bold border rounded-full px-3 py-1 mb-4 inline-block ${catClass}`}>
-          {post.data.category}
-        </span>
-        <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight">
-          {post.data.title}
-        </h1>
+  <!-- Editorial Header with Full Uncropped Artwork Showcase -->
+  <header class="bg-[#0e0e0e] border-b border-stone-800 pt-[132px] pb-12">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7">
+          <span class={`text-xs font-bold border rounded-full px-3 py-1 mb-4 inline-block ${catClass}`}>
+            {post.data.category}
+          </span>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight mb-4">
+            {post.data.title}
+          </h1>
+          <p class="text-stone-300 text-base leading-relaxed">
+            {serpDescription}
+          </p>
+        </div>
+        <div class="md:col-span-5">
+          <div class="rounded-2xl bg-[#070707] border border-white/15 p-2.5 shadow-2xl">
+            <Image
+              src={resolvedHero.meta}
+              alt={resolvedHero.alt}
+              width={720}
+              height={700}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full max-h-[380px] object-contain mx-auto rounded-lg"
+            />
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </header>
 
   <!-- Article body -->
   <div class="bg-stone-950 pb-24">
@@ -300,8 +308,8 @@ const serpDescription = post.data.description ?? post.data.excerpt;
               const relImg = resolveBlogImage(p.id, p.data.image);
               return (
                 <a href={`/blog/${p.id}`} class="group bg-stone-900/50 border border-stone-800 rounded-xl overflow-hidden hover:border-stone-700 transition-colors block">
-                  <div class="relative aspect-[3/2] overflow-hidden">
-                    <Image src={relImg.meta} alt={relImg.alt} loading="lazy" width={400} height={267} class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div class="aspect-[4/3] bg-[#080808] p-2 flex items-center justify-center overflow-hidden border-b border-stone-800">
+                    <Image src={relImg.meta} alt={relImg.alt} loading="lazy" width={400} height={380} class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" />
                   </div>
                   <div class="p-4">
                     <p class="text-stone-500 text-xs mb-2">{p.data.date}</p>

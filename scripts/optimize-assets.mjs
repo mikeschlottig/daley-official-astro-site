@@ -38,6 +38,7 @@ const DESKTOP_ASSET_MAP = [
   ['COF-daley-logo.png', 'banner-cof-logo.webp', 1600],
   ['daley-organics-pic.jpg', 'daley-yard-photo.webp', 1400],
   ['alfalfamealpic.png', 'art-alfalfa-meal.webp', 1200],
+  ['CocoCoir.png', 'art-coco-coir.webp', 1200],
   ['blood-meal.png', 'art-blood-meal.webp', 1200],
   ['COF- Bloom Fert - Heroes of Growth.png', 'art-bloom-blend.webp', 1200],
   ['OrganicAvengersImage-COF.png', 'art-grow-blend.webp', 1200],
@@ -132,35 +133,63 @@ if (Object.keys(bpMeta).length > 0) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Brand Favicon Suite (replaces 1.4 MB raw PNG)
+// 3. Brand Favicon Suite (from original "Daley Organics PREMIUM POTTING SOIL" logo)
 // ---------------------------------------------------------------------------
-console.log('3) Generating brand favicon suite ...');
-const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#141414"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#d2a855" stroke-width="2.5"/>
-  <path d="M18 46 C18 28, 30 16, 48 16 C48 34, 36 46, 18 46 Z" fill="#d2a855"/>
-  <path d="M18 46 C26 38, 35 29, 44 20" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
-</svg>
-`;
-writeFileSync(join(PUBLIC_DIR, 'favicon.svg'), faviconSvg);
-await sharp(Buffer.from(faviconSvg)).resize(32, 32).png().toFile(join(PUBLIC_DIR, 'favicon-32x32.png'));
-await sharp(Buffer.from(faviconSvg)).resize(16, 16).png().toFile(join(PUBLIC_DIR, 'favicon-16x16.png'));
-await sharp(Buffer.from(faviconSvg)).resize(180, 180).png().toFile(join(PUBLIC_DIR, 'apple-touch-icon.png'));
-// Single-image PNG-in-ICO header wrapper for /favicon.ico
-const icoPng = await sharp(Buffer.from(faviconSvg)).resize(32, 32).png().toBuffer();
-const icoHeader = Buffer.alloc(22);
+console.log('3) Generating brand favicon suite from Daley Organics logo ...');
+const logoMasterPath = existsSync(join(SRC_IMG_DIR, 'daley-favicon-logo.png'))
+  ? join(SRC_IMG_DIR, 'daley-favicon-logo.png')
+  : join(root, '_archive', 'legacy-public-assets', 'favicon.png');
+
+if (!existsSync(logoMasterPath)) {
+  throw new Error(`Original Daley Organics logo not found at ${logoMasterPath}`);
+}
+
+// Square master with dark forest/black padding preserving 100% of the rounded logo frame
+async function makeSquareLogo(size) {
+  return sharp(logoMasterPath)
+    .resize(size, size, {
+      fit: 'contain',
+      background: { r: 10, g: 26, b: 14, alpha: 1 },
+    })
+    .png({ compressionLevel: 9, palette: true })
+    .toBuffer();
+}
+
+for (const [size, outName] of [
+  [16, 'favicon-16x16.png'],
+  [32, 'favicon-32x32.png'],
+  [48, 'favicon-48x48.png'],
+  [180, 'apple-touch-icon.png'],
+  [192, 'icon-192.png'],
+  [512, 'icon-512.png'],
+]) {
+  const buf = await makeSquareLogo(size);
+  writeFileSync(join(PUBLIC_DIR, outName), buf);
+}
+
+// Multi-size PNG-in-ICO wrapper (32x32 + 48x48) for /favicon.ico
+const ico32 = await makeSquareLogo(32);
+const ico48 = await makeSquareLogo(48);
+const icoHeader = Buffer.alloc(6 + 16 * 2);
 icoHeader.writeUInt16LE(0, 0); // reserved
 icoHeader.writeUInt16LE(1, 2); // ICO
-icoHeader.writeUInt16LE(1, 4); // 1 image
-icoHeader.writeUInt8(32, 6);   // width
-icoHeader.writeUInt8(32, 7);   // height
-icoHeader.writeUInt8(0, 8);    // color palette
-icoHeader.writeUInt8(0, 9);    // reserved
-icoHeader.writeUInt16LE(1, 10); // planes
-icoHeader.writeUInt16LE(32, 12); // bpp
-icoHeader.writeUInt32LE(icoPng.length, 14);
-icoHeader.writeUInt32LE(22, 18); // offset
-writeFileSync(join(PUBLIC_DIR, 'favicon.ico'), Buffer.concat([icoHeader, icoPng]));
+icoHeader.writeUInt16LE(2, 4); // 2 images
+const entries = [
+  { size: 32, buf: ico32, offset: 6 + 32 },
+  { size: 48, buf: ico48, offset: 6 + 32 + ico32.length },
+];
+entries.forEach((entry, idx) => {
+  const base = 6 + idx * 16;
+  icoHeader.writeUInt8(entry.size, base);
+  icoHeader.writeUInt8(entry.size, base + 1);
+  icoHeader.writeUInt8(0, base + 2);
+  icoHeader.writeUInt8(0, base + 3);
+  icoHeader.writeUInt16LE(1, base + 4);
+  icoHeader.writeUInt16LE(32, base + 6);
+  icoHeader.writeUInt32LE(entry.buf.length, base + 8);
+  icoHeader.writeUInt32LE(entry.offset, base + 12);
+});
+writeFileSync(join(PUBLIC_DIR, 'favicon.ico'), Buffer.concat([icoHeader, ico32, ico48]));
 
 const manifest = {
   name: 'Daley Organics',
@@ -168,108 +197,80 @@ const manifest = {
   description: 'Premium organic soil mixes, compost, and complete fertilizers in Grants Pass, Oregon.',
   start_url: '/',
   display: 'standalone',
-  background_color: '#141414',
+  background_color: '#0a1a0e',
   theme_color: '#d2a855',
   icons: [
     { src: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    { src: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
     { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
   ],
 };
 writeFileSync(join(PUBLIC_DIR, 'site.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
 
 // ---------------------------------------------------------------------------
-// 4. Generate Per-Page 1200x630 Open Graph Cards (public/og/*.jpg)
+// 4. Generate Per-Page 1200x630 Open Graph Images (public/og/*.jpg)
+//    Showcases the FULL, UNCROPPED corresponding artwork thumbnail directly
+//    on a clean ambient-blurred 1200x630 canvas so shares & Google Search
+//    display the real Daley Organics illustration (e.g. buff seagull for
+//    the-guano-wars, Coco Coir cartel for coco-coir, etc.) with zero text
+//    clutter or cropping.
 // ---------------------------------------------------------------------------
-console.log('4) Generating unique 1200x630 Open Graph images for every route ...');
+console.log('4) Generating artwork-first 1200x630 Open Graph images for every route ...');
 
-function escapeXml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function wrapLines(text, maxChars, maxLines = 3) {
-  const words = String(text).trim().split(/\s+/);
-  const lines = [];
-  let current = '';
-  for (const w of words) {
-    if ((current + ' ' + w).trim().length <= maxChars) {
-      current = (current + ' ' + w).trim();
-    } else {
-      if (current) lines.push(current);
-      current = w;
-      if (lines.length === maxLines - 1) break;
-    }
-  }
-  if (current && lines.length < maxLines) lines.push(current);
-  if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length + 2) {
-    lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,:;–—-]*$/, '') + '…';
-  }
-  return lines;
-}
-
-async function generateOgCard({ slug, eyebrow, title, subtitle, bgFile }) {
+async function generateOgCard({ slug, bgFile }) {
   const bgPath = join(SRC_IMG_DIR, bgFile);
   const fallbackPath = join(SRC_IMG_DIR, 'hero-garden.jpg');
   const resolvedBg = existsSync(bgPath) ? bgPath : fallbackPath;
 
-  const titleLines = wrapLines(title, 26, 3);
-  const subLines = wrapLines(subtitle, 54, 2);
-  const titleFontSize = titleLines.length >= 3 ? 52 : 60;
-  const titleStartY = titleLines.length >= 3 ? 215 : 235;
-  const titleLineHeight = titleLines.length >= 3 ? 62 : 70;
+  const meta = await sharp(resolvedBg).metadata();
+  const ratio = (meta.width || 1200) / (meta.height || 630);
+  const outPath = join(OG_DIR, `${slug}.jpg`);
 
-  const titleSvg = titleLines
-    .map(
-      (line, i) =>
-        `<text x="72" y="${titleStartY + i * titleLineHeight}" font-family="Georgia, 'Times New Roman', serif" font-size="${titleFontSize}" font-weight="700" fill="#ffffff">${escapeXml(line)}</text>`,
-    )
-    .join('\n');
+  // If the source image is already close to 16:9 / 1.91:1 landscape photography (e.g. yard photo, garden photo),
+  // fill cleanly with cover; for square/vertical/wide Daley label artwork, showcase 100% uncropped over soft ambient blur.
+  const isPhotoCover =
+    /\.(jpg|jpeg)$/i.test(bgFile) && ratio >= 1.35 && ratio <= 2.1;
 
-  const subStartY = titleStartY + titleLines.length * titleLineHeight + 22;
-  const subSvg = subLines
-    .map(
-      (line, i) =>
-        `<text x="72" y="${subStartY + i * 32}" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#d8d4cb">${escapeXml(line)}</text>`,
-    )
-    .join('\n');
+  if (isPhotoCover) {
+    await sharp(resolvedBg)
+      .resize(1200, 630, { fit: 'cover', position: 'centre' })
+      .jpeg({ quality: 86, mozjpeg: true })
+      .toFile(outPath);
+    return;
+  }
 
-  const overlaySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <defs>
-      <linearGradient id="scrim" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#0d0d0d" stop-opacity="0.94"/>
-        <stop offset="58%" stop-color="#141414" stop-opacity="0.82"/>
-        <stop offset="100%" stop-color="#141414" stop-opacity="0.38"/>
-      </linearGradient>
-      <linearGradient id="goldBar" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#d2a855"/>
-        <stop offset="100%" stop-color="#a88644"/>
-      </linearGradient>
-    </defs>
-    <rect width="1200" height="630" fill="url(#scrim)"/>
-    <rect x="0" y="0" width="1200" height="6" fill="url(#goldBar)"/>
-    <rect x="72" y="88" width="56" height="4" rx="2" fill="#d2a855"/>
-    <text x="144" y="96" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#dbb977">${escapeXml(eyebrow.toUpperCase())}</text>
-    ${titleSvg}
-    ${subSvg}
-    <line x1="72" y1="538" x2="1128" y2="538" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
-    <path d="M72 586 C72 572, 82 562, 96 562 C96 576, 86 586, 72 586 Z" fill="#d2a855"/>
-    <text x="110" y="582" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#ffffff">Daley Organics</text>
-    <text x="304" y="581" font-family="system-ui, sans-serif" font-size="16" fill="#a7a7a7">Grants Pass, Oregon  •  daleyorganics.com  •  (541) 441-0510</text>
-  </svg>`;
-
-  const baseBuf = await sharp(resolvedBg)
+  // Ambient darkened blur background derived from the same artwork
+  const ambientBg = await sharp(resolvedBg)
     .resize(1200, 630, { fit: 'cover', position: 'centre' })
-    .modulate({ saturation: 0.95, brightness: 0.92 })
+    .blur(26)
+    .modulate({ brightness: 0.28, saturation: 0.85 })
     .toBuffer();
 
-  const outPath = join(OG_DIR, `${slug}.jpg`);
-  await sharp(baseBuf)
-    .composite([{ input: Buffer.from(overlaySvg), top: 0, left: 0 }])
-    .jpeg({ quality: 84, mozjpeg: true })
+  // Foreground: FULL uncropped artwork scaled cleanly inside 1152x598
+  const fgBuf = await sharp(resolvedBg)
+    .resize(1152, 598, { fit: 'inside', withoutEnlargement: false })
+    .png()
+    .toBuffer();
+
+  const fgMeta = await sharp(fgBuf).metadata();
+  const fgW = fgMeta.width || 600;
+  const fgH = fgMeta.height || 598;
+  const left = Math.round((1200 - fgW) / 2);
+  const top = Math.round((630 - fgH) / 2);
+
+  // Subtle gold hairline border around the showcased artwork
+  const frameSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <rect x="${left - 2}" y="${top - 2}" width="${fgW + 4}" height="${fgH + 4}" rx="6" fill="none" stroke="#d2a855" stroke-opacity="0.45" stroke-width="2"/>
+  </svg>`;
+
+  await sharp(ambientBg)
+    .composite([
+      { input: fgBuf, left, top },
+      { input: Buffer.from(frameSvg), left: 0, top: 0 },
+    ])
+    .jpeg({ quality: 86, mozjpeg: true })
     .toFile(outPath);
 }
 
@@ -453,7 +454,7 @@ const blogImgOverride = {
   'bat-guano-cave-fertilizer': 'art-bat-guano.webp',
   'blood-meal-blood-money': 'art-blood-meal.webp',
   'bone-meal-the-bone-business': 'art-bone-meal.webp',
-  'coco-coir-sustainable-alternative': 'soil-mix.jpg',
+  'coco-coir-sustainable-alternative': 'art-coco-coir.webp',
   'composting-science-soil-biology': 'art-organic-compost.webp',
   'crab-meal-chitin-pest-defense': 'art-crab-meal.webp',
   'dolomite-lime-calcium-magnesium': 'art-dolomite-lime.webp',
