@@ -12,6 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 const staticRoutes = [
   { path: '/',                 priority: '1.0', changefreq: 'weekly'  },
   { path: '/products',         priority: '0.9', changefreq: 'weekly'  },
+  { path: '/compost-guide',    priority: '0.9', changefreq: 'monthly' },
   { path: '/ingredients',      priority: '0.8', changefreq: 'monthly' },
   { path: '/research',         priority: '0.9', changefreq: 'monthly' },
   { path: '/blog',             priority: '0.8', changefreq: 'weekly'  },
@@ -22,6 +23,16 @@ const staticRoutes = [
   { path: '/privacy',          priority: '0.3', changefreq: 'yearly'  },
   { path: '/terms',            priority: '0.3', changefreq: 'yearly'  },
 ];
+
+// Extract dedicated /products/[slug] routes from src/data/product-pages.ts
+const productsSrc = readFileSync(join(root, 'src/data/product-pages.ts'), 'utf8');
+const productSlugs = [...productsSrc.matchAll(/^\s{4}slug:\s*'([a-z0-9-]+)'/gm)].map((m) => m[1]);
+const productRoutes = productSlugs.map((slug) => ({
+  path: `/products/${slug}`,
+  priority: slug === 'southern-oregon-compost-merlin-blend' || slug === 'daleys-mix' ? '0.9' : '0.8',
+  changefreq: 'weekly',
+  lastmod: today,
+}));
 
 // Extract research chapter slugs deterministically from src/data/research-chapters.ts
 const researchSrc = readFileSync(join(root, 'src/data/research-chapters.ts'), 'utf8');
@@ -57,6 +68,7 @@ const blogRoutes = readdirSync(blogDir)
 
 const urls = [
   ...staticRoutes.map((r) => ({ ...r, lastmod: today })),
+  ...productRoutes,
   ...researchRoutes,
   ...blogRoutes,
 ];
@@ -81,5 +93,5 @@ const xml =
 
 writeFileSync(join(root, 'public/sitemap.xml'), xml);
 console.log(
-  `sitemap.xml written — ${urls.length} URLs (${staticRoutes.length} static, ${researchRoutes.length} research chapters, ${blogRoutes.length} blog posts)`,
+  `sitemap.xml written — ${urls.length} URLs (${staticRoutes.length} static, ${productRoutes.length} products, ${researchRoutes.length} research chapters, ${blogRoutes.length} blog posts)`,
 );

@@ -7,10 +7,22 @@
 - **Hours:** Mon–Sat, 9:00 AM – 5:00 PM (seasonal; off-season by call)
 - **Google Maps:** https://www.google.com/maps/place/Daley+Organics/@42.5432168,-123.3884123,17z/data=!3m1!4b1!4m6!3m5!1s0x54c574367c852899:0x2759c1273f2ee03d!8m2!3d42.5432168!4d-123.3884123!16s%2Fg%2F11dfpgb9cn
 
-## Core Pages
+## Dedicated Product Pages (`/products/*`)
 
-- [Home](https://daleyorganics.com): Overview of living organic soil blends, yard pickup, and bulk delivery.
-- [Organic Soil Products](https://daleyorganics.com/products): Daley's Mix, Premium Soil Mix, Merlin Blend + COF, Grow Blend 5-4-2, Bloom Blend 2-7-7, and Organic Compost.
+- [Products Hub](https://daleyorganics.com/products): Full lineup of living organic soils, compost blends, and complete fertilizers.
+- [Daley's Mix ($140/yd)](https://daleyorganics.com/products/daleys-mix): Flagship elite growing media with 21 organic amendments, 20 lbs COF, and 10 lbs extra 8-3-1 bat guano.
+- [Premium Soil Mix ($130/yd)](https://daleyorganics.com/products/premium-soil-mix): Rogue Valley foundation blend with 20 organic amendments and 20 lbs COF.
+- [Southern Oregon Compost — Merlin Blend ($55/yd)](https://daleyorganics.com/products/southern-oregon-compost-merlin-blend): Compost-based bulk garden & landscape soil (compost, aged bark, bio fiber, pumice, topsoil).
+- [Merlin Power Blend + 10 lbs COF ($70/yd)](https://daleyorganics.com/products/southern-oregon-compost-merlin-blend#power): Merlin Blend supercharged with 10 lbs of 25-ingredient Complete Organic Fertilizer per yard.
+- [Pure Organic Compost](https://daleyorganics.com/products/organic-compost): 100% pure thermophilic organic compost for clay soil rehabilitation and bed top-dressing.
+- [Grow Blend 5-4-2](https://daleyorganics.com/products/grow-blend): 25-ingredient complete organic vegetative fertilizer (bags & 2,000 lb totes).
+- [Bloom Blend 2-7-7](https://daleyorganics.com/products/bloom-blend): 25-ingredient high-phosphorus flowering & fruiting organic fertilizer.
+- [Professional Potting Mix](https://daleyorganics.com/products/professional-potting-mix): Container-grade living organic potting soil.
+- [Natural Soil Amendments](https://daleyorganics.com/products/natural-soil-amendments): Gypsum, oyster shell, dolomite lime, glacial rock dust, greensand & humic acids.
+
+## Core Guides & Delivery
+
+- [Southern Oregon Compost Science Guide](https://daleyorganics.com/compost-guide): Source-cited guide to thermophilic biology, 25:1–30:1 green-to-brown C:N ratios, and Rogue Valley clay & summer moisture management.
 - [26-Ingredient Library](https://daleyorganics.com/ingredients): Complete breakdown of every base medium, biological inoculant, mineral, and slow-release amendment.
 - [Bulk Soil Delivery](https://daleyorganics.com/delivery): Flatbed & dump truck delivery across Josephine County ([Murphy](https://daleyorganics.com/delivery/murphy), [Williams](https://daleyorganics.com/delivery/williams), Grants Pass, Merlin, Rogue River).
 - [Frequently Asked Questions](https://daleyorganics.com/faq): Minimum orders, pickup scheduling, organic certification, and application rates.

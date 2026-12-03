@@ -119,13 +119,17 @@ for (const group of ['biological', 'rooted']) {
     bpMeta[`${group}/${outName}`] = { width: info.width, height: info.height };
   }
 }
-writeFileSync(
-  join(root, 'src', 'data', 'blueprint-dimensions.json'),
-  JSON.stringify(bpMeta, null, 2) + '\n',
-);
-console.log(
-  `   Converted ${Object.keys(bpMeta).length} blueprints: ${(rawBpBytes / 1048576).toFixed(1)} MB -> ${(optBpBytes / 1048576).toFixed(2)} MB WebP`,
-);
+if (Object.keys(bpMeta).length > 0) {
+  writeFileSync(
+    join(root, 'src', 'data', 'blueprint-dimensions.json'),
+    JSON.stringify(bpMeta, null, 2) + '\n',
+  );
+  console.log(
+    `   Converted ${Object.keys(bpMeta).length} blueprints: ${(rawBpBytes / 1048576).toFixed(1)} MB -> ${(optBpBytes / 1048576).toFixed(2)} MB WebP`,
+  );
+} else {
+  console.log('   Blueprints already converted in public/blueprints-webp/ (kept existing blueprint-dimensions.json).');
+}
 
 // ---------------------------------------------------------------------------
 // 3. Brand Favicon Suite (replaces 1.4 MB raw PNG)
@@ -346,6 +350,69 @@ const staticOgCards = [
     title: 'Terms of Service — Daley Organics LLC',
     subtitle: 'Yard pickup policies, bulk delivery terms, and payment guidelines for Daley Organics.',
     bgFile: 'daley-yard-photo.webp',
+  },
+  {
+    slug: 'compost-guide',
+    eyebrow: 'Southern Oregon Compost Science · 7 Citations',
+    title: 'The Science of Composting in Southern Oregon',
+    subtitle: 'Thermophilic biology, 25:1–30:1 green-to-brown C:N ratios, and Rogue Valley clay soil practices.',
+    bgFile: 'art-organic-compost.webp',
+  },
+  {
+    slug: 'product-daleys-mix',
+    eyebrow: "Flagship Soil Blend · $140/yd",
+    title: "Daley's Mix — Elite Living Organic Soil",
+    subtitle: '21 organic amendments, 20 lbs complete fertilizer & 10 lbs extra 8-3-1 bat guano per yard.',
+    bgFile: 'art-worm-castings.webp',
+  },
+  {
+    slug: 'product-premium-soil-mix',
+    eyebrow: 'Foundation Soil Blend · $130/yd',
+    title: 'Premium Soil Mix — Rogue Valley Garden Soil',
+    subtitle: 'Coco, peat, perlite, pumice & compost enriched with 20 amendments and 20 lbs COF per yard.',
+    bgFile: 'soil-mix.jpg',
+  },
+  {
+    slug: 'product-southern-oregon-compost-merlin-blend',
+    eyebrow: 'Southern Oregon Compost · $55–$70/yd',
+    title: "Southern Oregon's Best Compost Blend for Crops",
+    subtitle: 'Merlin Blend ($55/yd) & Merlin Power Blend + 10 lbs COF ($70/yd) crafted in Grants Pass, OR.',
+    bgFile: 'banner-merlin-blend.webp',
+  },
+  {
+    slug: 'product-organic-compost',
+    eyebrow: '100% Pure Thermophilic Compost',
+    title: 'Premium Organic Compost — Soil Life Injector',
+    subtitle: 'Mature living humus that boosts CEC, breaks up Southern Oregon clay, and feeds soil microbes.',
+    bgFile: 'art-organic-compost.webp',
+  },
+  {
+    slug: 'product-grow-blend',
+    eyebrow: 'Complete Organic Fertilizer · NPK 5-4-2',
+    title: 'Grow Blend 5-4-2 — 25-Ingredient Fertilizer',
+    subtitle: 'Fast and 4-month slow-release organic nutrition with kelp, alfalfa, feather meal & mycorrhiza.',
+    bgFile: 'art-grow-blend.webp',
+  },
+  {
+    slug: 'product-bloom-blend',
+    eyebrow: 'Complete Organic Fertilizer · NPK 2-7-7',
+    title: "Daley's Bloom 2-7-7 — Flowering & Fruiting",
+    subtitle: 'High-phosphorus marine & mineral organic fertilizer for dense blooms and high-BRIX harvests.',
+    bgFile: 'art-bloom-blend.webp',
+  },
+  {
+    slug: 'product-professional-potting-mix',
+    eyebrow: 'Container & Planter Specialist',
+    title: 'Professional Organic Potting Mix',
+    subtitle: 'Lightweight volcanic aeration and living biology engineered for patio pots & planters.',
+    bgFile: 'art-perlite.webp',
+  },
+  {
+    slug: 'product-natural-soil-amendments',
+    eyebrow: 'Clay & Mineral Remediators',
+    title: 'Natural Organic Soil Amendments',
+    subtitle: 'Gypsum, oyster shell, dolomite lime, glacial rock dust, greensand & humic acids in Grants Pass.',
+    bgFile: 'art-glacial-rock-dust.webp',
   },
 ];
 

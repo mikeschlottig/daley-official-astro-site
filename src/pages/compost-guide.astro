@@ -1,0 +1,519 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import ClickToCall from '../components/ClickToCall.astro';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+import {
+  FOUNDER_ID,
+  ORGANIZATION_ID,
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../lib/seo';
+
+const canonicalUrl = `${SITE_ORIGIN}/compost-guide`;
+const compostImg = siteImages['art-organic-compost.webp'];
+const compostAlt = siteImageAlts['art-organic-compost.webp'];
+const merlinBanner = siteImages['banner-merlin-blend.webp'];
+const merlinAlt = siteImageAlts['banner-merlin-blend.webp'];
+
+const biologicalStages = [
+  {
+    stage: '01',
+    name: 'Mesophilic Ignition',
+    temp: '68°F – 105°F',
+    duration: 'Days 1–4',
+    biology: 'Mesophilic bacteria & yeasts',
+    details:
+      'Once moisture (45–60%) and oxygen reach balanced green and brown feedstocks, mesophilic bacteria rapidly consume simple sugars and amino acids. Microbial respiration releases metabolic heat that pushes pile core temperature above 105°F.',
+  },
+  {
+    stage: '02',
+    name: 'Thermophilic Peak (Hot Phase)',
+    temp: '131°F – 160°F',
+    duration: '2–6 Weeks',
+    biology: 'Thermophilic bacteria & actinomycetes',
+    details:
+      'Heat-loving microbes break down proteins, fats, and complex cellulose. Holding 131°F+ for at least 3 consecutive days (aerated static) or 15 days across 5 turns (windrow) destroys plant pathogens, E. coli, and weed seeds per U.S. EPA 40 CFR Part 503 PFRP standards.',
+  },
+  {
+    stage: '03',
+    name: 'Cooling & Fungal Colonization',
+    temp: '105°F → 75°F',
+    duration: '2–4 Weeks',
+    biology: 'Saprophytic fungi, actinomycetes & protozoa',
+    details:
+      'As fast sugars are exhausted, temperatures decline and white branching actinomycetes and saprophytic fungi move in to digest tough woody lignin from bark and leaves—creating earthy geosmin aroma and soil-binding aggregates.',
+  },
+  {
+    stage: '04',
+    name: 'Curing & Humus Stabilization',
+    temp: 'Ambient (55°F – 75°F)',
+    duration: '4–12 Weeks',
+    biology: 'Earthworms, nematodes, mites & humus synthesis',
+    details:
+      'Organic acids neutralize, phytotoxic ammonia converts to stable nitrate, and complex humic/fulvic acids form. Finished compost carries a 100–300 meq/100g Cation Exchange Capacity (CEC) and will not tie up nitrogen when blended into garden soil.',
+  },
+];
+
+const cnFeedstocks = [
+  { material: 'Vegetable & Kitchen Scraps', type: 'Green (N)', cn: '15:1 – 20:1', notes: 'High moisture; bury inside pile to prevent odor' },
+  { material: 'Alfalfa Hay / Fresh Grass Clippings', type: 'Green (N)', cn: '12:1 – 20:1', notes: 'Rapid thermophilic heat; avoid matting wet grass' },
+  { material: 'Coffee Grounds', type: 'Green (N)', cn: '20:1', notes: 'Fine texture; rich nitrogen + beneficial fungal food' },
+  { material: 'Aged Livestock Manure (Horse/Cow)', type: 'Green (N)', cn: '20:1 – 25:1', notes: 'Strong microbial inoculant; verify herbicide-free hay' },
+  { material: 'Dry Autumn Oak & Maple Leaves', type: 'Brown (C)', cn: '50:1 – 60:1', notes: 'Shred before piling so Rogue Valley rain penetrates' },
+  { material: 'Wheat / Oat Straw', type: 'Brown (C)', cn: '60:1 – 80:1', notes: 'Creates hollow air channels that prevent anaerobic slime' },
+  { material: 'Douglas Fir Bark / Wood Chips', type: 'Brown (C)', cn: '100:1 – 400:1', notes: 'Common in Southern Oregon; pre-age or balance with extra greens' },
+  { material: 'Raw Conifer Sawdust', type: 'Brown (C)', cn: '400:1 – 500:1', notes: 'Use sparingly (<10% volume) or microbes rob soil nitrogen' },
+];
+
+const troubleshootingRows = [
+  {
+    symptom: 'Rotten-egg or sour ammonia smell',
+    cause: 'Too wet (>65% moisture), compacted, or excess greens (<20:1 C:N)',
+    fix: 'Turn pile immediately and mix in coarse dry browns (straw, shredded leaves, or aged wood chips) to restore oxygen.',
+  },
+  {
+    symptom: 'Pile stays cold (<100°F) in summer',
+    cause: 'Too dry (<40% moisture — #1 Rogue Valley summer failure) or pile smaller than 3×3×3 ft',
+    fix: 'Water each layer while turning until damp like a wrung-out sponge, cover with breathable tarp, and keep volume ≥ 1 cubic yard.',
+  },
+  {
+    symptom: 'Yellowing seedlings after adding compost',
+    cause: 'Immature / uncured compost with high C:N tying up nitrogen or residual organic acids',
+    fix: 'Cure compost 4–8 additional weeks until ambient temperature & earthy forest smell, or use finished screened compost.',
+  },
+  {
+    symptom: 'Hydrophobic crusting in July/August',
+    cause: 'Direct 100°F Southern Oregon sun baking bare compost surface dry',
+    fix: 'Top with 2 inches of coarse wood mulch or incorporate compost into the top 4–6 inches of soil rather than leaving bare.',
+  },
+];
+
+const citations = [
+  {
+    id: '1',
+    text: 'Oregon State University Extension Service (EM 9308 / EC 1561). Backyard Composting & Composting with Worms in Oregon. Corvallis, OR.',
+    url: 'https://extension.oregonstate.edu/',
+  },
+  {
+    id: '2',
+    text: 'Trautmann, N.M. & Krasny, M.E. (1998). Composting in the Classroom: Scientific Inquiry for High School Students. Cornell Waste Management Institute, Cornell University.',
+    url: 'https://cwmi.css.cornell.edu/',
+  },
+  {
+    id: '3',
+    text: 'Rynk, R. et al. (2022). The Composting Handbook: A How-to and Why Manual for Farm, Municipal, Institutional and Commercial Composters. Academic Press / Compost Research & Education Foundation.',
+  },
+  {
+    id: '4',
+    text: 'U.S. Environmental Protection Agency (EPA). 40 CFR Part 503 — Processes to Further Reduce Pathogens (PFRP) Thermophilic Composting Time-Temperature Standards (≥131°F / 55°C).',
+    url: 'https://www.epa.gov/sustainable-management-food/composting',
+  },
+  {
+    id: '5',
+    text: 'USDA Natural Resources Conservation Service (NRCS). Soil Health Technical Note & Organic Matter Water-Holding Capacity (~20,000 gallons per acre per 1% SOM increase).',
+    url: 'https://www.nrcs.usda.gov/conservation-basics/natural-resource-concerns/soils/soil-health',
+  },
+  {
+    id: '6',
+    text: 'Brady, N.C. & Weil, R.R. (2016). The Nature and Properties of Soils (15th ed.). Pearson Education — Humus Cation Exchange Capacity (100–300 meq/100g).',
+  },
+  {
+    id: '7',
+    text: 'U.S. Composting Council. Seal of Testing Assurance (STA) Compost Maturity, Stability & C:N Guidelines.',
+    url: 'https://www.compostingcouncil.org/',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What is the ideal green-to-brown ratio for composting in Southern Oregon?',
+    answer:
+      'Target a Carbon-to-Nitrogen (C:N) ratio of 25:1 to 30:1 by dry weight. In practical backyard terms, that equals roughly 2 to 3 parts dry browns (shredded oak leaves, straw, aged fir bark) for every 1 part nitrogen-rich greens (kitchen scraps, fresh grass, alfalfa, or aged manure) by volume.',
+  },
+  {
+    question: 'Why do backyard compost piles fail during Rogue Valley summers?',
+    answer:
+      'Southern Oregon’s dry Mediterranean summer climate (95–105°F with low humidity from June through September) rapidly dries open piles below the 40% moisture threshold where microbes go dormant. Keep piles at least 3×3×3 ft, shaded from afternoon sun, and moist like a wrung-out sponge.',
+  },
+  {
+    question: 'How does finished compost fix heavy Josephine County clay soil?',
+    answer:
+      'Microbial polysaccharides and humic colloids in mature compost bind microscopic clay platelets into larger, crumbly aggregates—opening air pores for winter drainage while increasing summer water retention by up to 20,000 gallons per acre per 1% gain in organic matter (USDA NRCS).',
+  },
+  {
+    question: 'Should I top-dress pure compost or buy a compost-based blend like Merlin Blend?',
+    answer:
+      'Use pure organic compost as a 1/4"–1" top-dress on established beds or incorporate 1"–3" into native clay. When filling new raised beds or doing bulk landscaping where you want to plant immediately, use a balanced compost soil blend like Merlin Blend ($55/yd) or Merlin Power Blend with COF ($70/yd).',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: 'Southern Oregon Compost Science Guide | Daley Organics',
+      description:
+        'Complete source-cited guide to composting in Southern Oregon: thermophilic biology, 25:1–30:1 green-to-brown C:N ratios, Rogue Valley clay & summer moisture strategies.',
+      imageUrl: `${SITE_ORIGIN}/og/compost-guide.jpg`,
+    }),
+    {
+      '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
+      headline: 'The Complete Guide to Composting in Southern Oregon: Biology, Ratios & Rogue Valley Soil',
+      description:
+        'What finished compost is, the 4-stage thermophilic microbial process, exact green-to-brown C:N ratios, and Southern Oregon climate and clay-soil practices backed by OSU Extension, Cornell, USDA NRCS, and EPA sources.',
+      image: `${SITE_ORIGIN}/og/compost-guide.jpg`,
+      datePublished: '2026-12-02',
+      dateModified: '2026-12-02',
+      articleSection: 'Soil Science & Composting',
+      keywords:
+        'Southern Oregon compost, composting Rogue Valley, green to brown compost ratio, C:N ratio 30:1, thermophilic composting, clay soil compost Grants Pass',
+      author: {
+        '@type': 'Person',
+        '@id': FOUNDER_ID,
+        name: 'Cameron Daley',
+        worksFor: { '@id': ORGANIZATION_ID },
+      },
+      publisher: { '@id': ORGANIZATION_ID },
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+      citation: citations.map((c) => c.text),
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['.tldr-block', 'article h2'],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+    buildBreadcrumbNode(canonicalUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Southern Oregon Compost Guide', path: '/compost-guide' },
+    ]),
+  ],
+};
+---
+
+<BaseLayout
+  title="Southern Oregon Compost Science Guide | Daley Organics"
+  description="Complete source-cited guide to composting in Southern Oregon: thermophilic biology, 25:1–30:1 green-to-brown C:N ratios, Rogue Valley clay & summer moisture strategies."
+  keywords="Southern Oregon compost guide, composting in Rogue Valley, green to brown ratio compost, C:N ratio 25:1 30:1, thermophilic composting biology, Oregon clay soil compost"
+  ogImage="/og/compost-guide.jpg"
+  ogImageAlt="Educational guide to composting biology, C:N ratios, and Southern Oregon living soil by Daley Organics"
+  ogType="article"
+  canonical={canonicalUrl}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <main class="pt-[72px] bg-[#141414] min-h-screen">
+    <!-- Hero -->
+    <header class="bg-[#0e0e0e] border-b border-white/10 py-14 md:py-20">
+      <div class="container-custom max-w-5xl">
+        <nav aria-label="Breadcrumb" class="text-xs text-white/55 mb-5 flex items-center gap-2">
+          <a href="/" class="hover:text-gold-400">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gold-400">Southern Oregon Compost Guide</span>
+        </nav>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="eyebrow">Educational Soil Science Guide · 7 Cited Sources</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight mb-4">
+              The Science of <span class="text-gold-400">Composting in Southern Oregon</span>
+            </h1>
+            <p class="text-white/75 text-base leading-relaxed mb-6">
+              What finished organic compost really is, how the 4-stage thermophilic food web transforms raw yard waste into humus, the exact green-to-brown carbon-nitrogen math, and how to conquer the Rogue Valley’s hot summers and heavy clay soils.
+            </p>
+            <div class="tldr-block p-5 rounded-xl bg-gold-900/20 border border-gold-500/35 text-sm text-white/85 leading-relaxed">
+              <strong class="text-gold-400 uppercase text-xs tracking-wider block mb-1">TL;DR — The Core Formula</strong>
+              Aim for a <strong>25:1–30:1 C:N ratio</strong> (roughly 2–3 parts dry browns to 1 part nitrogen greens by volume), keep moisture at <strong>45–60%</strong> (wrung-out sponge), build piles at least <strong>3×3×3 ft</strong> so core temps hit <strong>131–160°F</strong>, and cure 4–12 weeks until earthy and ambient before planting.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+              <Image
+                src={compostImg}
+                alt={compostAlt}
+                width={720}
+                height={540}
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-auto object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Jump TOC -->
+    <nav aria-label="Guide sections" class="bg-[#0b0b0b] border-b border-white/10">
+      <div class="container-custom max-w-5xl py-3.5 flex flex-wrap gap-2.5 text-xs">
+        <a href="#what-is-compost" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">1. What Compost Is</a>
+        <a href="#biological-process" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">2. Biological Process</a>
+        <a href="#green-to-brown" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">3. Green-to-Brown Ratios</a>
+        <a href="#southern-oregon-specifics" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">4. Southern Oregon Specifics</a>
+        <a href="#troubleshooting" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">5. Troubleshooting</a>
+        <a href="#citations" class="px-3 py-1.5 rounded bg-white/5 hover:bg-gold-500/15 text-white/80 hover:text-gold-300 border border-white/10">6. Sources Cited</a>
+      </div>
+    </nav>
+
+    <article class="container-custom max-w-5xl py-14 space-y-16">
+      <!-- 1. What Is Compost -->
+      <section id="what-is-compost" class="scroll-mt-24">
+        <span class="eyebrow">Section 01</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+          What Compost Actually Is (And What It Isn’t)
+        </h2>
+        <div class="space-y-4 text-white/80 leading-relaxed">
+          <p>
+            True finished compost is <strong>biologically stabilized humus</strong>—the end product of controlled aerobic microbial decomposition of organic feedstocks. Unlike raw bark mulch (carbon-heavy wood that slowly decomposes on top of the soil) or fresh animal manure (which contains volatile ammonia salts and weed seeds), mature compost has completed thermophilic heating and curing so its nutrients are bound inside living microbes and stable humic colloids.<sup>[2,3]</sup>
+          </p>
+          <p>
+            From an electrochemical standpoint, humus carries a <strong>Cation Exchange Capacity (CEC) of 100 to 300 meq/100g</strong>—up to ten times higher than mineral clay—acting like a rechargeable biological battery that grips calcium, magnesium, potassium, and trace minerals against winter rain leaching.<sup>[6]</sup> And per USDA NRCS soil health measurements, every <strong>1% increase in soil organic matter</strong> allows an acre of soil to hold roughly <strong>20,000 additional gallons of plant-available water</strong>.<sup>[5]</sup>
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. The 4-Stage Biological Process -->
+      <section id="biological-process" class="scroll-mt-24">
+        <span class="eyebrow">Section 02</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+          The 4-Stage Biological Composting Process
+        </h2>
+        <p class="text-white/70 text-sm sm:text-base mb-6 max-w-3xl">
+          Composting is not passive rotting—it is a tightly choreographed ecological succession driven by oxygen, moisture, and temperature shifts across four distinct biological waves.<sup>[2,3,4]</sup>
+        </p>
+        <div class="grid md:grid-cols-2 gap-5">
+          {biologicalStages.map((st) => (
+            <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-mono text-xs font-bold text-gold-400">STAGE {st.stage} · {st.duration}</span>
+                <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                  {st.temp}
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-white mb-1">{st.name}</h3>
+              <p class="text-xs text-emerald-300 font-semibold mb-3">Dominant Biology: {st.biology}</p>
+              <p class="text-sm text-white/75 leading-relaxed">{st.details}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 3. Green-to-Brown C:N Ratio -->
+      <section id="green-to-brown" class="scroll-mt-24">
+        <span class="eyebrow">Section 03</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+          Green-to-Brown Ratio &amp; Carbon-to-Nitrogen (C:N) Science
+        </h2>
+        <div class="space-y-4 text-white/80 leading-relaxed mb-6">
+          <p>
+            Soil microbes require carbon for cellular energy and nitrogen to synthesize proteins and multiply. Cornell Waste Management Institute and OSU Extension research establish an optimal starting <strong>C:N ratio of 25:1 to 30:1 by dry weight</strong>.<sup>[1,2]</sup>
+          </p>
+          <ul class="space-y-2 text-sm sm:text-base">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2.5 shrink-0"></span>
+              <span><strong>Practical Volume Rule:</strong> Because dry browns are airy and light while wet greens are dense, a 25:1–30:1 weight ratio translates to roughly <strong>2 to 3 parts browns : 1 part greens by volume</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2.5 shrink-0"></span>
+              <span><strong>Too Much Carbon (&gt;40:1 C:N):</strong> Microbial reproduction stalls, core temperatures never reach thermophilic kill zones, and applying unfinished woody compost temporarily robs nitrogen from nearby crop roots.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold-400 mt-2.5 shrink-0"></span>
+              <span><strong>Too Much Nitrogen (&lt;20:1 C:N):</strong> Excess nitrogen volatilizes as sharp ammonia gas, oxygen depletes rapidly, and anaerobic bacteria create foul sulfur odors.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-white/15">
+          <div class="bg-[#0e0e0e] px-4 py-3 text-xs font-bold uppercase tracking-wider text-gold-400 border-b border-white/10">
+            Common Southern Oregon Compost Feedstocks &amp; Typical C:N Ratios (Cornell / OSU Extension)
+          </div>
+          <table class="w-full text-left text-sm">
+            <thead class="bg-white/[0.04]">
+              <tr>
+                <th class="px-4 py-3 text-xs font-semibold text-white/85">Feedstock</th>
+                <th class="px-4 py-3 text-xs font-semibold text-white/85">Class</th>
+                <th class="px-4 py-3 text-xs font-semibold text-white/85">Typical C:N</th>
+                <th class="px-4 py-3 text-xs font-semibold text-white/85">Rogue Valley Handling Tip</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cnFeedstocks.map((row, idx) => (
+                <tr class={`border-t border-white/10 ${idx % 2 === 0 ? 'bg-white/[0.015]' : ''}`}>
+                  <td class="px-4 py-3 font-medium text-white text-xs sm:text-sm">{row.material}</td>
+                  <td class="px-4 py-3 text-xs">
+                    <span class={row.type.startsWith('Green') ? 'text-emerald-300 font-semibold' : 'text-amber-300 font-semibold'}>
+                      {row.type}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 font-mono text-xs text-gold-300">{row.cn}</td>
+                  <td class="px-4 py-3 text-xs text-white/70">{row.notes}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. Southern Oregon Specifics -->
+      <section id="southern-oregon-specifics" class="scroll-mt-24">
+        <span class="eyebrow">Section 04 · Regional Agronomy</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+          Composting Specifics for Southern Oregon &amp; the Rogue Valley
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <h3 class="font-serif text-2xl font-bold text-gold-300 mb-2">1. Hot, Bone-Dry Summers (Zones 7b–8b)</h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Grants Pass, Merlin, Medford, and the Applegate Valley regularly hit 95–105°F with single-digit afternoon humidity from July through September. Exposed backyard bins desiccate rapidly—stopping microbial activity cold below 40% moisture. Site piles in afternoon shade, maintain at least a 3×3×3 ft thermal mass, water every 6-inch layer during turns, and cover with a breathable tarp or 3 inches of straw.<sup>[1,3]</sup>
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <h3 class="font-serif text-2xl font-bold text-gold-300 mb-2">2. Wet Winters &amp; Anaerobic Leaching</h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Josephine County receives the bulk of its 30–35+ inches of annual rainfall between November and March. Uncovered winter piles saturate above 65% moisture, forcing oxygen out and leaching soluble nitrate into runoff. Cap winter piles with a shed roof or sloped tarp and mix in coarse Douglas fir twigs or straw for structural air channels.<sup>[1]</sup>
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <h3 class="font-serif text-2xl font-bold text-gold-300 mb-2">3. Tight Rogue Valley Clay vs. Decomposed Granite</h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Valley-floor clay soils crack like concrete in August and pond in January, while foothill decomposed granite (DG) drains nutrients overnight. Mature compost solves both extremes: humic glues flocculate clay platelets into aerated crumbs while binding water and cations inside porous DG. Pairing compost with volcanic pumice and agricultural gypsum accelerates drainage even further.<sup>[5,6]</sup>
+            </p>
+          </div>
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <h3 class="font-serif text-2xl font-bold text-gold-300 mb-2">4. Conifer Bark &amp; Local Wood Feedstocks</h3>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Southern Oregon has abundant Douglas fir bark, pine needles, and orchard prunings—all high-lignin browns (100:1 to 400:1 C:N) that resist bacterial digestion. Pre-age conifer bark or balance it with nitrogen-dense alfalfa, coffee grounds, or aged manure, and allow full fungal curing so woody resins break down completely before planting.<sup>[2,3]</sup>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Commercial Bridge Banner (Informational -> Transactional Funnel without cannibalization) -->
+      <section class="rounded-2xl overflow-hidden border border-gold-500/40 bg-[#0e0e0e]">
+        <div class="grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-5">
+            <Image
+              src={merlinBanner}
+              alt={merlinAlt}
+              width={720}
+              height={360}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="lg:col-span-7 p-7">
+            <span class="eyebrow">Ready to Skip the 6-Month Wait?</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+              Shop Our Finished Southern Oregon Compost &amp; Merlin Blends
+            </h2>
+            <p class="text-sm text-white/75 leading-relaxed mb-5">
+              Whether you need 100% pure screened organic compost for top-dressing clay beds, Standard Merlin Blend ($55/yd) for bulk garden fill, or Merlin Power Blend ($70/yd) supercharged with 10 lbs of Complete Organic Fertilizer—we load trucks daily on Monument Drive in Grants Pass.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="/products/southern-oregon-compost-merlin-blend" class="btn-primary text-xs sm:text-sm">
+                Merlin Blend ($55/yd) →
+              </a>
+              <a href="/products/southern-oregon-compost-merlin-blend#power" class="btn-dark text-xs sm:text-sm">
+                Merlin Power Blend + COF ($70/yd)
+              </a>
+              <a href="/products/organic-compost" class="btn-dark text-xs sm:text-sm">
+                Pure Organic Compost
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Troubleshooting -->
+      <section id="troubleshooting" class="scroll-mt-24">
+        <span class="eyebrow">Section 05</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-5">
+          Compost Troubleshooting Matrix
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-white/15">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#0e0e0e]">
+              <tr>
+                <th class="px-4 py-3 text-xs font-semibold text-gold-400">Symptom</th>
+                <th class="px-4 py-3 text-xs font-semibold text-gold-400">Root Cause</th>
+                <th class="px-4 py-3 text-xs font-semibold text-gold-400">Immediate Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              {troubleshootingRows.map((row, i) => (
+                <tr class={`border-t border-white/10 ${i % 2 === 0 ? 'bg-white/[0.015]' : ''}`}>
+                  <td class="px-4 py-3 font-semibold text-white text-xs sm:text-sm">{row.symptom}</td>
+                  <td class="px-4 py-3 text-xs text-white/70">{row.cause}</td>
+                  <td class="px-4 py-3 text-xs text-white/80">{row.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section>
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2 class="font-serif text-3xl font-bold text-white mb-6">Southern Oregon Composting FAQ</h2>
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10">
+              <h3 class="font-sans text-base font-semibold text-white mb-2">{faq.question}</h3>
+              <p class="text-sm text-white/75 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 6. Sources Cited -->
+      <section id="citations" class="scroll-mt-24 pt-8 border-t border-white/10">
+        <span class="eyebrow">Peer-Reviewed &amp; Extension References</span>
+        <h2 class="font-serif text-3xl font-bold text-white mb-5">Sources Cited</h2>
+        <ol class="space-y-3 text-sm text-white/75">
+          {citations.map((c) => (
+            <li class="leading-relaxed">
+              <span class="font-mono text-gold-400 mr-2">[{c.id}]</span>
+              {c.text}{' '}
+              {c.url && (
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gold-400 hover:underline text-xs"
+                >
+                  (Reference →)
+                </a>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div class="mt-8 flex flex-wrap gap-3 text-xs">
+          <a href="/research/living-soil" class="btn-dark !py-2 !px-4 text-xs">Read Ch. 01: Living Soil Matrix →</a>
+          <a href="/research/electrochemistry" class="btn-dark !py-2 !px-4 text-xs">Read Ch. 02: Soil CEC →</a>
+          <a href="/blog/composting-science-soil-biology" class="btn-dark !py-2 !px-4 text-xs">Composting Biology Field Post →</a>
+        </div>
+      </section>
+
+      <ClickToCall variant="card" />
+    </article>
+  </main>
+</BaseLayout>

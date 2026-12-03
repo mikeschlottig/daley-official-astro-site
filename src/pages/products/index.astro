@@ -1,9 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import ProductsSchema from '../components/schema/ProductsSchema.astro';
-import { siteImages, siteImageAlts } from '../lib/blog-images';
+import ProductsSchema from '../../components/schema/ProductsSchema.astro';
+import { siteImages, siteImageAlts } from '../../lib/blog-images';
+import { PRODUCT_ID_TO_URL } from '../../data/product-pages';
 
 const productArtOverride: Record<string, string> = {
   'daleys-mix': 'art-worm-castings.webp',
@@ -308,10 +309,15 @@ const productIngredientLinks: Record<string, string[]> = {
                   </div>
                 )}
 
-                <a href="tel:+15414410510" class="btn-primary rounded-sm inline-flex items-center gap-2 group">
-                  Schedule Bulk Pickup
-                  <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                </a>
+                <div class="flex flex-wrap gap-3">
+                  <a href={PRODUCT_ID_TO_URL[product.id] ?? `/products/${product.id}`} class="btn-primary rounded-sm inline-flex items-center gap-2 group">
+                    View Full Blend &amp; Ingredients
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="tel:+15414410510" class="btn-dark rounded-sm inline-flex items-center gap-2">
+                    Call (541) 441-0510
+                  </a>
+                </div>
               </div>
             </div>
           ))}
@@ -406,7 +412,14 @@ const productIngredientLinks: Record<string, string[]> = {
                     ))}
                   </div>
                 </div>
-                <a href="tel:+15414410510" class="btn-primary rounded-sm inline-flex items-center gap-2">Schedule Pickup</a>
+                <div class="flex flex-wrap gap-3">
+                  <a href={PRODUCT_ID_TO_URL[product.id] ?? '/products/southern-oregon-compost-merlin-blend'} class="btn-primary rounded-sm inline-flex items-center gap-2">
+                    View Full Compost Blend →
+                  </a>
+                  <a href="tel:+15414410510" class="btn-dark rounded-sm inline-flex items-center gap-2">
+                    Schedule Pickup
+                  </a>
+                </div>
               </div>
             </div>
           ))}
@@ -439,9 +452,11 @@ const productIngredientLinks: Record<string, string[]> = {
                 <h3 class="font-serif text-xl text-white mb-1">{product.data.name}</h3>
                 <p class="text-gold-400 text-xs font-bold uppercase tracking-widest mb-3">{product.data.subtitle}</p>
                 <p class="text-white/60 text-sm leading-relaxed mb-4">{product.data.bestFor}</p>
-                <div class="flex items-center justify-between">
-                  <span class="text-white/40 text-xs">Call for pricing</span>
-                  <a href="tel:+15414410510" class="text-gold-400 text-sm hover:text-gold-300 transition-colors font-medium">(541) 441-0510 →</a>
+                <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                  <a href={PRODUCT_ID_TO_URL[product.id] ?? `/products/${product.id}`} class="text-gold-400 text-sm hover:text-gold-300 transition-colors font-semibold">
+                    Full Details →
+                  </a>
+                  <a href="tel:+15414410510" class="text-white/60 text-xs hover:text-gold-400 transition-colors">(541) 441-0510</a>
                 </div>
               </div>
             </div>
@@ -516,9 +531,14 @@ const productIngredientLinks: Record<string, string[]> = {
                     <p class="text-white/80">{product.data.season}</p>
                   </div>
                 </div>
-                <a href="tel:+15414410510" class="w-full btn-primary rounded-sm flex items-center justify-center gap-2 text-sm">
-                  Call for Pricing · (541) 441-0510
-                </a>
+                <div class="grid grid-cols-2 gap-3">
+                  <a href={PRODUCT_ID_TO_URL[product.id] ?? `/products/${product.id}`} class="btn-primary rounded-sm flex items-center justify-center gap-1.5 text-sm">
+                    Full Formula →
+                  </a>
+                  <a href="tel:+15414410510" class="btn-dark rounded-sm flex items-center justify-center gap-1.5 text-sm">
+                    (541) 441-0510
+                  </a>
+                </div>
                 {/* Key ingredient article links */}
                 {productIngredientLinks[product.data.name] && (
                   <div class="mt-4 pt-4 border-t border-white/10">

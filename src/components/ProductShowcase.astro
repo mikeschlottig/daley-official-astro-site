@@ -11,17 +11,17 @@ const flagshipBlends = [
     description:
       'Coco, peat, perlite, pumice, and bio fiber supercharged with 21 organic amendments, 20 lbs complete fertilizer, and 10 extra lbs of 8-3-1 bat guano per yard.',
     meta: 'Raised beds · Containers · Ready to plant',
-    href: '/products#cat-a',
+    href: '/products/daleys-mix',
   },
   {
-    name: 'Merlin Blend + COF',
+    name: 'Merlin Blend & Power (+COF)',
     badge: 'Best Value',
-    subtitle: 'High-Volume Landscape & Garden Soil',
+    subtitle: 'Southern Oregon Compost Bulk Soil',
     imageKey: 'banner-merlin-blend.webp',
     description:
-      'Organic compost, aged bark dust, bio fiber, pumice, and screened topsoil—available plain or loaded with 10 lbs of Complete Organic Fertilizer per yard.',
+      'Organic compost, aged bark dust, bio fiber, pumice, and screened topsoil—$55/yd standard or $70/yd Power Blend loaded with 10 lbs Complete Organic Fertilizer.',
     meta: 'Bulk beds · Landscaping · Flatbed delivery',
-    href: '/products#cat-c',
+    href: '/products/southern-oregon-compost-merlin-blend',
   },
   {
     name: 'Grow 5-4-2 & Bloom 2-7-7',
@@ -31,7 +31,7 @@ const flagshipBlends = [
     description:
       '3× the ingredient diversity of big-box organic blends—combining kelp, crab, fish bone, alfalfa, humic acids, glacial rock dust, and mycorrhiza.',
     meta: 'Bags & 2,000 lb totes · Feeds soil microbes',
-    href: '/products#fertilizers',
+    href: '/products/grow-blend',
   },
 ];
 ---
@@ -93,20 +93,33 @@ const flagshipBlends = [
       })}
     </div>
 
-    <!-- Compact Banner Strip: Complete Organic Fertilizer & Bulk Delivery -->
-    <div class="mt-8 grid md:grid-cols-2 gap-4">
+    <!-- Compact Banner Strip: Compost Guide, Bulk Delivery & FAQ -->
+    <div class="mt-8 grid md:grid-cols-3 gap-4">
+      <a
+        href="/compost-guide"
+        class="flex items-center justify-between gap-4 p-5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 hover:border-emerald-400/60 transition-colors group"
+      >
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Cited Educational Guide</p>
+          <p class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors">
+            Southern Oregon Compost Guide
+          </p>
+          <p class="text-xs text-white/60 mt-1">Biology, 30:1 C:N ratios &amp; Rogue Valley clay tips</p>
+        </div>
+        <span class="text-emerald-400 font-semibold text-sm shrink-0">Read →</span>
+      </a>
       <a
         href="/delivery"
         class="flex items-center justify-between gap-4 p-5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/40 transition-colors group"
       >
         <div>
-          <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Flatbed &amp; Dump Truck Delivery</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Flatbed &amp; Dump Truck</p>
           <p class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors">
-            Bulk Delivery Across Josephine County
+            Josephine County Delivery
           </p>
-          <p class="text-xs text-white/60 mt-1">Grants Pass · Merlin · Murphy · Williams · Rogue River</p>
+          <p class="text-xs text-white/60 mt-1">Grants Pass · Merlin · Murphy · Williams</p>
         </div>
-        <span class="text-gold-400 font-semibold text-sm shrink-0">Delivery Info →</span>
+        <span class="text-gold-400 font-semibold text-sm shrink-0">Info →</span>
       </a>
       <a
         href="/faq"
@@ -115,11 +128,11 @@ const flagshipBlends = [
         <div>
           <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Yard Pickup &amp; Ordering</p>
           <p class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors">
-            Bulk Pickup, Pricing &amp; Application FAQ
+            Pricing &amp; Application FAQ
           </p>
-          <p class="text-xs text-white/60 mt-1">Hours, minimums, custom mixes, and bed top-dressing rates</p>
+          <p class="text-xs text-white/60 mt-1">Hours, minimums, custom mixes &amp; rates</p>
         </div>
-        <span class="text-gold-400 font-semibold text-sm shrink-0">Read FAQ →</span>
+        <span class="text-gold-400 font-semibold text-sm shrink-0">FAQ →</span>
       </a>
     </div>
   </div>

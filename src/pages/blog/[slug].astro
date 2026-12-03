@@ -44,11 +44,13 @@ const catClass = categoryColors[post.data.category] ?? 'text-gold-400 bg-gold-40
 
 // Related product lookup (defined here to avoid TS annotations in template)
 const productNames: Record<string, {name: string; url: string}> = {
-  'daleys-mix': { name: "Daley's Mix", url: '/products#cat-a' },
-  'premium-soil-mix': { name: 'Premium Soil Mix', url: '/products#cat-a' },
-  'merlin-blend': { name: 'Merlin Blend', url: '/products#cat-c' },
-  'grow-blend': { name: 'Grow Blend (5-4-2)', url: '/products#fertilizers' },
-  'bloom-blend': { name: 'Bloom Blend (2-7-7)', url: '/products#fertilizers' },
+  'daleys-mix': { name: "Daley's Mix", url: '/products/daleys-mix' },
+  'premium-soil-mix': { name: 'Premium Soil Mix', url: '/products/premium-soil-mix' },
+  'merlin-blend': { name: 'Southern Oregon Compost — Merlin Blend', url: '/products/southern-oregon-compost-merlin-blend' },
+  'merlin-blend-cof': { name: 'Merlin Power Blend (+COF)', url: '/products/southern-oregon-compost-merlin-blend#power' },
+  'organic-compost': { name: 'Pure Organic Compost', url: '/products/organic-compost' },
+  'grow-blend': { name: 'Grow Blend (5-4-2)', url: '/products/grow-blend' },
+  'bloom-blend': { name: 'Bloom Blend (2-7-7)', url: '/products/bloom-blend' },
 };
 
 // Map blog slugs to the most relevant paginated Research Report chapter

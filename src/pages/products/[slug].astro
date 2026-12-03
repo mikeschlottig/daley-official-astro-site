@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import ClickToCall from '../../components/ClickToCall.astro';
+import {
+  PRODUCT_BY_SLUG,
+  PRODUCT_PAGES,
+  type ProductPageSpec,
+} from '../../data/product-pages';
+import { siteImages, siteImageAlts } from '../../lib/blog-images';
+import {
+  ORGANIZATION_ID,
+  PHONE_DISPLAY,
+  PHONE_E164,
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return PRODUCT_PAGES.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: ProductPageSpec;
+}
+
+const { product } = Astro.props;
+const entry = await getEntry('products', product.collectionId);
+
+const canonicalUrl = `${SITE_ORIGIN}/products/${product.slug}`;
+const ogImagePath = `/og/${product.ogSlug}.jpg`;
+const heroImg = siteImages[product.imageKey] ?? siteImages['soil-mix.jpg'];
+const heroAlt = siteImageAlts[product.imageKey] ?? product.name;
+const bannerImg = product.bannerKey ? siteImages[product.bannerKey] : null;
+const bannerAlt = product.bannerKey ? siteImageAlts[product.bannerKey] ?? product.name : '';
+
+const relatedCards = product.relatedProducts
+  .map((s) => PRODUCT_BY_SLUG[s])
+  .filter((p): p is ProductPageSpec => Boolean(p));
+
+const isCompostProduct =
+  product.slug === 'southern-oregon-compost-merlin-blend' || product.slug === 'organic-compost';
+
+// Build valid schema.org v30.1 Product + Offer(s) + FAQPage + BreadcrumbList @graph
+const offerNode = product.variants
+  ? product.variants.map((v) => ({
+      '@type': 'Offer',
+      name: v.name,
+      url: `${canonicalUrl}#${v.anchorId}`,
+      priceCurrency: 'USD',
+      ...(v.priceNumeric ? { price: v.priceNumeric } : {}),
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': ORGANIZATION_ID },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Josephine County, Oregon' },
+    }))
+  : {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'USD',
+      ...(product.priceNumeric ? { price: product.priceNumeric } : {}),
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': ORGANIZATION_ID },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Josephine County, Oregon' },
+    };
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: product.seoTitle,
+      description: product.metaDescription,
+      imageUrl: `${SITE_ORIGIN}${ogImagePath}`,
+    }),
+    {
+      '@type': 'Product',
+      '@id': `${canonicalUrl}#product`,
+      name: product.name,
+      description: product.metaDescription,
+      image: `${SITE_ORIGIN}${ogImagePath}`,
+      category: product.categoryLabel,
+      brand: { '@type': 'Brand', name: 'Daley Organics' },
+      manufacturer: { '@id': ORGANIZATION_ID },
+      offers: offerNode,
+    },
+    ...(product.faqs.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalUrl}#faq`,
+            mainEntity: product.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          },
+        ]
+      : []),
+    buildBreadcrumbNode(canonicalUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Products', path: '/products' },
+      { name: product.name, path: `/products/${product.slug}` },
+    ]),
+  ],
+};
+---
+
+<BaseLayout
+  title={product.seoTitle}
+  description={product.metaDescription}
+  keywords={product.keywords}
+  ogImage={ogImagePath}
+  ogImageAlt={heroAlt}
+  canonical={canonicalUrl}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <main class="pt-[72px] bg-[#141414] min-h-screen">
+    <!-- Breadcrumb Bar -->
+    <div class="bg-[#0e0e0e] border-b border-white/10">
+      <div class="container-custom py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-white/60">
+          <a href="/" class="hover:text-gold-400">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/products" class="hover:text-gold-400">Products</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gold-400 font-semibold">{product.name}</span>
+        </nav>
+        {product.variants && (
+          <div class="flex items-center gap-3">
+            {product.variants.map((v) => (
+              <a href={`#${v.anchorId}`} class="text-white/70 hover:text-gold-400 font-medium">
+                Jump to {v.name} →
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Product Hero -->
+    <section class="bg-[#0e0e0e] border-b border-white/10 py-12 md:py-16">
+      <div class="container-custom">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="eyebrow">{product.eyebrow}</span>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight mb-4">
+              {product.h1}
+            </h1>
+            {product.intro.map((para) => (
+              <p class="text-white/75 text-base leading-relaxed mb-4">{para}</p>
+            ))}
+
+            <!-- Quick Specs Strip -->
+            <div class="grid sm:grid-cols-2 gap-3 my-6">
+              {product.price && (
+                <div class="p-4 rounded-xl bg-gold-500/10 border border-gold-500/35">
+                  <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Yard Pricing</p>
+                  <p class="font-serif text-2xl font-bold text-white mt-0.5">{product.price}</p>
+                  {product.totePrice && <p class="text-xs text-white/65 mt-0.5">{product.totePrice}</p>}
+                </div>
+              )}
+              {product.npk && (
+                <div class="p-4 rounded-xl bg-gold-500/10 border border-gold-500/35">
+                  <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Guaranteed Analysis</p>
+                  <p class="font-serif text-2xl font-bold text-white mt-0.5">NPK {product.npk}</p>
+                  <p class="text-xs text-white/65 mt-0.5">25-ingredient complete organic formula</p>
+                </div>
+              )}
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Release &amp; Season</p>
+                <p class="text-sm font-semibold text-white mt-1">{product.releaseType}</p>
+                <p class="text-xs text-white/60 mt-0.5">{product.season}</p>
+              </div>
+              {product.fertilizerIncluded && (
+                <div class="sm:col-span-2 p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                  <p class="text-[11px] uppercase tracking-wider text-gold-400 font-bold">Fertility Included</p>
+                  <p class="text-sm text-white/85 mt-1">{product.fertilizerIncluded}</p>
+                </div>
+              )}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href={`tel:${PHONE_E164}`} class="btn-primary text-sm">
+                Call {PHONE_DISPLAY} to Order
+              </a>
+              <a href="/delivery" class="btn-dark text-sm">
+                Bulk Delivery Info
+              </a>
+              {isCompostProduct && (
+                <a href="/compost-guide" class="text-sm font-semibold text-gold-400 hover:underline px-2 py-2">
+                  Southern Oregon Compost Guide →
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#141414]">
+              <Image
+                src={heroImg}
+                alt={heroAlt}
+                width={800}
+                height={540}
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-auto object-cover"
+              />
+              <span class="absolute top-4 left-4 px-3 py-1 bg-[#0e0e0e]/90 border border-gold-500/40 text-gold-400 text-xs font-bold uppercase tracking-wider rounded-full">
+                {product.badge}
+              </span>
+            </div>
+            <p class="text-xs text-white/55 mt-3">
+              <strong class="text-white/80">Best for:</strong> {product.bestFor}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Variant Comparison Section (e.g., Standard Merlin Blend vs. #power Merlin Power Blend + COF) -->
+    {product.variants && (
+      <section class="section-padding bg-[#141414] border-b border-white/10">
+        <div class="container-custom">
+          <div class="max-w-3xl mb-10">
+            <span class="eyebrow">Two Compost-Based Options · One Unified Formula</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+              Standard Merlin Blend vs. <span class="text-gold-400">Merlin Power Blend (+COF)</span>
+            </h2>
+            <p class="text-white/70 text-sm sm:text-base leading-relaxed">
+              Both options start with the exact same Southern Oregon organic compost, aged bark dust, bio fiber, volcanic pumice, and screened topsoil base—choose standard bulk value or upgrade with 10 lbs of Complete Organic Fertilizer mixed in per yard.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-8">
+            {product.variants.map((v) => {
+              const vImg = siteImages[v.imageKey] ?? heroImg;
+              const vAlt = siteImageAlts[v.imageKey] ?? v.name;
+              const isPower = v.anchorId === 'power';
+              return (
+                <article
+                  id={v.anchorId}
+                  class={`scroll-mt-24 rounded-2xl overflow-hidden border flex flex-col ${
+                    isPower
+                      ? 'bg-gold-900/15 border-gold-500/50'
+                      : 'bg-white/[0.03] border-white/15'
+                  }`}
+                >
+                  <div class="relative aspect-[16/8] overflow-hidden bg-[#0e0e0e]">
+                    <Image
+                      src={vImg}
+                      alt={vAlt}
+                      width={800}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover"
+                    />
+                    <span
+                      class={`absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
+                        isPower
+                          ? 'bg-gold-500 text-[#0e0e0e]'
+                          : 'bg-[#0e0e0e]/90 text-gold-400 border border-gold-500/40'
+                      }`}
+                    >
+                      {v.badge}
+                    </span>
+                  </div>
+                  <div class="p-6 sm:p-7 flex flex-col flex-1">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                      <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">{v.name}</h3>
+                      <span class="font-serif text-2xl font-bold text-gold-400">{v.price}</span>
+                    </div>
+                    <p class="text-xs font-semibold text-gold-300 bg-gold-500/10 border border-gold-500/25 rounded-lg px-3.5 py-2 mb-4">
+                      {v.fertilizerIncluded}
+                    </p>
+                    <p class="text-sm text-white/75 leading-relaxed mb-4 flex-1">{v.summary}</p>
+                    <p class="text-xs text-white/60 pt-4 border-t border-white/10 mb-5">
+                      <strong class="text-white/85">Best For:</strong> {v.bestFor}
+                    </p>
+                    <a href={`tel:${PHONE_E164}`} class={isPower ? 'btn-primary text-sm w-full' : 'btn-dark text-sm w-full'}>
+                      Order {v.name} — {PHONE_DISPLAY}
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Ingredient Breakdown & Synergy -->
+    <section class="section-padding bg-[#0f0f0f] border-b border-white/10">
+      <div class="container-custom max-w-5xl">
+        <div class="mb-10">
+          <span class="eyebrow">Formula Architecture</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">
+            {product.synergyHeading}
+          </h2>
+          <p class="text-white/70 text-sm sm:text-base max-w-3xl leading-relaxed">
+            {product.synergyIntro}
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          {product.synergyItems.map((item, idx) => (
+            <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-mono text-xs font-bold text-gold-400">
+                    {String(idx + 1).padStart(2, '0')} · {item.role}
+                  </span>
+                  {item.ratio && (
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                      {item.ratio}
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-white mb-2">{item.name}</h3>
+                <p class="text-sm text-white/75 leading-relaxed">{item.howItWorks}</p>
+              </div>
+              {item.blogSlug && (
+                <a
+                  href={`/blog/${item.blogSlug}`}
+                  class="mt-4 pt-3 border-t border-white/10 text-xs font-semibold text-gold-400 hover:underline inline-flex items-center gap-1"
+                >
+                  Read ingredient field guide →
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <!-- Complete Component / Amendment Pills from Content Collection -->
+        {entry?.data.enhancedWith && entry.data.enhancedWith.length > 0 && (
+          <div class="mt-8 p-6 rounded-xl bg-white/[0.025] border border-white/10">
+            <h3 class="font-serif text-xl font-bold text-white mb-3">
+              Full Amendment List ({entry.data.enhancedWith.length} Organic Inputs)
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              {entry.data.enhancedWith.map((ing) => (
+                <a
+                  href="/ingredients"
+                  class="text-xs text-white/80 hover:text-gold-400 bg-white/5 border border-white/10 hover:border-gold-500/40 rounded-full px-3 py-1 transition-colors"
+                >
+                  {ing}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Usage & Application Guidance -->
+        <div class="mt-8 p-6 rounded-xl bg-gold-900/15 border border-gold-500/30">
+          <h3 class="font-serif text-xl font-bold text-white mb-2">Recommended Usage &amp; Application</h3>
+          <p class="text-sm text-white/80 leading-relaxed">{product.usage}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Banner (when configured & not already duplicated in variants) -->
+    {bannerImg && !product.variants && (
+      <section class="bg-[#0c0c0c] border-b border-white/10 py-8">
+        <div class="container-custom max-w-5xl">
+          <div class="rounded-xl overflow-hidden border border-white/10">
+            <Image
+              src={bannerImg}
+              alt={bannerAlt}
+              width={1200}
+              height={540}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- FAQs, Research Links & Educational Compost Bridge -->
+    <section class="section-padding bg-[#141414]">
+      <div class="container-custom max-w-5xl space-y-12">
+        {isCompostProduct && (
+          <div class="p-7 rounded-2xl bg-gradient-to-r from-[#0e0e0e] to-emerald-950/35 border border-emerald-500/35 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <p class="eyebrow !text-emerald-400">Educational Pillar · Peer-Reviewed Sources</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+                How Composting Works in Southern Oregon
+              </h2>
+              <p class="text-sm text-white/75 leading-relaxed">
+                Learn the 4-stage thermophilic biology, exact 25:1–30:1 green-to-brown C:N ratios, and Rogue Valley summer heat &amp; clay soil strategies in our cited composting guide.
+              </p>
+            </div>
+            <a href="/compost-guide" class="btn-primary text-sm shrink-0">
+              Read Southern Oregon Compost Guide →
+            </a>
+          </div>
+        )}
+
+        {product.faqs.length > 0 && (
+          <div>
+            <span class="eyebrow">Common Questions</span>
+            <h2 class="font-serif text-3xl font-bold text-white mb-6">{product.name} FAQ</h2>
+            <div class="space-y-4">
+              {product.faqs.map((faq) => (
+                <div class="p-5 rounded-xl bg-white/[0.03] border border-white/10">
+                  <h3 class="font-sans text-base font-semibold text-white mb-2">{faq.question}</h3>
+                  <p class="text-sm text-white/75 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Research & Related Products -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <p class="eyebrow">Backing Soil Science</p>
+            <h2 class="font-serif text-2xl font-bold text-white mb-4">Related Research Chapters</h2>
+            <ul class="space-y-2.5">
+              {product.relatedResearch.map((r) => (
+                <li>
+                  <a href={`/research/${r.slug}`} class="text-sm text-gold-400 hover:underline font-medium">
+                    {r.title} →
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href="/ingredients" class="text-sm text-white/75 hover:text-gold-400">
+                  Explore All 26 Organic Ingredients →
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+            <p class="eyebrow">Compare Other Blends</p>
+            <h2 class="font-serif text-2xl font-bold text-white mb-4">Related Products</h2>
+            <ul class="space-y-2.5">
+              {relatedCards.map((rc) => (
+                <li>
+                  <a href={`/products/${rc.slug}`} class="text-sm text-gold-400 hover:underline font-medium">
+                    {rc.name}{rc.price ? ` (${rc.price})` : ''} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <ClickToCall variant="card" />
+      </div>
+    </section>
+  </main>
+</BaseLayout>
