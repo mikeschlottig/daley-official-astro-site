@@ -55,6 +55,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://daleyorganics.com/about</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://daleyorganics.com/faq</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>

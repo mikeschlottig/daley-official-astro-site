@@ -30,6 +30,28 @@ export const CALL_BUTTON_TEXT = 'Talk to the Yard Now';
 export const CALL_NOTE =
   'Audio or video, right from your browser. If nobody at the yard can pick up, our AI assistant takes your project details and notifies the team.';
 
+export const SAME_AS_PROFILES: ReadonlyArray<{ label: string; url: string }> = [
+  { label: 'Google Business Profile', url: GOOGLE_MAPS_PLACE_URL },
+  { label: 'Facebook (Daley Organics)', url: 'https://www.facebook.com/people/Daley-Organics/100035320282815/' },
+  { label: 'Instagram (@dirtydaley)', url: 'https://www.instagram.com/dirtydaley/' },
+  { label: 'Yelp', url: 'https://www.yelp.com/biz/daley-organics-grants-pass' },
+  { label: 'Better Business Bureau (A+)', url: 'https://www.bbb.org/us/or/grants-pass/profile/soil/daley-organics-llc-1296-1000172000' },
+  { label: 'Topsoil.com', url: 'https://topsoil.com/oregon/grants-pass/daley-organics/' },
+  {
+    label: 'Oregon SMB Directory (Home Services)',
+    url: 'https://oregonsmbdirectory.com/city/grants-pass/construction-home-services/daley-organics/',
+  },
+  {
+    label: 'Oregon SMB Directory (Retail)',
+    url: 'https://oregonsmbdirectory.com/city/grants-pass/retail-shopping/daley-organics/',
+  },
+  { label: 'YellowPages', url: 'https://www.yellowpages.com/grants-pass-or/mip/daley-organics-575888243' },
+  {
+    label: 'Chamber of Commerce',
+    url: 'https://www.chamberofcommerce.com/business-directory/oregon/grants-pass/mulch-supplier/2026684095-daley-organics',
+  },
+];
+
 const TITLE_MAX = 60;
 const DESC_MAX = 160;
 
@@ -103,8 +125,12 @@ export function buildOrganizationNode() {
       '@type': 'Person',
       '@id': FOUNDER_ID,
       name: 'Cameron Daley',
-      jobTitle: 'Founder',
-      url: SITE_ORIGIN,
+      jobTitle: 'Founder & Soil Formulator',
+      url: `${SITE_ORIGIN}/about`,
+      sameAs: [
+        'https://www.facebook.com/people/Daley-Organics/100035320282815/',
+        'https://www.instagram.com/dirtydaley/',
+      ],
     },
     image: `${SITE_ORIGIN}/og/home.jpg`,
     logo: {
@@ -113,6 +139,8 @@ export function buildOrganizationNode() {
     },
     hasMap: GOOGLE_MAPS_PLACE_URL,
     priceRange: '$$',
+    currenciesAccepted: 'USD',
+    paymentAccepted: 'Cash, Major Credit Cards, CashApp',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '8470 Monument Dr',
@@ -130,6 +158,7 @@ export function buildOrganizationNode() {
       '@type': 'ContactPoint',
       telephone: PHONE_E164,
       email: EMAIL_ADDRESS,
+      url: CALL_URL,
       contactType: 'sales',
       areaServed: 'US-OR',
       availableLanguage: 'English',
@@ -195,15 +224,7 @@ export function buildOrganizationNode() {
       bestRating: '5',
       worstRating: '1',
     },
-    sameAs: [
-      GOOGLE_MAPS_PLACE_URL,
-      'https://www.facebook.com/people/Daley-Organics/100035320282815/',
-      'https://www.instagram.com/dirtydaley/',
-      'https://www.yelp.com/biz/daley-organics-grants-pass',
-      'https://www.bbb.org/us/or/grants-pass/profile/soil/daley-organics-llc-1296-1000172000',
-      'https://www.yellowpages.com/grants-pass-or/mip/daley-organics-575888243',
-      'https://www.chamberofcommerce.com/business-directory/oregon/grants-pass/mulch-supplier/2026684095-daley-organics',
-    ],
+    sameAs: SAME_AS_PROFILES.map((p) => p.url),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Organic Soil & Fertilizer Products',

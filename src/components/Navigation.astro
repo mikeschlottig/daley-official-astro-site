@@ -14,6 +14,7 @@ const navLinks = [
   { name: 'Research', href: '/research' },
   { name: 'Blog', href: '/blog' },
   { name: 'Delivery', href: '/delivery' },
+  { name: 'About', href: '/about' },
   { name: 'FAQ', href: '/faq' },
 ];
 
@@ -28,13 +29,16 @@ function isActive(href: string): boolean {
   class="fixed top-0 left-0 right-0 z-50 bg-[#0e0e0e]/92 backdrop-blur-md border-b border-white/10 transition-colors duration-300"
 >
   <nav class="container-custom h-[72px] flex items-center justify-between gap-4" aria-label="Main navigation">
-    <!-- Brand -->
+    <!-- Brand (matches browser favicon: Daley Organics Premium Potting Soil logo) -->
     <a href="/" class="flex items-center gap-3 group shrink-0" aria-label="Daley Organics Home">
-      <svg class="w-8 h-8 text-gold-500 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="60" height="60" rx="12" stroke="currentColor" stroke-width="3" />
-        <path d="M18 46 C18 28, 30 16, 48 16 C48 34, 36 46, 18 46 Z" fill="currentColor" />
-        <path d="M18 46 C26 38, 35 29, 44 20" stroke="#0e0e0e" stroke-width="3.5" stroke-linecap="round" />
-      </svg>
+      <img
+        src="/icon-192.png"
+        alt="Daley Organics Premium Potting Soil logo"
+        width="40"
+        height="40"
+        decoding="async"
+        class="w-10 h-10 rounded-lg border border-gold-500/40 bg-[#0a1a0e] object-contain transition-transform duration-300 group-hover:scale-105"
+      />
       <span class="flex flex-col leading-tight">
         <span class="font-serif text-xl font-bold text-white tracking-wide">Daley Organics</span>
         <span class="text-[10px] text-gold-400 tracking-[0.18em] uppercase">Grants Pass, Oregon</span>

@@ -7,7 +7,7 @@ import { siteImages, siteImageAlts } from '../../lib/blog-images';
 import { PRODUCT_ID_TO_URL } from '../../data/product-pages';
 
 const productArtOverride: Record<string, string> = {
-  'daleys-mix': 'art-worm-castings.webp',
+  'daleys-mix': 'art-daleys-mix.webp',
   'premium-soil-mix': 'soil-mix.jpg',
   'merlin-blend': 'banner-merlin-blend.webp',
   'merlin-blend-cof': 'banner-merlin-power-blend.webp',
@@ -39,7 +39,7 @@ const premiumMedia   = allProducts.filter(p => p.data.category === 'premium-medi
 const amendments     = allProducts.filter(p => p.data.category === 'amendments');
 const landscaping    = allProducts.filter(p => p.data.category === 'landscaping');
 const fertilizers    = allProducts.filter(p => p.data.category === 'fertilizer');
-const merlinBlends   = landscaping.filter(p => ['Merlin Blend', 'Merlin Blend with COF'].includes(p.data.name)).sort((a, b) => a.data.order - b.data.order);
+const merlinBlends   = landscaping.filter(p => ['merlin-blend', 'merlin-blend-cof'].includes(p.id)).sort((a, b) => a.data.order - b.data.order);
 
 const pageTitle       = "Organic Soil Products | Daley Organics";
 const pageDescription = "Professional-grade organic soil mixes, compost, and 25-ingredient complete fertilizers made in Grants Pass, OR. Call (541) 441-0510 for pickup or delivery.";

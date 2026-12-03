@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import ClickToCall from '../components/ClickToCall.astro';
+import { siteImages, siteImageAlts } from '../lib/blog-images';
+import {
+  CALL_URL,
+  FOUNDER_ID,
+  GOOGLE_MAPS_PLACE_URL,
+  ORGANIZATION_ID,
+  SAME_AS_PROFILES,
+  SITE_ORIGIN,
+  buildBreadcrumbNode,
+  buildOrganizationNode,
+  buildWebPageNode,
+  buildWebSiteNode,
+} from '../lib/seo';
+
+const canonicalUrl = `${SITE_ORIGIN}/about`;
+const tractorImg = siteImages['about-tractor-logo.webp'];
+const tractorAlt = siteImageAlts['about-tractor-logo.webp'];
+const cameronImg = siteImages['cameron-daley-fish.webp'];
+const cameronAlt = siteImageAlts['cameron-daley-fish.webp'];
+const familyImg = siteImages['daley-family-pumpkin.webp'];
+const familyAlt = siteImageAlts['daley-family-pumpkin.webp'];
+const yardImg = siteImages['daley-yard-photo.webp'];
+const yardAlt = siteImageAlts['daley-yard-photo.webp'];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    buildWebSiteNode(),
+    buildWebPageNode({
+      canonicalUrl,
+      title: 'About Daley Organics & Founder Cameron Daley | Grants Pass, OR',
+      description:
+        'Meet Cameron Daley and the family behind Daley Organics in Grants Pass, Oregon. Crafting living organic soil mixes, compost, and 25-ingredient fertilizers since 2014.',
+      imageUrl: `${SITE_ORIGIN}/og/about.jpg`,
+      type: 'AboutPage',
+    }),
+    {
+      '@type': 'Person',
+      '@id': FOUNDER_ID,
+      name: 'Cameron Daley',
+      jobTitle: 'Founder & Soil Formulator',
+      description:
+        'Founder of Daley Organics LLC in Grants Pass, Oregon (established 2014). Lifelong Southern Oregon grower, outdoorsman, and organic soil formulator.',
+      url: canonicalUrl,
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_ORIGIN}/og/about.jpg`,
+        caption: cameronAlt,
+      },
+      worksFor: { '@id': ORGANIZATION_ID },
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Grants Pass, Oregon',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Grants Pass',
+          addressRegion: 'OR',
+          addressCountry: 'US',
+        },
+      },
+      knowsAbout: [
+        'Organic Soil Microbiology',
+        'Thermophilic Composting',
+        'Mycorrhizal Fungi',
+        'Complete Organic Fertilizers',
+        'Rogue Valley Clay Soil Remediation',
+      ],
+      sameAs: [
+        'https://www.facebook.com/people/Daley-Organics/100035320282815/',
+        'https://www.instagram.com/dirtydaley/',
+      ],
+    },
+    {
+      '@type': 'ImageObject',
+      '@id': `${canonicalUrl}#hero-image`,
+      url: `${SITE_ORIGIN}/og/about.jpg`,
+      name: 'Daley Organics Premium Potting Soil Tractor & Clover Logo',
+      caption: tractorAlt,
+      representativeOfPage: true,
+    },
+    buildBreadcrumbNode(canonicalUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ]),
+  ],
+};
+
+const coreValues = [
+  {
+    title: 'Feed the Microbes First',
+    body: 'Instead of chasing quick synthetic salt spikes that deplete ground biology, every Daley Organics blend feeds fungi, bacteria, and earthworms so plants draw balanced nutrition naturally all season.',
+  },
+  {
+    title: 'Built for Southern Oregon Ground',
+    body: 'From Grants Pass and Merlin clay to Murphy vineyards and Williams homesteads, our porous volcanic pumice, multi-ingredient compost, and 25-ingredient COF are blended specifically for Rogue Valley heat and drainage.',
+  },
+  {
+    title: 'Family-Owned & Neighbor-Driven',
+    body: 'No corporate call centers or mystery bagged filler. You deal directly with the soil yard on Monument Drive — honest pricing per cubic yard, transparent ingredient lists, and real local relationships since 2014.',
+  },
+];
+---
+
+<BaseLayout
+  title="About Daley Organics | Family-Owned Soil Yard in Grants Pass"
+  description="Meet founder Cameron Daley and the family behind Daley Organics in Grants Pass, Oregon. Crafting living organic soil, compost, and 25-ingredient fertilizers since 2014."
+  keywords="About Daley Organics, Cameron Daley Grants Pass, family owned organic soil yard Southern Oregon, Grants Pass compost supplier, Rogue Valley organic soil"
+  ogImage="/og/about.jpg"
+  ogImageAlt={tractorAlt}
+  canonical={canonicalUrl}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <main class="pt-[72px] bg-[#141414] min-h-screen">
+    <!-- Hero with Tractor & Clover Daley Organics Premium Potting Soil Logo -->
+    <section class="bg-[#0b0b0b] border-b border-white/10 py-14 md:py-20">
+      <div class="container-custom max-w-5xl">
+        <nav aria-label="Breadcrumb" class="text-xs text-white/55 mb-6 flex items-center gap-2">
+          <a href="/" class="hover:text-gold-400">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-gold-400">About Daley Organics</span>
+        </nav>
+
+        <div class="rounded-2xl overflow-hidden border border-gold-500/35 bg-[#070707] p-3 sm:p-5 shadow-2xl mb-10">
+          <Image
+            src={tractorImg}
+            alt={tractorAlt}
+            width={1101}
+            height={620}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+            class="w-full max-w-3xl mx-auto h-auto object-contain rounded-xl"
+          />
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="eyebrow">Born &amp; Raised in the Rogue Valley · Est. 2014</span>
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-5">
+            Rooted in <span class="text-gold-400">Southern Oregon</span> Soil &amp; Family
+          </h1>
+          <p class="text-white/75 text-base sm:text-lg leading-relaxed">
+            Daley Organics LLC was founded in Grants Pass in 2014 by Cameron Daley with one straightforward belief: healthy crops, resilient farms, and thriving backyard gardens all begin with living, mineral-rich organic soil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Cameron & The Daley Family -->
+    <section class="section-padding bg-[#141414] border-b border-white/10">
+      <div class="container-custom max-w-5xl space-y-14">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="eyebrow">Meet the Founder</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+              Cameron Daley &amp; the <span class="text-gold-400">Rogue Valley</span> Way
+            </h2>
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+              Growing up along the Rogue River teaches you early to respect living ecosystems — whether you’re reading river currents on a crisp Oregon morning or balancing calcium, marine inputs, and mycorrhizal fungi in a soil pile.
+            </p>
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+              Cameron started blending small-batch organic growing media after seeing local gardeners and small farms forced to choose between watered-down big-box bags and synthetic fertilizers that stripped soil biology year after year. Over the past decade, Daley Organics has grown into Grants Pass’s dedicated bulk living-soil yard — mixing up to 30 pounds of our 25-ingredient Complete Organic Fertilizer into every cubic yard of our flagship <a href="/products/daleys-mix" class="text-gold-400 hover:underline font-medium">Daley’s Mix</a>.
+            </p>
+            <div class="grid grid-cols-3 gap-3 pt-3">
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+                <p class="font-serif text-2xl font-bold text-gold-400">2014</p>
+                <p class="text-[11px] uppercase tracking-wider text-white/60 mt-0.5">Founded in GP</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+                <p class="font-serif text-2xl font-bold text-gold-400">25+</p>
+                <p class="text-[11px] uppercase tracking-wider text-white/60 mt-0.5">Organic Inputs</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-center">
+                <p class="font-serif text-2xl font-bold text-gold-400">4.6 ★</p>
+                <p class="text-[11px] uppercase tracking-wider text-white/60 mt-0.5">Google Rated</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0e0e0e] shadow-xl">
+              <Image
+                src={cameronImg}
+                alt={cameronAlt}
+                width={606}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                class="w-full max-h-[480px] object-cover object-top"
+              />
+            </div>
+            <figcaption class="text-xs text-white/55 mt-3 text-center">
+              Founder Cameron Daley holding a wild Rogue River salmon — deep Southern Oregon roots on the water and in the soil yard.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Family Roots -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center pt-6 border-t border-white/10">
+          <figure class="lg:col-span-6 order-2 lg:order-1">
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0e0e0e] shadow-xl">
+              <Image
+                src={familyImg}
+                alt={familyAlt}
+                width={806}
+                height={688}
+                loading="lazy"
+                decoding="async"
+                class="w-full max-h-[440px] object-cover"
+              />
+            </div>
+            <figcaption class="text-xs text-white/55 mt-3 text-center">
+              Family-owned from day one — Cameron’s wife and son carving an autumn pumpkin together at home in Southern Oregon.
+            </figcaption>
+          </figure>
+
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-4">
+            <span class="eyebrow">Family-Owned &amp; Operated</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+              Growing What Matters for the <span class="text-gold-400">Next Generation</span>
+            </h2>
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+              When we say our soil is safe for backyard food gardens, kids, and pollinators, it’s personal. Daley Organics is a family-run business raising our family right here in Josephine County — eating from the same Rogue Valley gardens and supporting the same local homesteads, landscapers, and vineyards we serve every week.
+            </p>
+            <p class="text-white/75 text-sm sm:text-base leading-relaxed">
+              Every cubic yard loaded at our Monument Drive yard uses 100% organic, transparent inputs — zero synthetic chemical salts, zero municipal biosolids, and full open ingredient lists you can inspect in our <a href="/ingredients" class="text-gold-400 hover:underline font-medium">26-Ingredient Library</a> and <a href="/compost-guide" class="text-gold-400 hover:underline font-medium">Southern Oregon Compost Guide</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section class="section-padding bg-[#0f0f0f] border-b border-white/10">
+      <div class="container-custom max-w-5xl">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="eyebrow">Our Soil Philosophy</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">
+            Why Rogue Valley Growers Trust <span class="text-gold-400">Daley Organics</span>
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          {coreValues.map((val, idx) => (
+            <div class="p-6 rounded-xl bg-white/[0.03] border border-white/10">
+              <span class="font-mono text-xs font-bold text-gold-400">0{idx + 1}</span>
+              <h3 class="font-serif text-2xl font-bold text-white mt-2 mb-3">{val.title}</h3>
+              <p class="text-sm text-white/70 leading-relaxed">{val.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit the Monument Drive Soil Yard + Verified Profiles -->
+    <section class="section-padding bg-[#141414]">
+      <div class="container-custom max-w-5xl space-y-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden">
+          <div class="lg:col-span-5 h-full">
+            <Image
+              src={yardImg}
+              alt={yardAlt}
+              width={720}
+              height={480}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-full min-h-[240px] object-cover"
+            />
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-4">
+            <span class="eyebrow">Grants Pass Soil Yard</span>
+            <h2 class="font-serif text-3xl font-bold text-white">Visit Us on Monument Drive</h2>
+            <p class="text-sm text-white/75 leading-relaxed">
+              <strong class="text-white">8470 Monument Dr, Grants Pass, OR 97526</strong> — one mile past North Valley High School toward Merlin. Open Monday–Saturday, 9:00 AM – 5:00 PM (seasonal; off-season by appointment). Drive up, load directly into your pickup or trailer, or coordinate an <a href="/delivery" class="text-gold-400 hover:underline">independent local bulk hauler</a>.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href={CALL_URL} data-call-now class="btn-primary text-xs sm:text-sm">
+                Talk to the Yard Now
+              </a>
+              <a
+                href={GOOGLE_MAPS_PLACE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-dark text-xs sm:text-sm"
+              >
+                Directions on Google Maps ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Local Citations & Profiles -->
+        <div class="p-6 rounded-xl bg-white/[0.025] border border-white/10">
+          <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400 mb-3">
+            Verified Directory Listings &amp; Social Profiles
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            {SAME_AS_PROFILES.map((profile) => (
+              <a
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-white/75 hover:text-gold-300 bg-white/5 border border-white/10 hover:border-gold-500/40 px-3 py-1.5 rounded-lg transition-colors"
+              >
+                {profile.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <ClickToCall variant="card" />
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -6,9 +6,14 @@ import bannerMerlinBlend from '../assets/images/banner-merlin-blend.webp';
 import bannerMerlinPowerBlend from '../assets/images/banner-merlin-power-blend.webp';
 import bannerCofLogo from '../assets/images/banner-cof-logo.webp';
 import daleyYardPhoto from '../assets/images/daley-yard-photo.webp';
+import aboutTractorLogo from '../assets/images/about-tractor-logo.webp';
+import cameronDaleyFish from '../assets/images/cameron-daley-fish.webp';
+import daleyFamilyPumpkin from '../assets/images/daley-family-pumpkin.webp';
 
 // Custom Daley Organics product & amendment artwork (WebP masters)
 import artAlfalfaMeal from '../assets/images/art-alfalfa-meal.webp';
+import artDaleysMix from '../assets/images/art-daleys-mix.webp';
+import artFishBoneMeal from '../assets/images/art-fish-bone-meal.webp';
 import artBatGuano from '../assets/images/art-bat-guano.webp';
 import artBatGuanoBloom from '../assets/images/art-bat-guano-bloom.webp';
 import artBloodMeal from '../assets/images/art-blood-meal.webp';
@@ -62,9 +67,14 @@ export const siteImages: Record<string, ImageMetadata> = {
   'banner-merlin-power-blend.webp': bannerMerlinPowerBlend,
   'banner-cof-logo.webp': bannerCofLogo,
   'daley-yard-photo.webp': daleyYardPhoto,
+  'about-tractor-logo.webp': aboutTractorLogo,
+  'cameron-daley-fish.webp': cameronDaleyFish,
+  'daley-family-pumpkin.webp': daleyFamilyPumpkin,
 
   // Optimized Desktop amendment & product art
   'art-alfalfa-meal.webp': artAlfalfaMeal,
+  'art-daleys-mix.webp': artDaleysMix,
+  'art-fish-bone-meal.webp': artFishBoneMeal,
   'art-bat-guano.webp': artBatGuano,
   'art-bat-guano-bloom.webp': artBatGuanoBloom,
   'art-blood-meal.webp': artBloodMeal,
@@ -128,6 +138,16 @@ export const siteImageAlts: Record<string, string> = {
     'Daley Organics Complete Organic Fertilizer 25-ingredient living soil formula brand artwork',
   'daley-yard-photo.webp':
     'Daley Organics bulk organic soil yard and hopper loading area on Monument Drive in Grants Pass, Oregon',
+  'about-tractor-logo.webp':
+    'Daley Organics Premium Potting Soil tractor loader and four-leaf clover shield emblem representing our Grants Pass, Oregon soil yard',
+  'cameron-daley-fish.webp':
+    'Cameron Daley, founder of Daley Organics in Grants Pass, Oregon, holding a wild Rogue River salmon along the riverbank',
+  'daley-family-pumpkin.webp':
+    'Cameron Daley’s wife and young son carving an heirloom autumn pumpkin together at home in Southern Oregon',
+  'art-daleys-mix.webp':
+    "Daley's Mix Flagship Premium Soil Blend illustrated emblem featuring bat guano, marine fish nutrition, mycorrhizal fungi, living roots, and earthworm castings",
+  'art-fish-bone-meal.webp':
+    'Daley Organics Fish Bone Meal illustrated artwork featuring an eagle and fish in business suits representing marine phosphorus and calcium soil nutrition',
   'art-alfalfa-meal.webp':
     'Alfalfa meal organic soil amendment rich in triacontanol natural plant growth stimulant for soil microbes',
   'art-bat-guano.webp':
@@ -219,7 +239,7 @@ export const blogSlugImageMap: Record<string, string> = {
   'crab-meal-chitin-pest-defense': 'art-crab-meal.webp',
   'dolomite-lime-calcium-magnesium': 'art-dolomite-lime.webp',
   'feather-meal-slow-nitrogen': 'art-feather-meal.webp',
-  'fish-bone-meal-phosphorus': 'fish-bone-meal.jpg',
+  'fish-bone-meal-phosphorus': 'art-fish-bone-meal.webp',
   'fish-meal-nitrogen-ocean': 'art-fish-meal.webp',
   'glacial-rock-dust-remineralize': 'art-glacial-rock-dust.webp',
   'greensand-ancient-seabed': 'art-greensand.webp',

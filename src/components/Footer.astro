@@ -13,17 +13,20 @@ const productLinks = [
 ];
 
 const learnLinks = [
+  { name: 'About Daley Organics & Cameron', href: '/about' },
   { name: 'Southern Oregon Compost Guide', href: '/compost-guide' },
   { name: '26-Ingredient Library', href: '/ingredients' },
   { name: 'Soil Science Whitepaper (14 Ch.)', href: '/research' },
   { name: 'Growing Guides Blog (27 Posts)', href: '/blog' },
-  { name: 'Murphy & Williams Delivery', href: '/delivery/murphy' },
+  { name: 'Murphy & Williams Hauling Info', href: '/delivery/murphy' },
   { name: 'Frequently Asked Questions', href: '/faq' },
   { name: 'Schedule Pickup / Contact', href: '/#contact' },
 ];
 
 const verifiedProfiles = [
   { label: 'Google Business Profile', href: GOOGLE_MAPS_PLACE_URL },
+  { label: 'Oregon SMB Directory', href: 'https://oregonsmbdirectory.com/city/grants-pass/construction-home-services/daley-organics/' },
+  { label: 'Topsoil.com', href: 'https://topsoil.com/oregon/grants-pass/daley-organics/' },
   { label: 'BBB (A+)', href: 'https://www.bbb.org/us/or/grants-pass/profile/soil/daley-organics-llc-1296-1000172000' },
   { label: 'Yelp', href: 'https://www.yelp.com/biz/daley-organics-grants-pass' },
   { label: 'Facebook', href: 'https://www.facebook.com/people/Daley-Organics/100035320282815/' },
@@ -39,11 +42,15 @@ const year = new Date().getFullYear();
       <!-- Brand -->
       <div>
         <a href="/" class="inline-flex items-center gap-2.5 mb-3">
-          <svg class="w-7 h-7 text-gold-500" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="60" height="60" rx="12" stroke="currentColor" stroke-width="3" />
-            <path d="M18 46 C18 28, 30 16, 48 16 C48 34, 36 46, 18 46 Z" fill="currentColor" />
-            <path d="M18 46 C26 38, 35 29, 44 20" stroke="#080808" stroke-width="3.5" stroke-linecap="round" />
-          </svg>
+          <img
+            src="/icon-192.png"
+            alt="Daley Organics Premium Potting Soil logo"
+            width="36"
+            height="36"
+            loading="lazy"
+            decoding="async"
+            class="w-9 h-9 rounded-lg border border-gold-500/40 bg-[#0a1a0e] object-contain"
+          />
           <span class="font-serif text-xl font-bold text-white">Daley Organics</span>
         </a>
         <p class="text-white/65 text-xs leading-relaxed mb-4">

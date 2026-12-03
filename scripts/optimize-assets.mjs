@@ -360,11 +360,18 @@ const staticOgCards = [
     bgFile: 'art-organic-compost.webp',
   },
   {
+    slug: 'about',
+    eyebrow: 'Family-Owned Soil Yard · Grants Pass, OR',
+    title: 'About Daley Organics & Cameron Daley',
+    subtitle: 'Born and raised in the Rogue Valley since 2014 — crafting living organic soil mixes for Southern Oregon growers.',
+    bgFile: 'about-tractor-logo.webp',
+  },
+  {
     slug: 'product-daleys-mix',
     eyebrow: "Flagship Soil Blend · $140/yd",
     title: "Daley's Mix — Elite Living Organic Soil",
     subtitle: '21 organic amendments, 20 lbs complete fertilizer & 10 lbs extra 8-3-1 bat guano per yard.',
-    bgFile: 'art-worm-castings.webp',
+    bgFile: 'art-daleys-mix.webp',
   },
   {
     slug: 'product-premium-soil-mix',
@@ -459,7 +466,7 @@ const blogImgOverride = {
   'crab-meal-chitin-pest-defense': 'art-crab-meal.webp',
   'dolomite-lime-calcium-magnesium': 'art-dolomite-lime.webp',
   'feather-meal-slow-nitrogen': 'art-feather-meal.webp',
-  'fish-bone-meal-phosphorus': 'fish-bone-meal.jpg',
+  'fish-bone-meal-phosphorus': 'art-fish-bone-meal.webp',
   'fish-meal-nitrogen-ocean': 'art-fish-meal.webp',
   'glacial-rock-dust-remineralize': 'art-glacial-rock-dust.webp',
   'greensand-ancient-seabed': 'art-greensand.webp',

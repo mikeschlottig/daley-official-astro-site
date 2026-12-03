@@ -85,7 +85,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
     eyebrow: 'Flagship Growing Media · Category A',
     badge: 'Best Seller',
     categoryLabel: 'Premium Growing Media',
-    imageKey: 'art-worm-castings.webp',
+    imageKey: 'art-daleys-mix.webp',
     bannerKey: 'banner-daley-organics.webp',
     ogSlug: 'product-daleys-mix',
     price: '$140 per yard',

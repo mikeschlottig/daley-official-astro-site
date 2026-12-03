@@ -7,7 +7,12 @@ export default defineConfig({
   site: 'https://daleyorganics.com',
   output: 'static',
   trailingSlash: 'never',
+  compressHTML: true,
+  build: {
+    inlineStylesheets: 'auto',
+  },
   prefetch: {
+    prefetchAll: false,
     defaultStrategy: 'hover',
   },
   image: {
