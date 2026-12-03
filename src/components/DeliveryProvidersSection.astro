@@ -32,7 +32,7 @@ const {
     </p>
     <p class="text-xs text-white/60">
       Full policy included in our{' '}
-      <a href="/terms#delivery-terms" class="text-gold-400 hover:underline font-medium">
+      <a href="/terms#delivery-terms" class="text-gold-400 underline underline-offset-4 decoration-gold-500/60 hover:decoration-gold-400 font-medium">
         Terms of Service →
       </a>
     </p>
@@ -79,18 +79,18 @@ const {
             <dl class="space-y-1.5 text-xs text-white/75 mb-4">
               {provider.location && (
                 <div>
-                  <dt class="inline text-white/45">Location: </dt>
+                  <dt class="inline text-white/60">Location: </dt>
                   <dd class="inline">{provider.location}</dd>
                 </div>
               )}
               {provider.hours && (
                 <div>
-                  <dt class="inline text-white/45">Hours: </dt>
+                  <dt class="inline text-white/60">Hours: </dt>
                   <dd class="inline">{provider.hours}</dd>
                 </div>
               )}
               <div>
-                <dt class="inline text-white/45">Phone: </dt>
+                <dt class="inline text-white/60">Phone: </dt>
                 <dd class="inline">
                   <a href={provider.phoneHref} class="text-gold-400 hover:text-gold-300 font-semibold">
                     {provider.phoneDisplay}

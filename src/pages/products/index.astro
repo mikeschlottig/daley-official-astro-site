@@ -134,7 +134,7 @@ const productIngredientLinks: Record<string, string[]> = {
           Every blend is built with measurable inputs — actual N-P-K values, specific amendment ratios, and
           known release cycles. No marketing fluff. Just soil science designed for Southern Oregon.
         </p>
-        <p class="text-white/45 text-sm mb-10 italic">Call for up-to-date pricing and availability · Bulk discounts on 10+ yards and 2,000 lb fertilizer totes</p>
+        <p class="text-white/60 text-sm mb-10 italic">Call for up-to-date pricing and availability · Bulk discounts on 10+ yards and 2,000 lb fertilizer totes</p>
         <div class="flex flex-wrap items-center justify-center gap-4">
           <a href="#cat-a" class="btn-primary rounded-sm inline-flex items-center gap-2">
             View Products
@@ -170,8 +170,8 @@ const productIngredientLinks: Record<string, string[]> = {
               <thead>
                 <tr class="border-b border-white/10">
                   <th class="text-left px-6 py-3 text-white/50 font-medium">Feature</th>
-                  <th class="px-6 py-3 text-gold-400 font-bold text-center">Daley's Mix<br/><span class="text-white/40 font-normal text-xs">$140/yd · $300/tote</span></th>
-                  <th class="px-6 py-3 text-white font-bold text-center border-l border-white/10">Premium Soil Mix<br/><span class="text-white/40 font-normal text-xs">$130/yd · $280/tote</span></th>
+                  <th class="px-6 py-3 text-gold-400 font-bold text-center">Daley's Mix<br/><span class="text-white/60 font-normal text-xs">$140/yd · $300/tote</span></th>
+                  <th class="px-6 py-3 text-white font-bold text-center border-l border-white/10">Premium Soil Mix<br/><span class="text-white/60 font-normal text-xs">$130/yd · $280/tote</span></th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5">
@@ -262,7 +262,7 @@ const productIngredientLinks: Record<string, string[]> = {
                     {product.data.totePrice && (
                       <div class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-center">
                         <p class="text-white font-semibold">{product.data.totePrice}</p>
-                        <p class="text-white/40 text-xs">2-yard tote</p>
+                        <p class="text-white/60 text-xs">2-yard tote</p>
                       </div>
                     )}
                   </div>
@@ -300,7 +300,7 @@ const productIngredientLinks: Record<string, string[]> = {
                 <!-- Components if available -->
                 {product.data.components && (
                   <div class="mb-6">
-                    <p class="text-xs text-white/40 uppercase tracking-widest mb-2">Base Components</p>
+                    <p class="text-xs text-white/60 uppercase tracking-widest mb-2">Base Components</p>
                     <div class="flex flex-wrap gap-2">
                       {product.data.components.map(c => (
                         <span class="px-2.5 py-1 bg-white/5 border border-white/10 rounded text-white/60 text-xs">{c}</span>
@@ -347,8 +347,8 @@ const productIngredientLinks: Record<string, string[]> = {
               <thead>
                 <tr class="border-b border-white/10">
                   <th class="text-left px-6 py-3 text-white/50 font-medium">Feature</th>
-                  <th class="px-6 py-3 text-gold-400 font-bold text-center">Merlin Power Blend (+ COF)<br/><span class="text-white/40 font-normal text-xs">$70/yd</span></th>
-                  <th class="px-6 py-3 text-white font-bold text-center border-l border-white/10">Merlin Blend (Standard)<br/><span class="text-white/40 font-normal text-xs">$55/yd</span></th>
+                  <th class="px-6 py-3 text-gold-400 font-bold text-center">Merlin Power Blend (+ COF)<br/><span class="text-white/60 font-normal text-xs">$70/yd</span></th>
+                  <th class="px-6 py-3 text-white font-bold text-center border-l border-white/10">Merlin Blend (Standard)<br/><span class="text-white/60 font-normal text-xs">$55/yd</span></th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/5">
@@ -523,11 +523,11 @@ const productIngredientLinks: Record<string, string[]> = {
                 <p class="text-gold-400 text-xs font-bold uppercase tracking-widest mb-4">{product.data.subtitle}</p>
                 <div class="grid grid-cols-2 gap-3 mb-5 text-xs">
                   <div class="bg-white/5 rounded px-3 py-2">
-                    <p class="text-white/40 mb-0.5">Best For</p>
+                    <p class="text-white/60 mb-0.5">Best For</p>
                     <p class="text-white/80">{product.data.bestFor?.split(',').slice(0,2).join(', ')}</p>
                   </div>
                   <div class="bg-white/5 rounded px-3 py-2">
-                    <p class="text-white/40 mb-0.5">Season</p>
+                    <p class="text-white/60 mb-0.5">Season</p>
                     <p class="text-white/80">{product.data.season}</p>
                   </div>
                 </div>
@@ -542,7 +542,7 @@ const productIngredientLinks: Record<string, string[]> = {
                 {/* Key ingredient article links */}
                 {productIngredientLinks[product.data.name] && (
                   <div class="mt-4 pt-4 border-t border-white/10">
-                    <p class="text-white/40 text-xs mb-2">Learn about our ingredients:</p>
+                    <p class="text-white/60 text-xs mb-2">Learn about our ingredients:</p>
                     <div class="flex flex-wrap gap-1.5">
                       {productIngredientLinks[product.data.name].map(ing => (
                         ingredientBlogMap[ing] ? (
@@ -581,7 +581,7 @@ const productIngredientLinks: Record<string, string[]> = {
                 <h3 class="font-serif text-xl text-white mb-1">Call Ahead</h3>
                 <p class="text-white/65 mb-2 text-sm">Always call before arriving so we can prepare your order and load you efficiently.</p>
                 <a href="https://call.daleyorganics.com/call" data-call-now class="text-gold-400 font-bold text-lg hover:text-gold-300 transition-colors underline underline-offset-4">Talk to the Yard Now →</a>
-                <p class="text-white/40 text-xs mt-0.5">Monday – Saturday · 9AM – 5PM</p>
+                <p class="text-white/60 text-xs mt-0.5">Monday – Saturday · 9AM – 5PM</p>
               </div>
             </div>
 

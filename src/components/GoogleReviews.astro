@@ -37,7 +37,7 @@ const displayReviews = reviews
       {displayReviews.map((review) => (
         <blockquote class="cv-card p-6 bg-white/[0.03] rounded-xl border border-white/10 flex flex-col justify-between">
           <div>
-            <div class="flex gap-1 mb-3 text-gold-400" aria-label={`${review.rating} out of 5 stars`}>
+            <div class="flex gap-1 mb-3 text-gold-400" role="img" aria-label={`${review.rating} out of 5 stars`}>
               {Array.from({ length: review.rating }).map(() => (
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
@@ -48,7 +48,7 @@ const displayReviews = reviews
           </div>
           <footer class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
             <cite class="not-italic font-semibold text-white">{review.author}</cite>
-            <span class="text-white/45">{review.relativeDate}</span>
+            <span class="text-white/60">{review.relativeDate}</span>
           </footer>
         </blockquote>
       ))}

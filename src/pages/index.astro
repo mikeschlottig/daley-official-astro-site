@@ -46,6 +46,8 @@ const featuredChapters = [
             alt={brandBannerAlt}
             width={1440}
             height={600}
+            widths={[480, 960, 1440]}
+            sizes="(max-width: 768px) 100vw, 1280px"
             loading="lazy"
             decoding="async"
             class="w-full h-auto object-cover"
@@ -75,6 +77,8 @@ const featuredChapters = [
                 alt={cofBannerAlt}
                 width={800}
                 height={446}
+                widths={[400, 800]}
+                sizes="(max-width: 1024px) 100vw, 520px"
                 loading="lazy"
                 decoding="async"
                 class="w-full h-auto object-cover"
@@ -101,7 +105,7 @@ const featuredChapters = [
                     <span class="font-mono text-gold-400 font-semibold">
                       Chapter {String(ch.index).padStart(2, '0')}
                     </span>
-                    <span class="text-white/45">{ch.part}</span>
+                    <span class="text-white/60">{ch.part}</span>
                   </div>
                   <h3 class="font-serif text-xl font-bold text-white group-hover:text-gold-300 transition-colors mb-2">
                     {ch.title}
