@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DeliveryMurphySchema from '../../components/schema/DeliveryMurphySchema.astro';
+import DeliveryProvidersSection from '../../components/DeliveryProvidersSection.astro';
 import { CALL_URL } from '../../lib/seo';
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -8,10 +9,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
 <BaseLayout
   title="Bulk Soil Delivery in Murphy, OR | Daley Organics"
-  description="Premium organic planting soils, multi-ingredient compost, and bulk landscape mulch delivered to farms and residences in Murphy, Oregon. Call (541) 441-0510."
-  keywords="soil delivery Murphy Oregon, organic compost Murphy OR, bulk mulch delivery Murphy, landscape soil delivery Josephine County"
+  description="Coordinate independent bulk soil, organic compost, and mulch hauling to Murphy, Oregon from Daley Organics in Grants Pass. Hauler directory and pickup rules."
+  keywords="soil delivery Murphy Oregon, organic compost Murphy OR, bulk mulch hauling Murphy, landscape soil delivery Josephine County"
   ogImage="/og/delivery-murphy.jpg"
-  ogImageAlt="Bulk organic soil and compost delivery to Murphy, Oregon from Daley Organics"
+  ogImageAlt="Bulk organic soil and compost delivery options to Murphy, Oregon from Daley Organics"
   canonical={canonical}
 >
   <DeliveryMurphySchema slot="head" />
@@ -20,86 +21,73 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <!-- Page Header -->
     <div class="bg-[#0e0e0e] border-b border-white/10 py-14">
       <div class="container-custom">
-        <p class="eyebrow mb-4">Delivery Service</p>
+        <p class="eyebrow mb-4">Independent Bulk Hauling</p>
         <div class="flex items-center gap-3 mb-4">
           <a href="/delivery" class="text-white/40 hover:text-gold-400 transition-colors text-sm">Delivery</a>
           <span class="text-white/20">/</span>
           <span class="text-white/60 text-sm">Murphy, OR</span>
         </div>
         <h1 class="font-serif text-4xl md:text-5xl text-white mb-4">Bulk Soil Delivery in Murphy, Oregon</h1>
-        <p class="text-white/60 max-w-2xl">Premium organic planting soils, multi-ingredient compost, and bulk landscape mulch delivered directly to farms, vineyards, and residences in Murphy.</p>
+        <p class="text-white/70 max-w-2xl leading-relaxed">
+          Murphy properties sit roughly 8 miles south of our Monument Drive soil yard along the Applegate River. Coordinate an independent local bulk hauler below to pick up our living soils, compost, and mulch during open yard hours.
+        </p>
       </div>
     </div>
 
-    <!-- Content -->
-    <div class="container-custom py-16 max-w-4xl">
-
-      <div class="mb-12">
-        <h2 class="font-serif text-2xl text-white mb-4">Organic Soil Delivery to Murphy</h2>
-        <p class="text-white/60 leading-relaxed mb-4">
-          Murphy, Oregon — an unincorporated community in Josephine County — sits just south of Grants Pass along the Applegate River. The area's agricultural heritage runs deep, with vineyards, small farms, and homestead operations throughout the valley. Daley Organics delivers bulk organic soil, compost, mulch, and fertilizer directly to Murphy properties, saving you the trip to our Grants Pass soil yard.
-        </p>
-        <p class="text-white/60 leading-relaxed">
-          Whether you're establishing a new vineyard block, amending raised beds for a market garden, or top-dressing a residential lawn, our delivery service brings the same professional-grade products available at our Monument Drive location right to your site.
+    <div class="container-custom py-14 max-w-5xl space-y-14">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4">Organic Soil &amp; Compost Hauling to Murphy</h2>
+        <p class="text-white/65 leading-relaxed mb-4 text-sm sm:text-base">
+          Murphy, Oregon has a deep agricultural heritage of vineyards, small farms, market gardens, and rural homesteads. Whether you are establishing a new vineyard block, building raised vegetable beds, or top-dressing pasture and landscaping, you can pick up directly at 8470 Monument Dr or arrange third-party bulk delivery through an independent local trucking provider.
         </p>
       </div>
 
-      <!-- What We Deliver to Murphy -->
-      <div class="mb-12">
-        <h2 class="font-serif text-2xl text-white mb-6">Products Available for Murphy Delivery</h2>
+      <!-- Shared Independent Delivery Policy, Customer Responsibilities & Provider Directory -->
+      <DeliveryProvidersSection heading="How to Arrange Bulk Delivery to Murphy" />
+
+      <!-- Products Available -->
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-6">Products Available for Murphy Pickup or Hauling</h2>
         <div class="space-y-4">
-          <div class="bg-white/5 border border-white/10 rounded-lg p-6">
+          <a href="/products/daleys-mix" class="block bg-white/[0.03] border border-white/10 hover:border-gold-500/35 rounded-xl p-6 transition-colors">
             <div class="flex items-start justify-between gap-4 mb-2">
-              <h3 class="font-serif text-lg text-white">Daley's Mix — Elite Professional Blend</h3>
+              <h3 class="font-serif text-lg font-bold text-white">Daley's Mix — Elite Professional Blend</h3>
               <span class="text-gold-400 font-bold text-sm">$140/yd</span>
             </div>
-            <p class="text-white/55 text-sm leading-relaxed">Our flagship blend with 21 organic amendments plus complete fertilizer. The most nutrient-dense growing media available in Southern Oregon. Ideal for serious growers and high-yield gardens.</p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-lg p-6">
+            <p class="text-white/60 text-sm leading-relaxed">Our flagship blend with 21 organic amendments plus 20 lbs complete fertilizer and 10 extra lbs of 8-3-1 bat guano per cubic yard.</p>
+          </a>
+          <a href="/products/premium-soil-mix" class="block bg-white/[0.03] border border-white/10 hover:border-gold-500/35 rounded-xl p-6 transition-colors">
             <div class="flex items-start justify-between gap-4 mb-2">
-              <h3 class="font-serif text-lg text-white">Premium Soil Mix — Foundation Blend</h3>
+              <h3 class="font-serif text-lg font-bold text-white">Premium Soil Mix — Foundation Blend</h3>
               <span class="text-gold-400 font-bold text-sm">$130/yd</span>
             </div>
-            <p class="text-white/55 text-sm leading-relaxed">Professional-grade organic soil with 20 amendments and complete fertilizer blend. The go-to mix for home gardens and raised beds throughout the Rogue Valley.</p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-lg p-6">
+            <p class="text-white/60 text-sm leading-relaxed">Professional-grade organic soil with 20 amendments and 20 lbs of complete organic fertilizer per yard.</p>
+          </a>
+          <a href="/products/southern-oregon-compost-merlin-blend" class="block bg-white/[0.03] border border-white/10 hover:border-gold-500/35 rounded-xl p-6 transition-colors">
             <div class="flex items-start justify-between gap-4 mb-2">
-              <h3 class="font-serif text-lg text-white">Merlin Blend — Landscape Mix</h3>
-              <span class="text-gold-400 font-bold text-sm">$55/yd</span>
+              <h3 class="font-serif text-lg font-bold text-white">Merlin Blend ($55/yd) &amp; Merlin Power Blend + COF ($70/yd)</h3>
+              <span class="text-gold-400 font-bold text-sm">$55–$70/yd</span>
             </div>
-            <p class="text-white/55 text-sm leading-relaxed">High-volume organic soil for landscaping, yard top-dressing, and large garden projects. Affordable bulk media for commercial and residential landscape applications.</p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-lg p-6">
-            <h3 class="font-serif text-lg text-white mb-2">Premium Organic Compost</h3>
-            <p class="text-white/55 text-sm leading-relaxed">100% organic compost for soil rehabilitation, garden bed establishment, and top-dressing. Thermophilic composting process ensures pathogen-free, nutrient-dense material. Excellent for vineyard cover crop establishment.</p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-lg p-6">
-            <h3 class="font-serif text-lg text-white mb-2">Landscape Mulch</h3>
-            <p class="text-white/55 text-sm leading-relaxed">Bulk mulch for weed suppression, moisture retention, and erosion control. Ideal for vineyard rows, garden pathways, and residential landscaping.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Murphy-Specific Info -->
-      <div class="mb-12">
-        <h2 class="font-serif text-2xl text-white mb-4">Murphy Delivery Details</h2>
-        <div class="bg-white/5 border border-white/10 rounded-lg p-6 space-y-4 text-white/60 text-sm leading-relaxed">
-          <p><strong class="text-white">Delivery distance:</strong> Murphy is approximately 8 miles south of our Grants Pass soil yard — one of our closest delivery zones.</p>
-          <p><strong class="text-white">Minimum order:</strong> 4 cubic yards for delivery. Smaller quantities are available for pickup at our soil yard on Monument Drive.</p>
-          <p><strong class="text-white">Lead time:</strong> Most Murphy deliveries can be scheduled within 2-3 business days. Peak spring season (March-May) may require additional lead time.</p>
-          <p><strong class="text-white">Vehicle access:</strong> Our dump trucks require adequate clearance for a large vehicle. Please ensure your driveway or dumping area can accommodate a full-size truck. If access is tight, call us to discuss options.</p>
+            <p class="text-white/60 text-sm leading-relaxed">High-volume Southern Oregon organic compost, aged bark dust, bio fiber, pumice, and topsoil — standard ($55/yd) or Power Blend with 10 lbs Complete Organic Fertilizer mixed in ($70/yd).</p>
+          </a>
+          <a href="/products/organic-compost" class="block bg-white/[0.03] border border-white/10 hover:border-gold-500/35 rounded-xl p-6 transition-colors">
+            <h3 class="font-serif text-lg font-bold text-white mb-2">Pure Organic Compost</h3>
+            <p class="text-white/60 text-sm leading-relaxed">100% organic thermophilic compost for soil rehabilitation, vineyard cover crops, and raised garden bed establishment.</p>
+          </a>
         </div>
       </div>
 
       <!-- CTA -->
-      <div class="bg-gold-500/10 border border-gold-500/30 rounded-lg p-8 text-center">
-        <h2 class="font-serif text-2xl text-white mb-3">Schedule Murphy Delivery</h2>
-        <p class="text-white/55 mb-6 max-w-lg mx-auto">Call us with your Murphy address and product needs. We'll provide a quote including delivery and schedule your drop-off.</p>
+      <div class="bg-gold-500/10 border border-gold-500/30 rounded-xl p-8 text-center">
+        <h2 class="font-serif text-2xl font-bold text-white mb-3">Schedule Your Murphy Yard Loading</h2>
+        <p class="text-white/65 mb-6 max-w-xl mx-auto text-sm">
+          After booking your independent hauler during our open hours (Mon–Sat, 9 AM – 5 PM), contact Daley Organics with your hauler company, name, Murphy delivery address, product, and quantity. Payment (major credit cards, cash, or CashApp) is required before or at pickup.
+        </p>
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href={CALL_URL} data-call-now class="btn-primary rounded-sm inline-flex items-center gap-2 text-base px-10 py-4">
+          <a href={CALL_URL} data-call-now class="btn-primary rounded-sm inline-flex items-center gap-2 text-base px-8 py-3.5">
             Talk to the Yard Now
           </a>
-          <a href="/products" class="px-8 py-4 text-base font-medium border border-gold-500/40 text-gold-400 rounded-sm hover:bg-gold-500/10 transition-colors">
+          <a href="/products" class="btn-dark rounded-sm text-sm px-6 py-3.5">
             Browse Products
           </a>
         </div>

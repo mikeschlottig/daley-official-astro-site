@@ -42,13 +42,15 @@ for (const file of htmlFiles) {
   astroIslands += islandMatches.length;
   if (islandMatches.length > 0) failures.push(`${rel}: found ${islandMatches.length} <astro-island> tags`);
 
-  // 2. Banned invalid schema types, dead voice widget, or direct tel: cell-phone links
+  // 2. Banned invalid schema types, dead voice widget, or direct tel: links to Daley's personal cell phone
   for (const banned of [
     'LandscapingSupplies',
     'CensusDesignatedPlace',
     'google.com/search?q=daley',
     'daley-organics-voice.ceo-a53.workers.dev',
-    'href="tel:',
+    'href="tel:+15414410510',
+    'href="tel:5414410510',
+    'href="tel:541-441-0510',
   ]) {
     if (html.includes(banned)) failures.push(`${rel}: contains banned token "${banned}"`);
   }

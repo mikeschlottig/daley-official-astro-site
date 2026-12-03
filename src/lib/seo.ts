@@ -94,7 +94,7 @@ export function buildOrganizationNode() {
     legalName: 'Daley Organics LLC',
     alternateName: 'Daley Organics Grants Pass',
     description:
-      'Premium organic soil mixes, multi-ingredient compost, specialized 25-ingredient complete organic fertilizer, and bulk landscaping supplies. Visit our soil yard in Grants Pass or schedule bulk delivery across Josephine County.',
+      'Premium organic soil mixes, multi-ingredient compost, specialized 25-ingredient complete organic fertilizer, and bulk landscaping supplies. Visit our Grants Pass soil yard or coordinate independent local bulk hauling across Josephine County.',
     url: SITE_ORIGIN,
     telephone: PHONE_E164,
     email: EMAIL_ADDRESS,
@@ -230,9 +230,9 @@ export function buildOrganizationNode() {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Product',
-            name: 'Merlin Blend with COF — Premium Landscape Mix',
+            name: 'Merlin Power Blend (+ COF) — Southern Oregon Compost Mix',
             description:
-              'High-volume organic landscape soil blend with 10 lbs of complete organic fertilizer per yard.',
+              'High-volume Southern Oregon organic compost landscape soil upgraded with 10 lbs of complete organic fertilizer per yard ($70/yd; standard Merlin Blend $55/yd).',
           },
         },
         {

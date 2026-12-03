@@ -1,0 +1,139 @@
+---
+import {
+  BULK_DELIVERY_PROVIDERS,
+  CUSTOMER_DELIVERY_STEPS,
+  DELIVERY_AFFILIATION_NOTICE,
+  DELIVERY_PAYMENT_RULE,
+} from '../data/delivery-providers';
+import { CALL_URL } from '../lib/seo';
+
+interface Props {
+  heading?: string;
+  compact?: boolean;
+}
+
+const {
+  heading = 'How Independent Bulk Delivery Works',
+  compact = false,
+} = Astro.props;
+---
+
+<div class="space-y-8">
+  <!-- Explicit Non-Affiliation & Payment Callout -->
+  <div class="rounded-xl bg-amber-950/25 border border-gold-500/40 p-6 space-y-3">
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400">
+      Important Third-Party Delivery &amp; Payment Policy
+    </p>
+    <p class="text-sm text-white/85 leading-relaxed">
+      {DELIVERY_AFFILIATION_NOTICE}
+    </p>
+    <p class="text-sm text-gold-200 font-medium leading-relaxed pt-2 border-t border-gold-500/20">
+      {DELIVERY_PAYMENT_RULE}
+    </p>
+    <p class="text-xs text-white/60">
+      Full policy included in our{' '}
+      <a href="/terms#delivery-terms" class="text-gold-400 hover:underline font-medium">
+        Terms of Service →
+      </a>
+    </p>
+  </div>
+
+  <!-- Customer Responsibilities (Step-by-Step) -->
+  <div>
+    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-5">{heading}</h2>
+    <div class="space-y-4">
+      {CUSTOMER_DELIVERY_STEPS.map((item) => (
+        <div class="flex gap-4 sm:gap-5 p-5 sm:p-6 bg-white/[0.03] rounded-xl border border-white/10">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gold-500 flex items-center justify-center shrink-0 font-black text-[#141414] text-base">
+            {item.step}
+          </div>
+          <div>
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-white mb-1">{item.title}</h3>
+            <p class="text-white/70 text-sm leading-relaxed">{item.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Local Bulk Delivery Providers (Non-Exclusive, Non-Comprehensive) -->
+  <div>
+    <div class="mb-5">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-gold-400 mb-1">
+        Non-Exclusive, Non-Comprehensive Directory
+      </p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
+        Local Bulk Delivery Providers
+      </h2>
+      <p class="text-sm text-white/65 leading-relaxed">
+        Contact any independent local hauler of your choice directly for trucking rates, load minimums, site access, and scheduling. The local providers below haul bulk soil and compost in our area:
+      </p>
+    </div>
+
+    <div class={`grid gap-5 ${compact ? 'md:grid-cols-3' : 'md:grid-cols-3'}`}>
+      {BULK_DELIVERY_PROVIDERS.map((provider) => (
+        <article class="rounded-xl bg-white/[0.03] border border-white/10 hover:border-gold-500/35 transition-colors p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-white mb-1.5">{provider.name}</h3>
+            <p class="text-xs text-white/65 leading-relaxed mb-3">{provider.serviceArea}</p>
+            <dl class="space-y-1.5 text-xs text-white/75 mb-4">
+              {provider.location && (
+                <div>
+                  <dt class="inline text-white/45">Location: </dt>
+                  <dd class="inline">{provider.location}</dd>
+                </div>
+              )}
+              {provider.hours && (
+                <div>
+                  <dt class="inline text-white/45">Hours: </dt>
+                  <dd class="inline">{provider.hours}</dd>
+                </div>
+              )}
+              <div>
+                <dt class="inline text-white/45">Phone: </dt>
+                <dd class="inline">
+                  <a href={provider.phoneHref} class="text-gold-400 hover:text-gold-300 font-semibold">
+                    {provider.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <a
+              href={provider.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gold-400 hover:text-gold-300 font-semibold inline-flex items-center gap-1"
+            >
+              Visit Provider Site ↗
+            </a>
+            <a href={provider.phoneHref} class="text-white/70 hover:text-white font-medium">
+              Call Hauler
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Step 2 Yard Scheduling CTA -->
+  <div class="rounded-xl bg-white/[0.03] border border-white/15 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">
+        Already Booked Your Driver?
+      </p>
+      <p class="text-sm text-white/80">
+        Notify Daley Organics with your hauling company, name, address, product, and quantity so we can arrange payment and load your truck on time.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2.5 shrink-0">
+      <a href={CALL_URL} data-call-now class="btn-primary text-xs sm:text-sm">
+        Talk to the Yard
+      </a>
+      <a href="/#contact" class="btn-dark text-xs sm:text-sm">
+        Send Pickup Details
+      </a>
+    </div>
+  </div>
+</div>

@@ -143,7 +143,7 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Product",
-                "name": "Merlin Blend with COF — Premium Landscape Mix",
+                "name": "Merlin Power Blend (+ COF) — Southern Oregon Compost Mix",
                 "description": "Premium landscape soil blend with 10 lbs of complete organic fertilizer per yard for day-one plant nutrition"
               }
             },
@@ -289,7 +289,7 @@
             "item": {
               "@type": "Product",
               "@id": "https://daleyorganics.com/products#merlin-blend",
-              "name": "Merlin Blend with COF — Premium Landscape Mix",
+              "name": "Merlin Power Blend (+ COF) — Southern Oregon Compost Mix",
               "description": "Premium landscape soil blend with 10 lbs of 20-ingredient complete organic fertilizer (COF) per yard. Same versatile compost, bark, bio fiber, pumice, and topsoil base as the standard Merlin Blend, but with fertilizer already mixed in for day-one plant nutrition.",
               "brand": {
                 "@id": "https://daleyorganics.com/#organization"
@@ -525,7 +525,7 @@
         "@id": "https://daleyorganics.com/delivery#webpage",
         "url": "https://daleyorganics.com/delivery",
         "name": "Bulk Soil & Mulch Delivery | Daley Organics – Josephine County, Oregon",
-        "description": "Schedule flatbed and dump truck delivery of premium organic soil, compost, mulch, and fertilizer across Grants Pass, Merlin, Murphy, Williams, Wilderville, and Rogue River. Call (541) 441-0510.",
+        "description": "How bulk organic soil, compost, mulch, and fertilizer delivery works across Grants Pass, Merlin, Murphy, Williams, Wilderville, and Rogue River using independent local bulk haulers.",
         "isPartOf": {
           "@id": "https://daleyorganics.com/#website"
         },
@@ -542,7 +542,7 @@
               "sameAs": "https://en.wikipedia.org/wiki/Josephine_County,_Oregon"
             }
           ],
-          "description": "Large-scale flatbed and dump truck delivery of premium organic soils, compost, mulch, and fertilizer blends for farms, vineyards, landscapers, and residential projects across Josephine County."
+          "description": "Bulk loading at Daley Organics Grants Pass soil yard for pickup by customer vehicles or independent local bulk hauling providers serving Josephine County."
         }
       },
       {

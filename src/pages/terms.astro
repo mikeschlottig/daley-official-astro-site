@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  BULK_DELIVERY_PROVIDERS,
+  CUSTOMER_DELIVERY_STEPS,
+  DELIVERY_AFFILIATION_NOTICE,
+  DELIVERY_PAYMENT_RULE,
+} from '../data/delivery-providers';
+import {
   CALL_URL,
   SITE_ORIGIN,
   buildBreadcrumbNode,
@@ -18,7 +24,8 @@ const schema = {
     buildWebPageNode({
       canonicalUrl,
       title: 'Terms of Service | Daley Organics',
-      description: 'Terms of Service governing bulk organic soil pickup, delivery quotes, and product guidance at Daley Organics LLC in Grants Pass, Oregon.',
+      description:
+        'Terms of Service for Daley Organics LLC covering bulk organic soil pickup, independent third-party delivery drivers, payment requirements, and governing law.',
       imageUrl: `${SITE_ORIGIN}/og/terms.jpg`,
     }),
     buildBreadcrumbNode(canonicalUrl, [
@@ -31,12 +38,12 @@ const schema = {
 
 <BaseLayout
   title="Terms of Service | Daley Organics"
-  description="Terms of Service governing bulk organic soil pickup, delivery quotes, and product guidance at Daley Organics LLC in Grants Pass, Oregon."
+  description="Terms of Service for Daley Organics LLC covering bulk organic soil pickup, independent third-party delivery drivers, payment requirements, and governing law."
   ogImage="/og/terms.jpg"
   ogImageAlt="Daley Organics Terms of Service"
   canonical={canonicalUrl}
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <main class="bg-[#141414] min-h-screen pt-[72px]">
     <header class="bg-[#0e0e0e] border-b border-white/10 py-14">
@@ -48,22 +55,75 @@ const schema = {
     </header>
 
     <div class="container-custom py-14 max-w-3xl">
-      <div class="space-y-8 text-white/75 text-sm sm:text-base leading-relaxed">
-        <p>These Terms of Service govern your use of daleyorganics.com and bulk soil, compost, and organic fertilizer purchases from Daley Organics LLC.</p>
+      <div class="space-y-10 text-white/75 text-sm sm:text-base leading-relaxed">
+        <p>
+          These Terms of Service govern your use of daleyorganics.com and bulk soil, compost, mulch, and organic fertilizer purchases from Daley Organics LLC (8470 Monument Dr, Grants Pass, OR 97526).
+        </p>
 
         <section>
           <h2 class="font-serif text-2xl font-bold text-white mb-3">1. Organic Products &amp; Natural Variation</h2>
-          <p>Daley Organics supplies natural organic soil mixes, compost, and mineral amendments. Texture, moisture, and availability may vary slightly by season and organic feedstock.</p>
+          <p>
+            Daley Organics supplies natural organic soil mixes, compost, and mineral amendments. Texture, moisture, and availability may vary slightly by season and organic feedstock.
+          </p>
+        </section>
+
+        <section id="delivery-terms" class="scroll-mt-24 rounded-xl bg-white/[0.03] border border-gold-500/35 p-6 sm:p-7 space-y-4">
+          <h2 class="font-serif text-2xl font-bold text-gold-400">
+            2. Third-Party Bulk Delivery Policy &amp; Customer Responsibilities
+          </h2>
+          <p class="text-white/85">
+            {DELIVERY_AFFILIATION_NOTICE} Daley Organics does not operate delivery trucks, does not endorse or guarantee any third-party carrier, and is not responsible for carrier scheduling, hauling rates, minimums, property access, or transit once material is loaded onto a third-party vehicle.
+          </p>
+          <div>
+            <p class="font-semibold text-white mb-2">
+              When arranging third-party bulk delivery, it is the customer’s sole responsibility to complete all of the following:
+            </p>
+            <ol class="list-decimal list-inside space-y-2.5 text-white/80">
+              {CUSTOMER_DELIVERY_STEPS.map((s) => (
+                <li>
+                  <strong class="text-white">{s.title}:</strong> {s.detail}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-semibold text-gold-300 mb-2">Payment Before Loading (Strict Requirement)</p>
+            <p class="text-white/85">{DELIVERY_PAYMENT_RULE}</p>
+          </div>
+          <div class="pt-3 border-t border-white/10">
+            <p class="font-semibold text-white mb-2">
+              Independent Local Bulk Delivery Providers (Non-Exclusive, Non-Comprehensive List):
+            </p>
+            <ul class="space-y-2 text-sm text-white/75">
+              {BULK_DELIVERY_PROVIDERS.map((p) => (
+                <li>
+                  <strong class="text-white">{p.name}</strong> — {p.serviceArea}
+                  {p.location ? ` (${p.location})` : ''}
+                  {p.hours ? ` · ${p.hours}` : ''} ·{' '}
+                  <a href={p.phoneHref} class="text-gold-400 hover:underline">{p.phoneDisplay}</a> ·{' '}
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">
+                    {p.url.replace(/^https?:\/\//, '')}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section>
-          <h2 class="font-serif text-2xl font-bold text-white mb-3">2. Orders, Pickup &amp; Bulk Delivery</h2>
-          <p>Pricing and delivery quotes are confirmed when scheduled by phone or at the yard. Pickup customers are responsible for safe vehicle/trailer load capacity; delivery customers must ensure clear dump-truck access.</p>
+          <h2 class="font-serif text-2xl font-bold text-white mb-3">3. Yard Pickup &amp; Payment</h2>
+          <p>
+            Standard yard pickup is available during posted operating hours (Monday–Saturday, 9:00 AM – 5:00 PM; seasonal and off-season pickups by appointment). Pickup customers are responsible for bringing a vehicle or trailer rated for their load weight and securing their load prior to departing the yard. Accepted payment methods are major credit cards, cash, and CashApp, due before or at pickup.
+          </p>
         </section>
 
         <section>
-          <h2 class="font-serif text-2xl font-bold text-white mb-3">3. Returns &amp; Governing Law</h2>
-          <p>All bulk sales are final once loaded or dumped; please reach out promptly via our <a href={CALL_URL} data-call-now class="text-gold-400 hover:underline">live yard call line</a> or <a href="/#contact" class="text-gold-400 hover:underline">contact form</a> if an order arrives damaged or incorrect. These Terms are governed by the laws of the State of Oregon.</p>
+          <h2 class="font-serif text-2xl font-bold text-white mb-3">4. Final Sales &amp; Governing Law</h2>
+          <p>
+            All bulk sales are final once loaded into a customer or third-party delivery vehicle; please reach out promptly via our{' '}
+            <a href={CALL_URL} data-call-now class="text-gold-400 hover:underline">live yard call line</a> or{' '}
+            <a href="/#contact" class="text-gold-400 hover:underline">contact form</a> if an order issue arises. These Terms are governed by the laws of the State of Oregon.
+          </p>
         </section>
       </div>
     </div>

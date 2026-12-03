@@ -340,7 +340,7 @@ export const PRODUCT_PAGES: ProductPageSpec[] = [
       {
         question: 'Can you deliver Merlin Blend in bulk across Southern Oregon?',
         answer:
-          'Yes! We offer flatbed and dump-truck delivery across Grants Pass, Merlin, Murphy, Williams, Wilderville, and Rogue River (4+ yards minimum; bulk discounts on 10+ yards). Call (541) 441-0510 for a delivery quote.',
+          'Daley Organics is not directly affiliated with delivery drivers, and we list independent local bulk haulers (Brent Ridley Construction, Lasater Logistics, and John Cobbs Trucking) on our Delivery page. Schedule with your chosen hauler during our open hours, contact Daley Organics with the hauling company, name, address, product, and quantity, and pay before or at pickup (major credit cards, cash, or CashApp).',
       },
       {
         question: 'How does Merlin Blend handle Southern Oregon clay soil?',
